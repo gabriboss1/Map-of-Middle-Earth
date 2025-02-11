@@ -5,7 +5,7 @@ const map = L.map('map', {
 });
 
 const bounds = [[0, 0], [768, 1024]];
-const imageUrl = 'middle-earth-map.jpeg';
+const imageUrl = 'middle-earth-map-3.png';
 L.imageOverlay(imageUrl, bounds).addTo(map);
 map.fitBounds(bounds);
 
@@ -25,23 +25,23 @@ const mapData = {
             name: "Quest for Erebor",
             category: "Quest for Erebor",
             pins: [
-                { coords: [555, 262], popup: {title: "Hobbiton", date: "", description: "Hobbiton was a hobbit village in the central regions of the Shire, within the borders of the Westfarthing."}, iconType: "hobbits" },
-                { coords: [551, 333], popup: {title: "Bree", date: "", description: "Bree was the chief village of Bree-land, a small wooded region near the intersection of the main north-south and east-west routes through Eriador. Bree-land was the only part of Middle-earth where Men and hobbits dwelt side by side and Bree had a large population of Hobbits."}, iconType: "humans" },
-                { coords: [570, 455], popup: {title: "Stone Trolls", date: "[May 28, T.A. 2941]", description: "Three Stone Trolls (William, Tom and Bert) captured Bilbo and the Company of Thorin. Thanks to Gandalf who tricked them, they kept fighting over how to cook the dwarves until the sun set up, frozing them into stone statues."}, iconType: "encounter" },
-                { coords: [563, 495], popup: {title: "Rivendell (Imladris)", date: "", description: "Rivendell was established by Elrond in S.A. 1697 as a refuge from Sauron after the Fall of Eregion. It remained Elrond's seat throughout the remainder of the Second Age and until the end of the Third Age, when he took the White Ship for Valinor."}, iconType: "elves" },
-                { coords: [585, 525], popup: {title: "Goblin-town", date: "", description: "Goblin-town was a Goblin dwelling under the Misty Mountains, which was ruled by the Great Goblin. Goblin-town was a series of tunnels and caverns, which went all the way through the mountains, with a 'back door' (the Goblin-gate) near the Eagle's Eyrie in Wilderland, which served as a means of escape, and an access to the Wilderland. A cave with a lake was deep beneath Goblin-town yet was connected to the Goblins' tunnels, with one passage leading to the 'back door'."}, iconType: "evil" },
-                { coords: [588, 530], popup: {title: "Bilbo steals the Ring from Gollum", date: "[July 12, T.A. 2941]", description: "Bilbo picked up a strange golden ring in the dark passages under Goblin-town. He then met Gollum whom defied him to a riddle contest for his life. Bilbo won, but then Gollum went to get his magic ring to kill him anyway. He then discovered that his ring was missing, and understood that Bilbo took it. He chased Bilbo, but Bilbo unwittingly used the ring and escaped his notice."}, iconType: "encounter" },
-                { coords: [645, 455], popup: {title: "Mount Gram", date: "", description: "Mount Gram was inhabited by Orcs led by their King Golfimbul. In T.A. 2747 they attacked much of northern Eriador, but were defeated in the Battle of Greenfields."}, iconType: "evil" },
-                { coords: [588, 565], popup: {title: "Beorn's Hall", date: "", description: "Beorn's Hall was the home of Beorn, a powerful Skin-changer. Beorn hosted and aided Thorin and Company during their Quest for Erebor."}, iconType: "humans" },
-                { coords: [605, 650], popup: {title: "Giant Spiders", date: "[August, T.A. 2941]", description: "Giant spiders (Ungolianth's spawns) managed to capture and entangle in webs each of the thirteen Dwarves. Only Bilbo's magic Ring and his Elven blade Sting allowed them to escape from being eaten, before being captured by Thranduil's elves."}, iconType: "encounter" },
-                { coords: [623, 663], popup: {title: "Elvenking's Hall", date: "", description: "Elvenking's Hall were a cave system in northern Mirkwood, in which King Thranduil and many of the Elves of Mirkwood lived during most of the Third Age and into the Fourth Age."}, iconType: "elves" },
-                { coords: [617, 680], popup: {title: "Esgaroth (Lake Town)", date: "", description: "Lake-Town was the township of the Lake-men in Wilderland. The town was constructed entirely of wood and stood upon wooden pillars sunk into the bed of the Long Lake, as a protection against the dragon Smaug, who dwelt nearby in the Lonely Mountain."}, iconType: "humans" },
-                { coords: [618, 683], popup: {title: "Smaug", date: "[November 1, T.A. 2941]", description: "Bard fired a Black Arrow into the vulnerable spot on the dragon's belly. Roaring in fury and pain, Smaug fell from the sky and plummeted into the flaming ruins of Lake-town, his death marked the end of the great dragons in Middle-earth."}, iconType: "death" },
-                { coords: [625, 683], popup: {title: "Dale", date: "", description: "Dale was a great city of the Northmen which was destroyed by Smaug and rebuilt as the capital of a great kingdom after his demise."}, iconType: "humans" },
-                { coords: [635, 680], popup: {title: "Erebor", date: "", description: "The Longbeards had control of Erebor since at least the early Second Age. With the awakening of Durin's Bane in the capital of Khazad-dûm, Thráin I led a group of Dwarves to Erebor. Once there, the dwarves dug caves and halls to form an underground city, thus establishing the Kingdom under the Mountain in T.A. 1999."}, iconType: "dwarves" },
-                { coords: [632, 685], popup: {title: "Thorin, Fíli and Kíli", date: "[November 23, T.A. 2941]", description: "When Bilbo regained consciousness, the battle was already over. Thorin II Oakenshield had been mortally wounded on the field, and his nephews Fíli and Kíli died defending him as he lay on the ground."}, iconType: "death" },
-                { coords: [630, 678], popup: {title: "Battle of Five Armies", date: "[November 23, T.A. 2941]", description: "The five warring parties were the Goblins and the Wargs against Men, Elves and Dwarves on and near the Lonely Mountain."}, iconType: "battle" },
-                { coords: [450, 600], popup: {title: "Dol Guldur", date: "", description: "Dol Guldur ('Hill of Sorcery' in Sindarin), also called 'the dungeons of the Necromancer', was a stronghold of Sauron located in the south of Mirkwood."}, iconType: "evil" }
+                { coords: [555, 262], popup: {title: "Hobbiton", date: "", description: "Hobbiton was a peaceful hobbit village nestled in the heart of the Shire, located within the borders of the Westfarthing."}, iconType: "hobbits" },
+                { coords: [551, 333], popup: {title: "Bree", date: "", description: "Bree was the largest settlement in Bree-land, a small forested area at the crossroads of major routes in Eriador. It was the only place in Middle-earth where Men and Hobbits lived alongside each other, with Hobbits forming a large portion of the population."}, iconType: "humans" },
+                { coords: [570, 455], popup: {title: "Stone Trolls", date: "[May 28, T.A. 2941]", description: "Three trolls—William, Tom, and Bert—captured Bilbo and Thorin's company. However, Gandalf outwitted them, causing them to argue over how to cook the dwarves, until the rising sun turned them into stone statues."}, iconType: "encounter" },
+                { coords: [563, 495], popup: {title: "Rivendell (Imladris)", date: "", description: "Rivendell, founded by Elrond in S.A. 1697, was a sanctuary from the forces of Sauron following the downfall of Eregion. It served as Elrond’s refuge throughout the Second and Third Ages, and remained his home until his departure to Valinor."}, iconType: "elves" },
+                { coords: [585, 525], popup: {title: "Goblin-town", date: "", description: "Goblin-town, a network of tunnels under the Misty Mountains, was ruled by the Great Goblin. The complex included a hidden back exit, called the Goblin-gate, which connected to the wilderness of Wilderland. Below it, a cave with a lake connected to the goblin tunnels."}, iconType: "evil" },
+                { coords: [588, 530], popup: {title: "Bilbo steals the Ring from Gollum", date: "[July 12, T.A. 2941]", description: "While trapped in Goblin-town, Bilbo found a mysterious golden ring. He encountered Gollum, who challenged him to a riddle contest. Bilbo won, but Gollum sought to retrieve his precious ring, only to realize that it was gone. Bilbo unknowingly used the ring to escape from Gollum."}, iconType: "encounter" },
+                { coords: [645, 455], popup: {title: "Mount Gram", date: "", description: "Mount Gram was a stronghold of Orcs, ruled by King Golfimbul. In T.A. 2747, the Orcs attacked northern Eriador but were defeated in the Battle of Greenfields."}, iconType: "evil" },
+                { coords: [588, 565], popup: {title: "Beorn's Hall", date: "", description: "Beorn’s Hall was the home of Beorn, a Skin-changer who could transform into a bear. Beorn provided shelter and assistance to Thorin and his companions during their journey to reclaim Erebor."}, iconType: "humans" },
+                { coords: [605, 650], popup: {title: "Giant Spiders", date: "[August, T.A. 2941]", description: "Giant spiders, offspring of Ungoliant, ensnared the Dwarves in their webs in the dark forest. Only with Bilbo’s magical Ring and his sword Sting could they escape, before being captured by the Elves of Thranduil."}, iconType: "encounter" },
+                { coords: [623, 663], popup: {title: "Elvenking's Hall", date: "", description: "Elvenking's Hall, situated in northern Mirkwood, was the residence of King Thranduil and the Elves of Mirkwood throughout the Third Age and into the Fourth."}, iconType: "elves" },
+                { coords: [617, 680], popup: {title: "Esgaroth (Lake Town)", date: "", description: "Lake-town, also known as Esgaroth, was a settlement built on wooden stilts in the Long Lake. It was home to the Lake-men, who built it as a safeguard against the dragon Smaug, who dwelled in the Lonely Mountain."}, iconType: "humans" },
+                { coords: [618, 683], popup: {title: "Smaug", date: "[November 1, T.A. 2941]", description: "Bard the Bowman struck Smaug with a Black Arrow, piercing the dragon’s vulnerable spot. Smaug fell to his death, crashing into Lake-town and ending the reign of the great dragons in Middle-earth."}, iconType: "death" },
+                { coords: [625, 683], popup: {title: "Dale", date: "", description: "Dale was a thriving city of the Northmen, destroyed by Smaug's attack. After the dragon's death, the city was rebuilt as the capital of a powerful kingdom."}, iconType: "humans" },
+                { coords: [635, 680], popup: {title: "Erebor", date: "", description: "The Dwarves, led by Thrain I, established the Kingdom under the Mountain in Erebor after driving out the Orcs. The Longbeards held the mountain until the awakening of Durin’s Bane, which led them to retreat and eventually reclaim the mountain in T.A. 1999."}, iconType: "dwarves" },
+                { coords: [632, 685], popup: {title: "Thorin, Fíli and Kíli", date: "[November 23, T.A. 2941]", description: "After the Battle of Five Armies, Thorin Oakenshield succumbed to his injuries. His nephews, Fíli and Kíli, died heroically defending him during the battle."}, iconType: "death" },
+                { coords: [630, 678], popup: {title: "Battle of Five Armies", date: "[November 23, T.A. 2941]", description: "The Battle of Five Armies saw five factions—Goblins, Wargs, Men, Elves, and Dwarves—clash on the slopes of the Lonely Mountain, with the fate of Erebor hanging in the balance."}, iconType: "battle" },
+                { coords: [450, 600], popup: {title: "Dol Guldur", date: "", description: "Dol Guldur, or the 'Hill of Sorcery,' was a dark fortress in southern Mirkwood. It served as the stronghold of the Necromancer, later revealed to be Sauron himself."}, iconType: "evil" }
             ]
         },
         {
@@ -184,6 +184,783 @@ const mapData = {
         }
     ]
 };
+
+const searchData = [
+
+    {
+        coords: [555, 262],
+        popup: {
+          title: "Hobbiton",
+          date: "",
+          description: "Hobbiton was a peaceful hobbit village nestled in the heart of the Shire, located within the borders of the Westfarthing."
+        },
+        iconType: "hobbits",
+        searchTerms: ["Hobbiton", "hobbits", "hobbit"]
+    },
+    {
+        coords: [551, 333],
+        popup: {
+          title: "Bree",
+          date: "",
+          description: "Bree was the largest settlement in Bree-land, a small forested area at the crossroads of major routes in Eriador. It was the only place in Middle-earth where Men and Hobbits lived alongside each other, with Hobbits forming a large portion of the population."
+        },
+        iconType: "humans",
+        searchTerms: ["Bree", "Bree-land", "settlement"]
+    },
+    {
+        coords: [570, 455],
+        popup: {
+          title: "Stone Trolls",
+          date: "[May 28, T.A. 2941]",
+          description: "Three trolls—William, Tom, and Bert—captured Bilbo and Thorin's company. However, Gandalf outwitted them, causing them to argue over how to cook the dwarves, until the rising sun turned them into stone statues."
+        },
+        iconType: "encounter",
+        searchTerms: ["Stone Trolls", "William", "Bert", "trolls", "William, tom, bert", "William tom bert", "Troll"]
+    },
+    {
+        coords: [563, 495],
+        popup: {
+          title: "Rivendell (Imladris)",
+          date: "",
+          description: "Rivendell, founded by Elrond in S.A. 1697, was a sanctuary from the forces of Sauron following the downfall of Eregion. It served as Elrond's refuge throughout the Second and Third Ages, and remained his home until his departure to Valinor."
+        },
+        iconType: "elves",
+        searchTerms: ["Rivendell", "Imladris", "Elrond", "sanctuary"]
+    },
+    {
+        coords: [585, 525],
+        popup: {
+          title: "Goblin-town",
+          date: "",
+          description: "Goblin-town, a network of tunnels under the Misty Mountains, was ruled by the Great Goblin. The complex included a hidden back exit, called the Goblin-gate, which connected to the wilderness of Wilderland. Below it, a cave with a lake connected to the goblin tunnels."
+        },
+        iconType: "evil",
+        searchTerms: ["Goblin-town", "Great Goblin", "goblins"]
+    },
+    {
+        coords: [588, 530],
+        popup: {
+          title: "Bilbo steals the Ring from Gollum",
+          date: "[July 12, T.A. 2941]",
+          description: "While trapped in Goblin-town, Bilbo found a mysterious golden ring. He encountered Gollum, who challenged him to a riddle contest. Bilbo won, but Gollum sought to retrieve his precious ring, only to realize that it was gone. Bilbo unknowingly used the ring to escape from Gollum."
+        },
+        iconType: "encounter",
+        searchTerms: ["Bilbo steals the Ring from Gollum", "Gollum", "steals", "riddle", "steal"]
+    },
+    {
+        coords: [645, 455],
+        popup: {
+          title: "Mount Gram",
+          date: "",
+          description: "Mount Gram was a stronghold of Orcs, ruled by King Golfimbul. In T.A. 2747, the Orcs attacked northern Eriador but were defeated in the Battle of Greenfields."
+        },
+        iconType: "evil",
+        searchTerms: ["Mount Gram", "Orcs", "King Golfimbul", "Battle of Greenfields"]
+    },
+    {
+        coords: [588, 565],
+        popup: {
+          title: "Beorn's Hall",
+          date: "",
+          description: "Beorn’s Hall was the home of Beorn, a Skin-changer who could transform into a bear. Beorn provided shelter and assistance to Thorin and his companions during their journey to reclaim Erebor."
+        },
+        iconType: "humans",
+        searchTerms: ["Beorn's Hall", "Beorn", "bear",]
+    },
+    {
+        coords: [605, 650],
+        popup: {
+          title: "Giant Spiders",
+          date: "[August, T.A. 2941]",
+          description: "Giant spiders, offspring of Ungoliant, ensnared the Dwarves in their webs in the dark forest. Only with Bilbo's magical Ring and his sword Sting could they escape, before being captured by the Elves of Thranduil."
+        },
+        iconType: "encounter",
+        searchTerms: ["Giant Spiders", "Ungoliant"]
+    },
+    {
+        coords: [623, 663],
+        popup: {
+          title: "Elvenking's Hall",
+          date: "",
+          description: "Elvenking's Hall, situated in northern Mirkwood, was the residence of King Thranduil and the Elves of Mirkwood throughout the Third Age and into the Fourth."
+        },
+        iconType: "elves",
+        searchTerms: ["Elvenking's Hall", "King Thranduil", "Thranduil"]
+    },
+    {
+        coords: [617, 680],
+        popup: {
+          title: "Esgaroth (Lake Town)",
+          date: "",
+          description: "Lake-town, also known as Esgaroth, was a settlement built on wooden stilts in the Long Lake. It was home to the Lake-men, who built it as a safeguard against the dragon Smaug, who dwelled in the Lonely Mountain."
+        },
+        iconType: "humans",
+        searchTerms: ["Esgaroth", "Lake Town", "Lake-men"]
+    },
+    {
+        coords: [618, 683],
+        popup: {
+          title: "Smaug",
+          date: "[November 1, T.A. 2941]",
+          description: "Bard the Bowman struck Smaug with a Black Arrow, piercing the dragon's vulnerable spot. Smaug fell to his death, crashing into Lake-town and ending the reign of the great dragons in Middle-earth."
+        },
+        iconType: "death",
+        searchTerms: ["Smaug", "dragon"]
+    },
+    {
+        coords: [625, 683],
+        popup: {
+          title: "Dale",
+          date: "",
+          description: "Dale was a thriving city of the Northmen, destroyed by Smaug's attack. After the dragon's death, the city was rebuilt as the capital of a powerful kingdom."
+        },
+        iconType: "humans",
+        searchTerms: ["Dale", "Northmen"]
+    },
+    {
+        coords: [635, 680],
+        popup: {
+          title: "Erebor",
+          date: "",
+          description: "The Dwarves, led by Thrain I, established the Kingdom under the Mountain in Erebor after driving out the Orcs. The Longbeards held the mountain until the awakening of Durin’s Bane, which led them to retreat and eventually reclaim the mountain in T.A. 1999."
+        },
+        iconType: "dwarves",
+        searchTerms: ["Erebor", "Thrain I", "Thrain"]
+    },
+    {
+        coords: [632, 685],
+        popup: {
+          title: "Thorin, Fíli and Kíli",
+          date: "[November 23, T.A. 2941]",
+          description: "After the Battle of Five Armies, Thorin Oakenshield succumbed to his injuries. His nephews, Fíli and Kíli, died heroically defending him during the battle."
+        },
+        iconType: "death",
+        searchTerms: ["Thorin", "Fili", "Kili", "Thorin death", "Fili death", "Kili death", "Thorin Fili Kili", "Thoring, Fili, Kili", "Thorin, Fili, and Kili", "Fíli", "Kíli", "Thorin, Fíli and Kíli", "Thorin, Fíli, Kíli", "Thorin Fíli Kíli"]
+    },
+    {
+        coords: [630, 678],
+        popup: {
+          title: "Battle of Five Armies",
+          date: "[November 23, T.A. 2941]",
+          description: "The Battle of Five Armies saw five factions—Goblins, Wargs, Men, Elves, and Dwarves—clash on the slopes of the Lonely Mountain, with the fate of Erebor hanging in the balance."
+        },
+        iconType: "battle",
+        searchTerms: ["Battle of Five Armies", "Battle of the Five Armies", "Five Armies"]
+    },
+    {
+        coords: [450, 600],
+        popup: {
+          title: "Dol Guldur",
+          date: "",
+          description: "Dol Guldur, or the 'Hill of Sorcery,' was a dark fortress in southern Mirkwood. It served as the stronghold of the Necromancer, later revealed to be Sauron himself."
+        },
+        iconType: "evil",
+        searchTerms: ["Dol Guldur", "Hill of Sorcery", "Necromancer"]
+    },
+    {
+        coords: [472, 475],
+        popup: {
+          title: "Moria (Khazad-dûm)",
+          date: "",
+          description: "Khazad-dûm, the greatest and most renowned of the Dwarven realms, was home to a thriving Dwarven civilization for millennia, creating the finest city known to Middle-earth."
+        },
+        iconType: "dwarves",
+        searchTerms: ["Moria", "Khazad-dûm", "Khazad-dum", "Khazad dum", "Khazad", "Dwarves", "Dwarf kingdom", "Dwarven kingdom", "Dwarf city", "Dwarven city"]
+    },
+    {
+        coords: [474, 497],
+        popup: {
+          title: "Gandalf the Grey",
+          date: "[January 25, T.A. 3019]",
+          description: "Gandalf pursued the Balrog from the depths of Moria to Durin's Tower, ascending the Endless Stair. After a three-day battle, the Balrog was vanquished, and Gandalf died. He returned as Gandalf the White, more powerful than before."
+        },
+        iconType: "death",
+        searchTerms: ["Gandalf", "Grey", "Balrog", "Durin's Tower", "Endless Stair", "Gandalf death", "Gandalf the grey", "Gandalf dead", "Gandalf died", "Gandalf the white"]
+    },
+    {
+        coords: [555, 275],
+        popup: {
+          title: "Battle of Bywater",
+          date: "[November 3, T.A. 3019]",
+          description: "The Battle of Bywater marked the final confrontation of the War of the Ring, where Saruman's ruffians were defeated by the hobbits. After Saruman's defeat, his death came at the hands of Wormtongue, who was later killed by the hobbits."
+        },
+        iconType: "battle",
+        searchTerms: ["Battle of Bywater", "ruffians"]
+    },
+    {
+        coords: [540, 305],
+        popup: {
+          title: "Old Man Willow",
+          date: "[September 26, T.A. 3018]",
+          description: "Old Man Willow, an ancient and sinister tree in the Old Forest, enchanted the hobbits Frodo, Sam, Merry, and Pippin. They were only saved by Tom Bombadil, who had power over him."
+        },
+        iconType: "encounter",
+        searchTerms: ["Old Man Willow", "enchanted", "tree", "Willow"]
+    },
+    {
+        coords: [544, 309],
+        popup: {
+          title: "Tom Bombadil's House",
+          date: "",
+          description: "Tom Bombadil, a mysterious and powerful being, lived with his wife Goldberry in a house in the Old Forest. He was unaffected by the One Ring's power and was instrumental in helping Frodo and his companions escape the influence of Old Man Willow."
+        },
+        iconType: "encounter",
+        searchTerms: ["Tom Bombadil", "Goldberry", "Bombadil", "Tom"]
+    },
+    {
+        coords: [540, 325],
+        popup: {
+          title: "Barrow-wights",
+          date: "[September 28, T.A. 3018]",
+          description: "The Barrow-wights, evil undead spirits inhabiting the Barrow-downs, trapped the hobbits Frodo, Sam, Merry, and Pippin. They were saved by Tom Bombadil, who had full control over the creatures."
+        },
+        iconType: "encounter",
+        searchTerms: ["Barrow-wights", "undead", "spirits", "Barrow-downs", "barrow wights", "barrow wits", "barrow", "barrow down", "barrow downs", "barrow wight"]
+    },
+    {
+        coords: [558, 385],
+        popup: {
+          title: "Weathertop (Amun Sûl)",
+          date: "",
+          description: "Weathertop, known as Amun Sûl, was the site of two key encounters with the Nazgûl: one involving Gandalf and the other with the Ring-bearer."
+        },
+        iconType: "humans",
+        searchTerms: ["Weathertop", "Amun Sûl", "Amun Sul", "Nazgûl", "Frodo stab", "Frodo stabbed", "stabebed", "stab", "Amon sul"]
+    },
+    {
+        coords: [450, 532],
+        popup: {
+          title: "Lothlórien",
+          date: "",
+          description: "Lothlórien, the ethereal Elven kingdom on the eastern side of the Hithaeglir, was known for its breathtaking beauty and its mallorn trees, unique to the realm."
+        },
+        iconType: "elves",
+        searchTerms: ["Lothlórien", "Lothlorien", "Lórien", "Lorien", "mallorn trees"]
+    },
+    {
+        coords: [353, 450],
+        popup: {
+          title: "Isengard (Angrenost)",
+          date: "",
+          description: "Isengard, once a fortress of Gondor, became Saruman's stronghold in the Third Age. It was home to one of Gondor's palantíri and the site of Saruman's downfall."
+        },
+        iconType: "evil",
+        searchTerms: ["Isengard", "Angrenost", "fortress", "Saruman", "palantír", "palantir"]
+    },
+    {
+        coords: [345, 450],
+        popup: {
+          title: "Battle of Isengard",
+          date: "[March 3, T.A. 3019]",
+          description: "The Battle of Isengard saw the Ents and Huorns assault Saruman's fortress in retaliation for his destruction of Fangorn. The battle culminated in the flooding of Isengard."
+        },
+        iconType: "battle",
+        searchTerms: ["Battle of Isengard", "flooding", "Dam", "Isengard battle"]
+    },
+    {
+        coords: [300, 480],
+        popup: {
+          title: "Helm's Deep",
+          date: "",
+          description: "Helm's Deep, a stronghold in the White Mountains of Rohan, was famous for its fortifications, including the Hornburg, which played a pivotal role in the defense against Saruman's forces."
+        },
+        iconType: "humans",
+        searchTerms: ["Helm's Deep", "stronghold", "Rohan stronghold", "Rohan deep", "Helms deep", "Helm's stronghold", "Helms stronghold", "Hornburg", "Helm", "Deep", "Helm deep"]
+    },
+    {
+        coords: [305, 485],
+        popup: {
+          title: "Battle of the Hornburg",
+          date: "[March 3-4, T.A. 3019]",
+          description: "The Battle of the Hornburg took place at Helm's Deep in Rohan. The Rohirrim, led by Théoden and Erkenbrand, repelled Saruman's Uruk-hai in a crucial victory."
+        },
+        iconType: "battle",
+        searchTerms: ["Battle of the Hornburg", "Erkenbrand", "Hornburg battle", "Helm's deep battle", "Battle helm's deep", "Battle of helm's deep", "Battle at helm's deep", "helms deep battle", "battle of helms deep", "battle at helms deep", "helms battle", "Battle of the Helm's Deep"]
+    },
+    {
+        coords: [288, 505],
+        popup: {
+          title: "Edoras",
+          date: "",
+          description: "Edoras, the capital of Rohan, housed the Golden Hall of Meduseld. It became Rohan's capital after King Eorl and his son Brego constructed it in T.A. 2569."
+        },
+        iconType: "humans",
+        searchTerms: ["Edoras", "Rohan capital", "Golden Hall", "Meduseld", "King Eorl"]
+    },
+    {
+        coords: [263, 510],
+        popup: {
+          title: "Paths of the Dead",
+          date: "",
+          description: "The Paths of the Dead, a haunted passage through the White Mountains, linked Rohan's Harrowdale to Gondor’s Blackroot Vale."
+        },
+        iconType: "humans",
+        searchTerms: ["Paths of the Dead", "haunted passage"]
+    },
+    {
+        coords: [300, 605],
+        popup: {
+          title: "Boromir",
+          date: "[February 26, T.A. 3019]",
+          description: "Boromir perished at Amon Hen, attempting to protect Merry and Pippin from Saruman's Orcs. He killed many of them before being struck down by arrows."
+        },
+        iconType: "death",
+        searchTerms: ["Boromir", "Boromir death", "Boromir dead", "Death Boromir", "Boromir shot"]
+    },
+    {
+        coords: [226, 654],
+        popup: {
+          title: "Minas Tirith",
+          date: "",
+          description: "Minas Tirith, initially built as Minas Anor by the Númenóreans, became the capital of Gondor in T.A. 1640 after the move from Osgiliath."
+        },
+        iconType: "humans",
+        searchTerms: ["Minas Tirith", "Minas Anor", "Capital of Gondor", "Gondor capital"]
+    },
+    {
+        coords: [230, 656],
+        popup: {
+          title: "Battle of Pelennor Fields",
+          date: "[March 15, T.A. 3019]",
+          description: "The Battle of the Pelennor Fields was the decisive conflict in the War of the Ring, where Sauron's forces besieged Minas Tirith, only to be defeated after the death of the Witch-king."
+        },
+        iconType: "battle",
+        searchTerms: ["Battle of Pelennor Fields", "Minas Tirith battle", "Pelennor Fields battle", "Pelennor Fields", "Minas Anor battle", "Osgiliath battle"]
+    },
+    {
+        coords: [230, 662],
+        popup: {
+          title: "Osgiliath",
+          date: "",
+          description: "Osgiliath, established by Isildur and Anárion, was once the capital of Gondor. It remained so until T.A. 1640, when the capital moved to Minas Tirith."
+        },
+        iconType: "humans",
+        searchTerms: ["Osgiliath", "Gondor city", "City Gondor", "City of Gondor", "City in Gondor"]
+    },
+    {
+        coords: [230, 680],
+        popup: {
+          title: "Minas Morgul",
+          date: "",
+          description: "Minas Morgul, originally Minas Ithil, fell to Sauron's forces and became the seat of the Witch-king of Angmar, replacing its twin city, Minas Tirith."
+        },
+        iconType: "evil",
+        searchTerms: ["Minas Morgul", "Minas Ithil", "twin city", "Morgul", "Ithil"]
+    },
+    {
+        coords: [240, 690],
+        popup: {
+          title: "Shelob",
+          date: "[March 12, T.A. 3019]",
+          description: "Shelob, the monstrous daughter of Ungoliant, ambushed Sam and Frodo in her lair, intending to devour them. Gollum led them into her tunnels, hoping to retrieve the Ring after their demise."
+        },
+        iconType: "encounter",
+        searchTerms: ["Shelob", "Ungoliant", "Spider", "Mordor spider"]
+    },
+    {
+        coords: [295, 690],
+        popup: {
+          title: "Black Gate (Morannon)",
+          date: "",
+          description: "The Black Gate, the primary entrance to Mordor, was constructed by Sauron as part of his fortifications in S.A. 1000."
+        },
+        iconType: "evil",
+        searchTerms: ["Black Gate", "Morannon", "Mordor entrance", "Entrance Mordor", "Entrance to Mordor", "Mordor Gate", "Gate"]
+    },
+    { 
+        coords: [235, 720], 
+        popup: { 
+            title: "Mount Doom (Orodruin, Amon Amarth)", 
+            date: "", 
+            description: "Mount Doom was created by Melkor in the First Age. In the Second Age, when Sauron selected Mordor as his realm, the presence of Orodruin, or Mount Doom, played a key role in his decision. The mountain erupted in S.A. 3429, marking the beginning of Sauron's assault on Gondor, and it became known as Amon Amarth, or 'Mount Doom.' It was here that Sauron forged the One Ring, and it was also the site of its destruction by Gollum." 
+        }, 
+        iconType: "evil", 
+        searchTerms: ["Mount Doom", "Volcano", "Doom", "Orodruin", "Amon Amarth", "Amarth", "Mt Doom", "Mount Orodruin", "Mt Orodruin"]
+    },
+    { 
+        coords: [259, 751], 
+        popup: { 
+            title: "Barad-dûr", 
+            date: "", 
+            description: "Barad-dûr, the Dark Tower, was the primary stronghold of Sauron located on the Plateau of Gorgoroth in Mordor. Construction began around S.A. 1000 and took 600 years to complete with the power of the One Ring. Following Sauron's defeat by Isildur, the tower was partially destroyed, but plans for its reconstruction started in T.A. 2951." 
+        }, 
+        iconType: "evil", 
+        searchTerms: ["Barad-dûr", "Dark Tower", "Black Tower", "Barad dur", "Barad-dur", "Mordor Tower", "Sauron Tower", "Eye", "Eye of Sauron", "Sauron Eye"]
+    },
+    { 
+        coords: [555, 178], 
+        popup: { 
+            title: "Grey Havens (Mithlond)", 
+            date: "", 
+            description: "The Grey Havens, established by the Elves of Lindon in S.A. 1, were famed for their excellent harbor and numerous ships, which were used by the Eldar to depart Middle-earth for Eressëa or Valinor." 
+        }, 
+        iconType: "elves", 
+        searchTerms: ["Grey Havens", "Mithlond", "Elves"]
+    },
+    { 
+        coords: [370, 490], 
+        popup: { 
+            title: "Merry and Pippin meet Treebeard", 
+            date: "[February 29, T.A. 3019]", 
+            description: "After escaping from Saruman's Orcs, Merry and Pippin were found by Treebeard in Fangorn Forest. He welcomed them to the WellingHall, a place deep within the forest." 
+        }, 
+        iconType: "encounter", 
+        searchTerms: ["Treebeard", "Ent", "Tree", "Fangorn"]
+    },
+    { 
+        coords: [550, 280], 
+        popup: { 
+            title: "The Shire", 
+            date: "", 
+            description: "The Shire, a peaceful land in the northwest of Middle-earth, was home to the Hobbits, including Frodo, Sam, Merry, and Pippin. It is known for its rural beauty, rolling hills, and idyllic lifestyle." 
+        }, 
+        iconType: "hobbits", 
+        searchTerms: ["The Shire", "Shire", "Hobbits", "Frodo", "Sam", "Merry", "Pippin", "Middle-earth"]
+    },
+    { 
+        coords: [450, 250], 
+        popup: { 
+            title: "Brandywine River", 
+            date: "", 
+            description: "The Brandywine River marks the eastern border of the Shire. It is an important river in Hobbit culture, with key crossings at Brandywine Bridge and the location of Buckland." 
+        }, 
+        iconType: "river", 
+        searchTerms: ["Brandywine River", "Brandywine", "Brandy"]
+    },
+    { 
+        coords: [330, 600], 
+        popup: { 
+            title: "Anduin River", 
+            date: "", 
+            description: "The Anduin, also known as The Great River, is the longest river in Middle-earth, running from the Misty Mountains in the north to the Bay of Belfalas in the south. It played a key role in the War of the Ring and was traveled by numerous characters." 
+        }, 
+        iconType: "river", 
+        searchTerms: ["Anduin", "Anduin River", "Great River", "The Great River"]
+    },
+    { 
+        coords: [320, 500], 
+        popup: { 
+            title: "Rohan", 
+            date: "", 
+            description: "Rohan, known as the Kingdom of Riders, was a land of vast plains and horse lords. It played a significant role in the War of the Ring, especially in the Battle of Helm's Deep." 
+        }, 
+        iconType: "humans", 
+        searchTerms: ["Rohan", "Horse Lords"]
+    },
+    { 
+        coords: [490, 470], 
+        popup: { 
+            title: "Eregion", 
+            date: "", 
+            description: "Eregion, known as Hollin, was an Elven realm located west of the Misty Mountains. It was the birthplace of the Rings of Power and the home of Celebrimbor, who forged the Three Rings of the Elves." 
+        }, 
+        iconType: "elves", 
+        searchTerms: ["Eregion", "Hollin", "Rings of Power"]
+    },
+    { 
+        coords: [500, 300], 
+        popup: { 
+            title: "Eriador", 
+            date: "", 
+            description: "Eriador is a large region in the northwest of Middle-earth, encompassing lands like the Shire, Rivendell, and Bree. It was home to the Dúnedain and several important locations in the story." 
+        }, 
+        iconType: "humans", 
+        searchTerms: ["Eriador"]
+    },
+    { 
+        coords: [180, 580], 
+        popup: { 
+            title: "Gondor", 
+            date: "", 
+            description: "Gondor, one of the great realms of Men, was located at the southern end of the Anduin River. It played a key role in the War of the Ring, with Minas Tirith as its capital." 
+        }, 
+        iconType: "humans", 
+        searchTerms: ["Gondor", "Númenóreans", "Numenoreans"]
+    },
+    { 
+        coords: [500, 500], 
+        popup: { 
+            title: "Misty Mountains", 
+            date: "", 
+            description: "The Misty Mountains, also known as Hithaeglir in Sindarin, are a major mountain range in central Middle-earth. They are known for their dangerous peaks, home to many creatures like goblins and trolls, and for being the path of Thorin's Company." 
+        }, 
+        iconType: "mountains", 
+        searchTerms: ["Misty Mountains", "Misty", "Hithaeglir"]
+    },
+
+
+
+
+
+
+    {
+        coords: [320, 520],
+        popup: {
+            title: "Old Forest",
+            date: "",
+            description: "The Old Forest was an ancient woodland on the borders of Buckland. It was known for its mysterious and sometimes menacing character, particularly near the Withywindle valley, where Old Man Willow resided."
+        },
+        iconType: "forest",
+        searchTerms: ["Old Forest", "Withywindle", "ancient forest"]
+    },
+    {
+        coords: [370, 490],
+        popup: {
+            title: "Last Bridge",
+            date: "",
+            description: "The Last Bridge, spanning the River Hoarwell, was a critical crossing point for travelers heading to Rivendell or further east."
+        },
+        iconType: "humans",
+        searchTerms: ["Last Bridge", "Hoarwell"]
+    },
+    {
+        coords: [365, 495],
+        popup: {
+            title: "Ford of Rivendell",
+            date: "",
+            description: "The Ford of Rivendell, near the River Bruinen, was where Frodo and his companions escaped the Nazgûl with the help of Elrond's magic."
+        },
+        iconType: "elves",
+        searchTerms: ["Rivendell Ford"]
+    },
+    {
+        coords: [360, 490],
+        popup: {
+            title: "Bruinen (Loudwater)",
+            date: "",
+            description: "The River Bruinen, also known as Loudwater, flows near Rivendell. Its waters were enchanted by Elrond to protect against enemies."
+        },
+        iconType: "river",
+        searchTerms: ["Bruinen", "Loudwater", "River", "Loudwater river", "Bruinen river", "River Bruinen", "River Loudwater"]
+    },
+    {
+        coords: [390, 480],
+        popup: {
+            title: "Mirror of Galadriel",
+            date: "",
+            description: "The Mirror of Galadriel was a magical basin in Lothlórien that allowed those who gazed into it to see visions of the past, present, or possible futures."
+        },
+        iconType: "elves",
+        searchTerms: ["Mirror of Galadriel"]
+    },
+    {
+        coords: [400, 500],
+        popup: {
+            title: "Isen",
+            date: "",
+            description: "The River Isen flowed near Isengard and the Ford of Isen, a key battleground during the War of the Ring."
+        },
+        iconType: "river",
+        searchTerms: ["Isen", "River Isen", "Isen river", "Angren", "Angren river", "River Angren"]
+    },
+    {
+        coords: [380, 510],
+        popup: {
+            title: "Fangorn Forest",
+            date: "",
+            description: "Fangorn Forest, home of the Ents, was an ancient woodland. Treebeard, the eldest Ent, resided here."
+        },
+        iconType: "forest",
+        searchTerms: ["Fangorn Forest", "Ents"]
+    },
+    {
+        coords: [410, 540],
+        popup: {
+            title: "White Mountains",
+            date: "",
+            description: "The White Mountains were a significant mountain range in Gondor and Rohan, home to the Paths of the Dead and the Blackroot Vale."
+        },
+        iconType: "mountains",
+        searchTerms: ["White Mountains"]
+    },
+    {
+        coords: [435, 530],
+        popup: {
+            title: "Andúril",
+            date: "",
+            description: "Andúril, the Flame of the West, was the reforged sword of Aragorn, once Narsil. It symbolized his rightful claim to the throne of Gondor."
+        },
+        iconType: "battle",
+        searchTerms: ["Andúril", "Flame of the West", "Narsil"]
+    },
+    {
+        coords: [400, 510],
+        popup: {
+            title: "Blackroot Vale",
+            date: "",
+            description: "The Blackroot Vale, in the White Mountains, was the home of the Dead Men of Dunharrow who pledged their service to Aragorn."
+        },
+        iconType: "death",
+        searchTerms: ["Blackroot Vale"]
+    },
+    {
+        coords: [370, 470],
+        popup: {
+            title: "Amon Hen",
+            date: "",
+            description: "Amon Hen, the Hill of Seeing, was where the Fellowship broke apart. Boromir died defending Merry and Pippin here."
+        },
+        iconType: "battle",
+        searchTerms: ["Amon Hen", "Hill of Seeing"]
+    },
+    {
+        coords: [460, 470],
+        popup: {
+            title: "Arnor",
+            date: "",
+            description: "Arnor, the northern kingdom of the Dúnedain, was Gondor's sister realm. It fell into decline after the death of its kings."
+        },
+        iconType: "humans",
+        searchTerms: ["Arnor", "Northern Kingdom"]
+    },
+    {
+        coords: [370, 495],
+        popup: {
+            title: "Council of Elrond",
+            date: "",
+            description: "The Council of Elrond, held in Rivendell, was where the Fellowship of the Ring was formed to destroy the One Ring in Mount Doom."
+        },
+        iconType: "encounter",
+        searchTerms: ["Council of Elrond", "Fellowship of the Ring"]
+    },
+    {
+        coords: [500, 520],
+        popup: {
+            title: "Mordor",
+            date: "",
+            description: "Mordor, the land of shadow, was Sauron's stronghold. It housed Mount Doom, where the One Ring was forged and ultimately destroyed."
+        },
+        iconType: "evil",
+        searchTerms: ["Mordor", "Land of Shadow"]
+    },
+    {
+        coords: [505, 525],
+        popup: {
+            title: "Gorgoroth",
+            date: "",
+            description: "Gorgoroth, a desolate plateau in Mordor, was the site of Sauron's forges and the heart of his dark power."
+        },
+        iconType: "evil",
+        searchTerms: ["Gorgoroth", "Mordor plateau", "dark forges", "Gorgoroth plateau", "Plateau of Gorgoroth"]
+    },
+    {
+        coords: [300, 470],
+        popup: {
+            title: "Lindon",
+            date: "",
+            description: "Lindon, ruled by Gil-galad, was an Elven kingdom in the west of Middle-earth, known as a haven for Elves departing to the Undying Lands."
+        },
+        iconType: "elves",
+        searchTerms: ["Lindon"]
+    },
+    {
+        coords: [380, 510],
+        popup: {
+            title: "Entmoot (Council of Ents)",
+            date: "",
+            description: "The Entmoot, a gathering of Ents led by Treebeard, decided to march against Saruman after his destruction of Fangorn Forest."
+        },
+        iconType: "encounter",
+        searchTerms: ["Entmoot", "Council of Ents", "Ent Council", "Ent moot"]
+    },
+    {
+        coords: [360, 505],
+        popup: {
+            title: "Buckland",
+            date: "",
+            description: "Buckland, a region of the Shire, was home to the Brandybucks. Frodo began his journey here after leaving Bag End."
+        },
+        iconType: "hobbits",
+        searchTerms: ["Buckland", "Brandybucks"]
+    },
+    {
+        coords: [355, 510],
+        popup: {
+            title: "Brandywine Bridge",
+            date: "",
+            description: "The Brandywine Bridge crossed the River Baranduin and connected the Shire to Buckland."
+        },
+        iconType: "hobbits",
+        searchTerms: ["Brandywine Bridge", "Branduin Bridge"]
+    },
+    {
+        coords: [350, 515],
+        popup: {
+            title: "Farmer Maggot",
+            date: "",
+            description: "Farmer Maggot was a Hobbit of the Marish known for his mushroom fields and his loyal hounds. He aided Frodo on his journey."
+        },
+        iconType: "hobbits",
+        searchTerms: ["Farmer Maggot", "Marish", "Maggot", "Farmer", "Maggot Farm", "Farmer Maggot's Farm"]
+    },
+    {
+        coords: [495, 520],
+        popup: {
+            title: "Sarn Gebir",
+            date: "",
+            description: "The Sarn Gebir rapids on the River Anduin posed a perilous challenge for the Fellowship on their journey south."
+        },
+        iconType: "river",
+        searchTerms: ["Sarn Gebir", "rapids"]
+    },
+    {
+        coords: [490, 515],
+        popup: {
+            title: "Falls of Rauros",
+            date: "",
+            description: "The Falls of Rauros, on the River Anduin, marked the breaking point of the Fellowship, where Boromir was slain."
+        },
+        iconType: "river",
+        searchTerms: ["Falls of Rauros", "Waterfall", "Waterfalls", "Rauros waterfall", "Rauros waterfalls", "Waterfalls of Rauros", "Waterfall of Rauros"]
+    },
+    {
+        coords: [475, 510],
+        popup: {
+            title: "Emyn Muil",
+            date: "",
+            description: "Emyn Muil, a maze of rocky hills, was where Frodo and Sam wandered before meeting Gollum on their way to Mordor."
+        },
+        iconType: "humans",
+        searchTerms: ["Emyn Muil"]
+    },
+    {
+        coords: [470, 500],
+        popup: {
+            title: "The Argonath",
+            date: "",
+            description: "The Argonath, the Pillars of Kings, marked the northern border of Gondor. These colossal statues on the Anduin river depicted Isildur and Anárion."
+        },
+        iconType: "humans",
+        searchTerms: ["Argonath", "Pillars of Kings", "Statues of Kings", "Anduin statues", "Anduin pillars"]
+    },
+    {
+        coords: [440, 490],
+        popup: {
+            title: "Westfold",
+            date: "",
+            description: "The Westfold, a region of Rohan, was devastated by Saruman's forces during the War of the Ring."
+        },
+        iconType: "humans",
+        searchTerms: ["Westfold"]
+    },
+    {
+        coords: [400, 500],
+        popup: {
+            title: "Ford of Isen",
+            date: "",
+            description: "The Ford of Isen was a strategic crossing and the site of two battles during Saruman's campaign against Rohan."
+        },
+        iconType: "battle",
+        searchTerms: ["Ford of Isen", "Isen Ford"]
+    },
+
+
+
+
+];
+
+
+
 
 const layers = { quests: {}, places: {}, events: {}, paths: {} };
 
@@ -422,6 +1199,100 @@ toggleButton.addEventListener('click', () => {
         toggleButton.textContent = '>'; 
     } else {
         toggleButton.textContent = '<'; 
+    }
+});
+
+let previousMarker = null; 
+
+function searchPlace() {
+    const icons = {
+        hobbits: L.icon({
+            iconUrl: 'hobbits.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        }),
+        elves: L.icon({
+            iconUrl: 'elves.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        }),
+        dwarves: L.icon({
+            iconUrl: 'dwarves.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        }),
+        humans: L.icon({
+            iconUrl: 'humans.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        }),
+        evil: L.icon({
+            iconUrl: 'evil.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        }),
+        death: L.icon({
+            iconUrl: 'death.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        }),
+        battle: L.icon({
+            iconUrl: 'battle.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        }),
+        encounter: L.icon({
+            iconUrl: 'encounter.svg',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+        })
+    };    
+    
+    const searchQuery = document.getElementById('place-search').value.toLowerCase().trim();
+    console.log("Search query:", searchQuery);
+
+    if (!searchQuery) return;
+
+    const place = searchData.find(place =>
+        place.searchTerms.some(term => term.toLowerCase() === searchQuery)
+    );
+
+    if (place) {
+        const { coords, popup: { title, description, date }, iconType } = place;
+        const icon = icons[iconType] || icons.humans;
+
+        if (previousMarker) {
+            map.removeLayer(previousMarker);
+        }
+
+        previousMarker = L.marker(coords, { icon })
+            .bindPopup(`
+                <div class="popup-content">
+                    <h3 class="popup-title">${title}</h3>
+                    <div class="popup-divider"></div>
+                    <h4>${date}</h4>
+                    <p>${description}</p>
+                </div>
+            `)
+            .addTo(map);
+
+        map.setView(coords, map.getZoom());
+        console.log("Place found:", place);
+    }
+}
+
+document.getElementById('search-button').addEventListener('click', searchPlace);
+document.getElementById('place-search').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+        searchPlace();
     }
 });
 

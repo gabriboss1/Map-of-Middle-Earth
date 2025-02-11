@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interactive Map of Middle-Earth</title>
+    
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="icon" type="image/png" href="icon2.png">
     <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 </head>
@@ -17,6 +18,10 @@
         <!-- Sidebar Section -->
         <div id="sidebar">
             <div id="logo-title">Map of Middle-Earth</div>
+            <div id="search-bar-container">
+                <input type="text" id="place-search" placeholder="Search for a place...">
+                <button id="search-button">Search</button>
+            </div>
             <h2>Paths</h2>
             <ul>
                 <li><label><input type="checkbox" value="All"> All</label></li>
@@ -61,7 +66,7 @@
                 <p>Interactive map created with <a href="https://leafletjs.com/" target="_blank">Leaflet.js</a> and <a href="https://github.com/Leaflet/Leaflet.markercluster" target="_blank">Leaflet.markercluster</a>.</p>
             </div>        
             <div id="copyright-bar">
-                <p>&copy; 2024 Middle-Earth Interactive Map. All rights reserved.</p>
+                <p>&copy; 2025 Middle-Earth Interactive Map. All rights reserved.</p>
             </div>
         
         </div>
