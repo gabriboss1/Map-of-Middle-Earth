@@ -1,0 +1,2876 @@
+[
+  {
+    "era": "Dawn",
+    "date": "Before time",
+    "title": "Music of the Ainur",
+    "description": "Ilúvatar invites the Ainur to make music together. Even the discord that Melkor introduces finds a place in the vision of a world.",
+    "place": "Timeless Halls",
+    "coords": null,
+    "source": "The Silmarillion · Ainulindalë",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e0.webp"
+  },
+  {
+    "era": "Dawn",
+    "date": "Before the Sun",
+    "title": "The Valar enter the world",
+    "description": "Ilúvatar gives the vision reality. Those who descend into the new universe to shape the world find that their work has barely begun.",
+    "place": "Arda",
+    "coords": null,
+    "source": "The Silmarillion · Ainulindalë",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e1.webp"
+  },
+  {
+    "era": "Dawn",
+    "date": "Days before Days",
+    "title": "The Two Lamps",
+    "description": "Aulë sets two immense lamps on pillars. Where their light mingles, the Valar make their first home on an island in a lake.",
+    "place": "Almaren",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 1",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e2.webp"
+  },
+  {
+    "era": "Dawn",
+    "date": "Days before Days",
+    "title": "The fall of the Lamps",
+    "description": "Melkor brings down the pillars. Fire and flood destroy Almaren, and the Valar withdraw west across the sea to Aman.",
+    "place": "Almaren",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 1",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e3.webp"
+  },
+  {
+    "era": "Dawn",
+    "date": "Y.T. 1",
+    "title": "The Two Trees flower",
+    "description": "Yavanna sings on a green mound. Telperion and Laurelin grow there, and the alternating silver and gold of their light mark the hours in Valinor.",
+    "place": "Valinor",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 1",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e4.webp"
+  },
+  {
+    "era": "Dawn",
+    "date": "Years of the Trees",
+    "title": "Aulë shapes the Dwarves",
+    "description": "Aulë longs for pupils to teach his craft. Ilúvatar grants life to the seven Fathers of the Dwarves, who must sleep until the Elves awaken.",
+    "place": "Middle-earth",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 2",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e5.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1050",
+    "title": "The Elves awaken",
+    "description": "Under the stars, the first Elves open their eyes by the waters of Cuiviénen in the far east. Their awakening begins the First Age.",
+    "place": "Cuiviénen",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 3",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e6.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1085",
+    "title": "Oromë finds the Elves",
+    "description": "Riding east on Nahar, Oromë hears voices singing beside the water. He brings news of the Elves to the other Valar.",
+    "place": "Cuiviénen",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 3",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e7.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1099",
+    "title": "The capture of Melkor",
+    "description": "The Valar break into Melkor’s northern fortress. Tulkas overcomes him, and the victors carry him in chains to face judgment in the West.",
+    "place": "Utumno",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 3",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e8.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1105",
+    "title": "The Great Journey begins",
+    "description": "Ingwë, Finwë and Elwë return from Aman and urge their people to follow them west. Some Elves choose to stay beside the waters where they woke.",
+    "place": "Cuiviénen",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 3",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e9.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1115",
+    "title": "A parting at the river",
+    "description": "The sight of the Misty Mountains gives some of the Teleri pause. Led by Lenwë, they follow the river south and become known as the Nandor.",
+    "place": "Anduin",
+    "coords": [
+      330,
+      600
+    ],
+    "source": "The Silmarillion · Ch. 3",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e10.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1130",
+    "title": "Elwë meets Melian",
+    "description": "Elwë follows a nightingale’s song into the woods. He and Melian stand hand in hand for years while his people search for him.",
+    "place": "Nan Elmoth",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 4",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e11.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1140",
+    "title": "A city in the pass",
+    "description": "The Vanyar and Noldor build Tirion on a hill between the sea and Valinor. From its towers they can look east to the stars.",
+    "place": "Tirion",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 5",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e12.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1250",
+    "title": "Fëanor devises the Tengwar",
+    "description": "Fëanor develops a script whose letter shapes reflect how sounds are made. Later scribes will adapt his system to many languages of Middle-earth.",
+    "place": "Tirion",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 6",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e13.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1362",
+    "title": "Galadriel is born",
+    "description": "Finarfin and Eärwen welcome a daughter. Known first as Artanis and Nerwen, she will cross the grinding ice into Middle-earth and become the Lady of Lórien.",
+    "place": "Eldamar",
+    "coords": null,
+    "source": "Unfinished Tales · The History of Galadriel and Celeborn",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e14.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1450",
+    "title": "The making of the Silmarils",
+    "description": "Fëanor captures the mingled light of the Two Trees in three jewels. He alone knows the secret of the substance that holds their light.",
+    "place": "Valinor",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 7",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e15.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1495",
+    "title": "The darkening of Valinor",
+    "description": "While the Valar feast, Melkor strikes the Two Trees. Ungoliant drains them dry and leaves the land in darkness.",
+    "place": "Valinor",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 8",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e16.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1495",
+    "title": "The theft of the Silmarils",
+    "description": "Melkor kills Finwë at the gates of Formenos and steals the three jewels. Fëanor gives the murderer a new name, Morgoth.",
+    "place": "Formenos",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 9",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e17.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1495",
+    "title": "The oath of Fëanor",
+    "description": "Fëanor and his seven sons swear to pursue anyone who withholds a Silmaril from them. The oath will follow them across the sea.",
+    "place": "Tirion",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 9",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e18.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1495",
+    "title": "The First Kinslaying",
+    "description": "The Teleri refuse to surrender their ships. Fighting breaks out on the quays, and the Noldor seize the fleet at the cost of many lives.",
+    "place": "Alqualondë",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 9",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e19.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.T. 1497",
+    "title": "Battle under the Stars",
+    "description": "The newly arrived Noldor defeat Morgoth’s forces. Fëanor pursues the retreating enemy too far ahead of his companions and falls to the Balrogs.",
+    "place": "Beleriand",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 13",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e20.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 1",
+    "title": "The first sunrise",
+    "description": "The last flower and fruit of the Two Trees become the Moon and the Sun. At the first sunrise, Men awaken in the east of Middle-earth.",
+    "place": "Hildórien",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 11–12",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e21.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 5",
+    "title": "Fingon rescues Maedhros",
+    "description": "A voice answers Fingon’s song from high on a cliff. With the eagle Thorondor’s help he reaches Maedhros, who has been shackled to the rock.",
+    "place": "Thangorodrim",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 13",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e22.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 60",
+    "title": "The siege of Angband",
+    "description": "Fingolfin and Maedhros catch Morgoth’s forces between their armies. After their victory the Noldor keep watch over Angband for nearly four centuries.",
+    "place": "Angband",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 13",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e23.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 116",
+    "title": "The hidden city",
+    "description": "Turgon finishes building Gondolin inside a ring of mountains. His people leave Nevrast in secret, taking the road into the hidden valley.",
+    "place": "Gondolin",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 15",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e24.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 310",
+    "title": "Finrod meets the Edain",
+    "description": "Finrod comes upon Bëor’s people asleep by a campfire. They wake to hear an Elf playing their own harp and singing of the West.",
+    "place": "Ossiriand",
+    "coords": [
+      583,
+      119
+    ],
+    "source": "The Silmarillion · Ch. 17",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e25.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 455",
+    "title": "Battle of Sudden Flame",
+    "description": "Rivers of fire pour out of the north. The grassy plain of Ard-galen becomes a waste of ash, and the siege of Angband breaks.",
+    "place": "Ard-galen",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 18",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e26.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 456",
+    "title": "Fingolfin challenges Morgoth",
+    "description": "Fingolfin rides alone to Angband and calls Morgoth out to fight. He wounds the Dark Lord seven times before Morgoth crushes him.",
+    "place": "Angband",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 18",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e27.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 466",
+    "title": "Beren and Lúthien win a Silmaril",
+    "description": "Lúthien sings Morgoth to sleep. Beren cuts a jewel from his crown, but at the gate the wolf Carcharoth bites off the hand that holds it.",
+    "place": "Angband",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 19",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e28.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 472",
+    "title": "Battle of Unnumbered Tears",
+    "description": "Betrayal breaks the alliance against Morgoth. Húrin and Huor hold the way open for Turgon to retreat to Gondolin with his people.",
+    "place": "Anfauglith",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 20",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e29.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 495",
+    "title": "The fall of Nargothrond",
+    "description": "Glaurung crosses the bridge built at Túrin’s urging and seizes the hidden stronghold. His gaze holds Túrin still while the captives are led away.",
+    "place": "Nargothrond",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 21",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e30.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 499",
+    "title": "The death of Glaurung",
+    "description": "Túrin strikes the dragon from beneath as it crosses a gorge. With his last words Glaurung reveals the kinship of Túrin and Nienor.",
+    "place": "Brethil",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 21",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e31.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 506",
+    "title": "The ruin of Doriath",
+    "description": "Fëanor’s sons attack Dior to claim the Silmaril. His daughter Elwing survives, and the jewel eventually reaches the mouths of Sirion with her.",
+    "place": "Menegroth",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 22",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e32.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 510",
+    "title": "The fall of Gondolin",
+    "description": "Maeglin’s betrayal exposes the hidden city to Morgoth. Tuor and Idril lead survivors, including their young son Eärendil, through a secret passage.",
+    "place": "Gondolin",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 23",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e33.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 538",
+    "title": "The last Kinslaying",
+    "description": "The surviving sons of Fëanor attack the refugees at Sirion. Elwing leaps into the sea with the Silmaril and, in the form of a bird, finds Eärendil’s ship.",
+    "place": "Havens of Sirion",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 24",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e34.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 542",
+    "title": "Eärendil’s plea",
+    "description": "Guided by the Silmaril, Eärendil reaches Aman. He asks the Valar for mercy on behalf of both Elves and Men in Middle-earth.",
+    "place": "Valinor",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 24",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e35.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 545–587",
+    "title": "The War of Wrath",
+    "description": "The host of the West overthrows Morgoth. Eärendil brings down the dragon Ancalagon, and much of Beleriand sinks beneath the sea.",
+    "place": "Beleriand",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 24",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e36.webp"
+  },
+  {
+    "era": "First Age",
+    "date": "Y.S. 590",
+    "title": "The end of the First Age",
+    "description": "The Valar cast Morgoth into the Void. The brothers Elrond and Elros face a choice of destinies. Elrond joins the Elves and Elros chooses mortality.",
+    "place": "Arda",
+    "coords": null,
+    "source": "The Silmarillion · Ch. 24",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e37.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 1",
+    "title": "The Grey Havens are founded",
+    "description": "Círdan establishes a port on the Gulf of Lune. West of the Blue Mountains, Gil-galad rules the surviving lands of Lindon.",
+    "place": "Grey Havens",
+    "coords": [
+      556,
+      179
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e38.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 32",
+    "title": "The island kingdom of Númenor",
+    "description": "The Edain sail west to an island raised for them in the Great Sea. Elros, brother of Elrond, becomes their first king.",
+    "place": "Númenor",
+    "coords": null,
+    "source": "The Silmarillion · Akallabêth",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e39.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 600",
+    "title": "A ship from Númenor",
+    "description": "Vëantur sails east from Númenor to the Grey Havens. His voyage opens a sea route between the island kingdom and the peoples of Middle-earth.",
+    "place": "Grey Havens",
+    "coords": [
+      556,
+      179
+    ],
+    "source": "Unfinished Tales · Aldarion and Erendis",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e40.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 750",
+    "title": "The smiths of Eregion",
+    "description": "The Noldor found Eregion near the western doors of Khazad-dûm. Trade and friendship grow between the smiths on either side of the mountains.",
+    "place": "Eregion",
+    "coords": [
+      493,
+      465
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e41.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "c. S.A. 1000",
+    "title": "Work begins on the Dark Tower",
+    "description": "Sauron chooses Mordor for his stronghold. Building his great fortress of Barad-dûr will occupy the next six centuries.",
+    "place": "Barad-dûr",
+    "coords": [
+      261,
+      751
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e42.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 1200",
+    "title": "The Lord of Gifts",
+    "description": "Sauron comes to the Elves under the name Annatar. Gil-galad distrusts him, but the smiths of Eregion welcome what he can teach them.",
+    "place": "Eregion",
+    "coords": [
+      493,
+      465
+    ],
+    "source": "The Silmarillion · Of the Rings of Power",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e43.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "c. S.A. 1500",
+    "title": "The Rings of Power",
+    "description": "The Elven smiths begin making the great Rings under Sauron’s instruction. He means to gain power over their wearers.",
+    "place": "Eregion",
+    "coords": [
+      493,
+      465
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e44.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "c. S.A. 1590",
+    "title": "The Three Rings",
+    "description": "Celebrimbor completes Narya, Nenya and Vilya. Sauron has never touched the Three, but the knowledge he taught the smiths still binds them to his design.",
+    "place": "Eregion",
+    "coords": [
+      493,
+      465
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e45.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "c. S.A. 1600",
+    "title": "Sauron forges the One Ring",
+    "description": "In the fires of Orodruin, Sauron pours much of his power into a single Ring. When he puts it on, the Elves perceive his purpose and take off their rings.",
+    "place": "Mount Doom",
+    "coords": [
+      254,
+      723
+    ],
+    "source": "The Silmarillion · Of the Rings of Power",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e46.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 1697",
+    "title": "The sack of Eregion",
+    "description": "Sauron’s army overruns the land of the smiths. Celebrimbor dies without betraying where the Three are hidden.",
+    "place": "Eregion",
+    "coords": [
+      493,
+      465
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e47.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 1697",
+    "title": "Elrond founds Rivendell",
+    "description": "Forced north by the fall of Eregion, Elrond establishes a refuge in a deep valley of the Bruinen. The Elves call it Imladris.",
+    "place": "Rivendell",
+    "coords": [
+      565,
+      494
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e48.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 1700",
+    "title": "A fleet saves Lindon",
+    "description": "Númenórean ships reach the coast in time to help Gil-galad. The allies turn back Sauron’s armies, which are driven out of Eriador the following year.",
+    "place": "Lindon",
+    "coords": [
+      585,
+      80
+    ],
+    "source": "Unfinished Tales · The History of Galadriel and Celeborn",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e49.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "c. S.A. 2251",
+    "title": "The Nazgûl appear",
+    "description": "Nine Men who received Rings of Power have faded from sight. As Ringwraiths, they now serve the will of Sauron.",
+    "place": "Middle-earth",
+    "coords": null,
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e50.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 2280",
+    "title": "Umbar becomes a fortress",
+    "description": "The Númenóreans strengthen the natural harbour of Umbar. Its sheltered waters give their fleets a base far down the southern coast.",
+    "place": "Umbar",
+    "coords": null,
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e51.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 2350",
+    "title": "The haven of the Faithful",
+    "description": "Númenórean mariners build Pelargir on the Anduin. It becomes a gathering place for islanders who keep their friendship with the Elves.",
+    "place": "Pelargir",
+    "coords": [
+      161,
+      634
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e52.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3261–3262",
+    "title": "Sauron surrenders",
+    "description": "Ar-Pharazôn lands at Umbar with an army so great that Sauron’s followers desert him. The king takes Sauron to Númenor as a prisoner.",
+    "place": "Umbar",
+    "coords": null,
+    "source": "The Silmarillion · Akallabêth",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e53.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3319",
+    "title": "The Downfall of Númenor",
+    "description": "At Sauron’s urging, Ar-Pharazôn sails against Aman. The sea engulfs Númenor. Nine ships carrying Elendil, his sons and their followers escape east.",
+    "place": "Númenor",
+    "coords": null,
+    "source": "The Silmarillion · Akallabêth",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e54.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3320",
+    "title": "The founding of Arnor",
+    "description": "Elendil makes his home beside Lake Evendim. His northern kingdom stretches across much of Eriador.",
+    "place": "Annúminas",
+    "coords": [
+      599,
+      253
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e55.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3320",
+    "title": "The founding of Gondor",
+    "description": "Isildur and Anárion rule together in the south. Their capital, Osgiliath, spans the Anduin between the towers of Minas Anor and Minas Ithil.",
+    "place": "Osgiliath",
+    "coords": [
+      231,
+      661
+    ],
+    "source": "The Silmarillion · Of the Rings of Power",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e56.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3429",
+    "title": "The first fall of Minas Ithil",
+    "description": "Sauron takes Isildur’s city and burns its White Tree. Isildur escapes with a seedling, while Anárion holds the river against the invaders.",
+    "place": "Minas Morgul",
+    "coords": [
+      230,
+      680
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e57.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3430",
+    "title": "The Last Alliance",
+    "description": "Gil-galad and Elendil unite their forces against Sauron. The armies of Elves and Men will assemble in the north before marching on Mordor.",
+    "place": "Middle-earth",
+    "coords": null,
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e58.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3431",
+    "title": "The allies gather at Imladris",
+    "description": "Elendil and Gil-galad bring their armies to Elrond’s valley. From here they will cross the Misty Mountains and follow the Anduin south.",
+    "place": "Rivendell",
+    "coords": [
+      565,
+      494
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e59.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3434",
+    "title": "Battle of Dagorlad",
+    "description": "The Last Alliance wins the plain before the Black Gate. Its armies enter Mordor and begin a seven-year siege of Barad-dûr.",
+    "place": "Dagorlad",
+    "coords": [
+      314,
+      683
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e60.webp"
+  },
+  {
+    "era": "Second Age",
+    "date": "S.A. 3441",
+    "title": "Isildur takes the Ring",
+    "description": "Gil-galad and Elendil die overthrowing Sauron on the slopes of Mount Doom. With the broken blade of Narsil, Isildur cuts the Ring from Sauron’s hand.",
+    "place": "Mount Doom",
+    "coords": [
+      254,
+      723
+    ],
+    "source": "The Silmarillion · Of the Rings of Power",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e61.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2 · 5 Oct",
+    "title": "The Ring is lost",
+    "description": "Orcs ambush Isildur’s company on its journey north. Trying to swim to safety, he loses the Ring in the Anduin and falls to enemy arrows.",
+    "place": "Gladden Fields",
+    "coords": [
+      517,
+      568
+    ],
+    "source": "Unfinished Tales · The Disaster of the Gladden Fields",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e62.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3",
+    "title": "The shards of Narsil",
+    "description": "Ohtar, Isildur’s squire, reaches Rivendell with the pieces of Elendil’s sword. They will remain an heirloom of the northern kings.",
+    "place": "Rivendell",
+    "coords": [
+      565,
+      494
+    ],
+    "source": "Unfinished Tales · The Disaster of the Gladden Fields",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e63.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 861",
+    "title": "Arnor divides",
+    "description": "Eärendur’s sons dispute the succession. The northern kingdom splits into Arthedain, Cardolan and Rhudaur, three realms that will struggle for control of Weathertop.",
+    "place": "Arnor",
+    "coords": [
+      607,
+      297
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e64.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "c. T.A. 1000",
+    "title": "The Wizards arrive",
+    "description": "The first of the Istari come to Middle-earth. Círdan sees what awaits Gandalf and entrusts him with Narya, the Ring of Fire.",
+    "place": "Grey Havens",
+    "coords": [
+      556,
+      179
+    ],
+    "source": "Unfinished Tales · The Istari",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e65.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "c. T.A. 1050",
+    "title": "Greenwood becomes Mirkwood",
+    "description": "A shadow spreads from the south of Greenwood the Great. As the woods grow dangerous, travellers give the forest a darker name.",
+    "place": "Mirkwood",
+    "coords": [
+      539,
+      631
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e66.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "c. T.A. 1300",
+    "title": "The rise of Angmar",
+    "description": "The chief of the Nazgûl establishes a realm in the north. From Angmar, the Witch-king sets out to destroy the heirs of Isildur.",
+    "place": "Carn Dûm",
+    "coords": [
+      700,
+      420
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e67.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 1409",
+    "title": "The watchtower falls",
+    "description": "Angmar’s army burns the tower on Amon Sûl. Its defenders carry the great seeing-stone away to Fornost before the hill is lost.",
+    "place": "Weathertop",
+    "coords": [
+      575,
+      386
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e68.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 1432–1447",
+    "title": "The Kin-strife",
+    "description": "Civil war drives King Eldacar into exile. He wins back his throne, but the defeated rebels escape to Umbar with much of Gondor’s fleet.",
+    "place": "Gondor",
+    "coords": [
+      195,
+      569
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e69.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 1601",
+    "title": "The founding of the Shire",
+    "description": "Marcho and Blanco lead Hobbits west from Bree across the Brandywine. The settlers count this crossing as the first year of the Shire calendar.",
+    "place": "Brandywine Bridge",
+    "coords": [
+      561,
+      289
+    ],
+    "source": "The Lord of the Rings · Prologue",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e70.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 1636",
+    "title": "The Great Plague",
+    "description": "Plague reaches Gondor. The king and all his children die, Osgiliath empties and the watch on the borders of Mordor lapses.",
+    "place": "Osgiliath",
+    "coords": [
+      231,
+      661
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e71.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 1974",
+    "title": "The last realm of Arnor falls",
+    "description": "The Witch-king takes Fornost. Arvedui, last king of Arthedain, flees north toward the ice of Forochel.",
+    "place": "Fornost",
+    "coords": [
+      608,
+      318
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e72.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 1975",
+    "title": "The defeat of Angmar",
+    "description": "Forces from Gondor and Lindon drive the Witch-king from the north. Glorfindel warns Eärnur that the enemy’s death lies far in the future.",
+    "place": "Fornost",
+    "coords": [
+      608,
+      318
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e73.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 1980",
+    "title": "Durin’s Bane awakens",
+    "description": "Deep beneath Khazad-dûm, miners searching for mithril awaken a Balrog. It kills King Durin VI. The next year his people abandon their halls.",
+    "place": "Moria",
+    "coords": [
+      473,
+      491
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e74.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 1999",
+    "title": "A new kingdom under the Mountain",
+    "description": "Thráin I establishes a home for Durin’s folk beneath the Lonely Mountain. In its depths the Dwarves discover the Arkenstone.",
+    "place": "Erebor",
+    "coords": [
+      635,
+      680
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e75.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2002",
+    "title": "Minas Ithil becomes Minas Morgul",
+    "description": "After two years of siege the Nazgûl seize the Tower of the Moon and its seeing-stone. Across the river, Minas Anor takes the name Minas Tirith.",
+    "place": "Minas Morgul",
+    "coords": [
+      230,
+      680
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e76.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2050",
+    "title": "The rule of the Stewards",
+    "description": "King Eärnur rides to meet a challenge from the Witch-king and never returns. Mardil takes charge of Gondor as its first Ruling Steward.",
+    "place": "Minas Tirith",
+    "coords": [
+      228,
+      653
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e77.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2063",
+    "title": "The Watchful Peace begins",
+    "description": "Gandalf enters Dol Guldur to discover who commands the fortress. Sauron slips away to the east before the wizard can identify him.",
+    "place": "Dol Guldur",
+    "coords": [
+      451,
+      597
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e78.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2460",
+    "title": "The shadow returns",
+    "description": "After almost four centuries Sauron returns to his stronghold in southern Mirkwood. The long Watchful Peace ends.",
+    "place": "Dol Guldur",
+    "coords": [
+      451,
+      597
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e79.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "c. T.A. 2463",
+    "title": "Déagol finds the Ring",
+    "description": "Pulled into the river by a fish, Déagol spots gold in the mud. Sméagol kills him for the Ring and eventually takes it beneath the mountains.",
+    "place": "Gladden Fields",
+    "coords": [
+      517,
+      568
+    ],
+    "source": "The Lord of the Rings · I.2",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e80.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2475",
+    "title": "The ruin of Osgiliath",
+    "description": "An army of Uruks sweeps across the Anduin. Boromir, son of Steward Denethor I, drives it back, but the city’s stone bridge lies in ruins.",
+    "place": "Osgiliath",
+    "coords": [
+      231,
+      661
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e81.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2510",
+    "title": "The founding of Rohan",
+    "description": "After Eorl and his riders rescue Gondor’s army, Steward Cirion grants them the grasslands of Calenardhon. A lasting alliance begins.",
+    "place": "Rohan",
+    "coords": [
+      337,
+      542
+    ],
+    "source": "Unfinished Tales · Cirion and Eorl",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e82.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2569",
+    "title": "The Golden Hall",
+    "description": "King Brego completes Meduseld. At the feast to mark the occasion his son Baldor vows to take the Paths of the Dead.",
+    "place": "Meduseld",
+    "coords": [
+      290,
+      505
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e83.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2590",
+    "title": "Thrór returns to Erebor",
+    "description": "Dragons force Durin’s folk out of the Grey Mountains. Thrór leads one group back to the Lonely Mountain while his brother Grór heads for the Iron Hills.",
+    "place": "Erebor",
+    "coords": [
+      635,
+      680
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e84.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2747",
+    "title": "Battle of Greenfields",
+    "description": "Bandobras Took leads the Hobbits against raiders from Mount Gram. Long afterwards, Shire families still tell how the Bullroarer defeated Golfimbul.",
+    "place": "Greenfields",
+    "coords": [
+      581,
+      279
+    ],
+    "source": "The Hobbit · Ch. 1",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e85.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2758–2759",
+    "title": "The Long Winter",
+    "description": "Driven from Edoras, King Helm Hammerhand holds the fortress in the west. He dies in the snow on one of his solitary raids outside the walls.",
+    "place": "Helm’s Deep",
+    "coords": [
+      300,
+      480
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e86.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2759",
+    "title": "Saruman receives the keys",
+    "description": "Steward Beren gives Saruman the keys of Orthanc. The wizard settles in the tower guarding the western approach to Rohan.",
+    "place": "Isengard",
+    "coords": [
+      353,
+      450
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e87.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2770",
+    "title": "Smaug takes the Mountain",
+    "description": "The dragon descends from the north, lays waste to Dale and drives the Dwarves from Erebor. The treasure of Thrór becomes his bed.",
+    "place": "Erebor",
+    "coords": [
+      635,
+      680
+    ],
+    "source": "The Hobbit · Ch. 1",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e88.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2799",
+    "title": "Battle of Azanulbizar",
+    "description": "The Dwarves defeat the Orcs outside Moria. Dáin kills Azog at the gate, but what he sees in the darkness keeps the victors from entering.",
+    "place": "Dimrill Dale",
+    "coords": [
+      470,
+      504
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Battle",
+    "story": "History",
+    "art":"paintings/e89.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2850",
+    "title": "Gandalf finds Thráin",
+    "description": "Gandalf discovers that the Necromancer is Sauron. In the dungeons a dying Dwarf gives him a map and a key for a son whose name he can no longer remember.",
+    "place": "Dol Guldur",
+    "coords": [
+      451,
+      597
+    ],
+    "source": "Unfinished Tales · The Quest of Erebor",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e90.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · 15 Mar",
+    "title": "A chance meeting in Bree",
+    "description": "Thorin Oakenshield has been looking for Gandalf. Their meeting on the road near Bree brings together two plans for dealing with the dragon in Erebor.",
+    "place": "Bree",
+    "coords": [
+      553,
+      333
+    ],
+    "source": "Unfinished Tales · The Quest of Erebor",
+    "kind": "Encounter",
+    "story": "The Hobbit",
+    "art":"paintings/e91.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Apr",
+    "title": "An unexpected party",
+    "description": "Thirteen Dwarves arrive at Bilbo’s door. Over supper, Thorin unfolds the story of his lost kingdom, and Gandalf produces a map and a key.",
+    "place": "Bag End",
+    "coords": [
+      558,
+      262
+    ],
+    "source": "The Hobbit · Ch. 1",
+    "kind": "Encounter",
+    "story": "The Hobbit",
+    "art":"paintings/e92.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Apr",
+    "title": "Bilbo joins the company",
+    "description": "Late for the meeting at the Green Dragon, Bilbo runs all the way to Bywater. He sets off for the Lonely Mountain without even a pocket-handkerchief.",
+    "place": "Green Dragon",
+    "coords": [
+      555,
+      273
+    ],
+    "source": "The Hobbit · Ch. 2",
+    "kind": "Journey",
+    "story": "The Hobbit",
+    "art":"paintings/e93.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · May",
+    "title": "Three trolls at sunrise",
+    "description": "Bilbo’s first attempt at picking a pocket lands the whole company in trouble. Gandalf keeps the trolls arguing until daylight turns them to stone.",
+    "place": "Stone Trolls",
+    "coords": [
+      570,
+      455
+    ],
+    "source": "The Hobbit · Ch. 2",
+    "kind": "Encounter",
+    "story": "The Hobbit",
+    "art":"paintings/e94.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Midsummer",
+    "title": "Moon-letters on the map",
+    "description": "Elrond holds Thrór’s map up to the moon. A hidden message tells the company when the last light of Durin’s Day will reveal the keyhole.",
+    "place": "Rivendell",
+    "coords": [
+      565,
+      494
+    ],
+    "source": "The Hobbit · Ch. 3",
+    "kind": "Encounter",
+    "story": "The Hobbit",
+    "art":"paintings/e95.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Summer",
+    "title": "A door in the cave",
+    "description": "Sheltering from a storm, the travellers stumble into a goblin trap. Gandalf rescues the Dwarves, but in the rush to escape Bilbo falls behind.",
+    "place": "Goblin-town",
+    "coords": [
+      585,
+      525
+    ],
+    "source": "The Hobbit · Ch. 4",
+    "kind": "Battle",
+    "story": "The Hobbit",
+    "art":"paintings/e96.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Summer",
+    "title": "Riddles in the dark",
+    "description": "Bilbo finds a ring on the tunnel floor before meeting Gollum beside an underground lake. Its power of invisibility gives him a way out.",
+    "place": "Gollum’s Lake",
+    "coords": [
+      588,
+      530
+    ],
+    "source": "The Hobbit · Ch. 5",
+    "kind": "Turning point",
+    "story": "The Hobbit",
+    "art":"paintings/e97.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Summer",
+    "title": "A flight to the Carrock",
+    "description": "The Eagles rescue the company from burning trees and give them shelter for the night. In the morning they carry the travellers to a great rock in the Anduin.",
+    "place": "Carrock",
+    "coords": [
+      586,
+      558
+    ],
+    "source": "The Hobbit · Ch. 6–7",
+    "kind": "Journey",
+    "story": "The Hobbit",
+    "art":"paintings/e98.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Summer",
+    "title": "Beorn welcomes the company",
+    "description": "Gandalf introduces the Dwarves a few at a time to Beorn. After checking their story for himself, the skin-changer supplies ponies and provisions.",
+    "place": "Beorn’s Hall",
+    "coords": [
+      588,
+      565
+    ],
+    "source": "The Hobbit · Ch. 7",
+    "kind": "Encounter",
+    "story": "The Hobbit",
+    "art":"paintings/e99.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Summer",
+    "title": "Bilbo names his sword",
+    "description": "Alone in the forest, Bilbo kills a giant spider and names his little sword Sting. He uses the Ring to lure the others away from the captive Dwarves.",
+    "place": "Mirkwood",
+    "coords": [
+      539,
+      631
+    ],
+    "source": "The Hobbit · Ch. 8",
+    "kind": "Battle",
+    "story": "The Hobbit",
+    "art":"paintings/e100.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Summer",
+    "title": "The White Council strikes",
+    "description": "While the company crosses Mirkwood, Gandalf joins the White Council against the Necromancer. Sauron has prepared his retreat and abandons the fortress.",
+    "place": "Dol Guldur",
+    "coords": [
+      451,
+      597
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "The Hobbit",
+    "art":"paintings/e101.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Sep",
+    "title": "Escape in barrels",
+    "description": "Bilbo steals the keys from a sleeping guard. He packs the Dwarves into empty barrels and rides the last one down the Forest River.",
+    "place": "Elvenking’s Hall",
+    "coords": [
+      623,
+      663
+    ],
+    "source": "The Hobbit · Ch. 9",
+    "kind": "Journey",
+    "story": "The Hobbit",
+    "art":"paintings/e102.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · 22 Sep",
+    "title": "Thorin comes to Lake-town",
+    "description": "On Bilbo’s birthday, the company reaches the town above the water. Thorin declares himself heir to the Mountain, stirring hopes of renewed trade and wealth.",
+    "place": "Esgaroth",
+    "coords": [
+      617,
+      680
+    ],
+    "source": "The Hobbit · Ch. 10",
+    "kind": "Encounter",
+    "story": "The Hobbit",
+    "art":"paintings/e103.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Autumn",
+    "title": "The secret door opens",
+    "description": "A thrush cracks a snail against a stone. Remembering the moon-letters, Bilbo calls for the key just as a last ray of sunlight reveals the lock.",
+    "place": "Secret Door of Erebor",
+    "coords": [
+      636,
+      677
+    ],
+    "source": "The Hobbit · Ch. 11",
+    "kind": "Turning point",
+    "story": "The Hobbit",
+    "art":"paintings/e104.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Autumn",
+    "title": "A conversation with Smaug",
+    "description": "Speaking in riddles, Bilbo flatters Smaug into displaying his armour. He notices a bare patch among the jewels on the dragon’s breast.",
+    "place": "Erebor",
+    "coords": [
+      635,
+      680
+    ],
+    "source": "The Hobbit · Ch. 12",
+    "kind": "Encounter",
+    "story": "The Hobbit",
+    "art":"paintings/e105.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Autumn",
+    "title": "Bard brings down Smaug",
+    "description": "A thrush tells Bard where to aim his last arrow. The wounded dragon falls from the sky, destroying what remains of the wooden town.",
+    "place": "Esgaroth",
+    "coords": [
+      617,
+      680
+    ],
+    "source": "The Hobbit · Ch. 14",
+    "kind": "Battle",
+    "story": "The Hobbit",
+    "art":"paintings/e106.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Late autumn",
+    "title": "Bilbo gives up the Arkenstone",
+    "description": "As armies gather outside the Mountain, Bilbo slips away with the jewel Thorin most desires. He gives it to Bard and the Elvenking to bargain for peace.",
+    "place": "Erebor",
+    "coords": [
+      635,
+      680
+    ],
+    "source": "The Hobbit · Ch. 16",
+    "kind": "Turning point",
+    "story": "The Hobbit",
+    "art":"paintings/e107.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Late autumn",
+    "title": "The Battle of Five Armies",
+    "description": "The arrival of Goblins and Wargs forces Dwarves, Elves and Men to fight together. The Eagles and Beorn help them turn the battle.",
+    "place": "Erebor",
+    "coords": [
+      635,
+      680
+    ],
+    "source": "The Hobbit · Ch. 17",
+    "kind": "Battle",
+    "story": "The Hobbit",
+    "art":"paintings/e108.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2941 · Late autumn",
+    "title": "Thorin’s farewell",
+    "description": "Mortally wounded, Thorin makes peace with Bilbo. The Dwarves bury him beneath the Mountain with the Arkenstone on his breast, and Dáin becomes king.",
+    "place": "Erebor",
+    "coords": [
+      635,
+      680
+    ],
+    "source": "The Hobbit · Ch. 18",
+    "kind": "Loss",
+    "story": "The Hobbit",
+    "art":"paintings/e109.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2942 · 22 Jun",
+    "title": "The auction at Bag End",
+    "description": "Bilbo returns to find his possessions being sold. His neighbours have declared him dead, and it takes some effort to recover both his furniture and his legal identity.",
+    "place": "Bag End",
+    "coords": [
+      558,
+      262
+    ],
+    "source": "The Hobbit · Ch. 19",
+    "kind": "Journey",
+    "story": "The Hobbit",
+    "art":"paintings/e110.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2944",
+    "title": "Bard rebuilds Dale",
+    "description": "With a share of the dragon’s treasure, Bard restores the town at the foot of the Mountain. Traders return to the valley of the River Running.",
+    "place": "Dale",
+    "coords": [
+      625,
+      683
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e111.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2951",
+    "title": "Sauron declares himself",
+    "description": "Sauron begins rebuilding his tower in Mordor. He sends three of the Nazgûl back to occupy Dol Guldur.",
+    "place": "Barad-dûr",
+    "coords": [
+      261,
+      751
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e112.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2952",
+    "title": "Aragorn learns his name",
+    "description": "Elrond tells the young man raised as Estel that he is Isildur’s heir. The next day, walking beneath the birches, Aragorn meets Arwen.",
+    "place": "Rivendell",
+    "coords": [
+      565,
+      494
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e113.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2980",
+    "title": "Aragorn and Arwen pledge their troth",
+    "description": "On Cerin Amroth the two promise themselves to one another. Elrond will consent to their marriage only if Aragorn becomes king of both Gondor and Arnor.",
+    "place": "Cerin Amroth",
+    "coords": [
+      451,
+      525
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e114.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2989",
+    "title": "Balin’s expedition",
+    "description": "Balin leads a group of Dwarves back to Khazad-dûm. For a time messages come to Erebor reporting success in the old halls.",
+    "place": "Moria",
+    "coords": [
+      473,
+      491
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e115.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 2994",
+    "title": "The last pages of the record",
+    "description": "An Orc kills Balin near the Mirrormere. Trapped inside Moria, the survivors write the last entries in the Book of Mazarbul.",
+    "place": "Chamber of Mazarbul",
+    "coords": [
+      473,
+      491
+    ],
+    "source": "The Lord of the Rings · II.5",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e116.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3001 · 22 Sep",
+    "title": "Bilbo’s farewell party",
+    "description": "On his 111th birthday Bilbo vanishes in front of his guests. Before leaving the Shire for good, he gives up his ring and leaves it to Frodo.",
+    "place": "Party Field",
+    "coords": [
+      557,
+      264
+    ],
+    "source": "The Lord of the Rings · I.1",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e117.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3017",
+    "title": "Isildur’s scroll",
+    "description": "Searching the archives of Gondor, Gandalf finds Isildur’s account of the Ring. The faded inscription, he learns, can be made visible again with heat.",
+    "place": "Minas Tirith",
+    "coords": [
+      228,
+      653
+    ],
+    "source": "The Lord of the Rings · II.2",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e118.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 13 Apr",
+    "title": "The Ring in the fire",
+    "description": "Gandalf puts Bilbo’s ring into the fireplace. When letters shine out of the gold, he tells Frodo that he holds the One Ring of Sauron.",
+    "place": "Bag End",
+    "coords": [
+      558,
+      262
+    ],
+    "source": "The Lord of the Rings · I.2",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e119.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 20 Jun",
+    "title": "The crossing at Osgiliath",
+    "description": "Sauron’s forces attack the river crossing. Boromir and Faramir are among the few defenders of the bridge who swim back to the western bank alive.",
+    "place": "Osgiliath",
+    "coords": [
+      231,
+      661
+    ],
+    "source": "The Lord of the Rings · II.2",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e120.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 10 Jul",
+    "title": "Gandalf imprisoned",
+    "description": "Saruman offers Gandalf a share of power if he will join him. When Gandalf refuses, Saruman confines him to the roof of Orthanc.",
+    "place": "Orthanc",
+    "coords": [
+      356,
+      450
+    ],
+    "source": "The Lord of the Rings · II.2",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e121.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 18 Sep",
+    "title": "Escape from Orthanc",
+    "description": "Gwaihir arrives with news and finds Gandalf stranded on the tower. The eagle carries him to Rohan, where he will seek a horse swift enough to reach the Shire.",
+    "place": "Orthanc",
+    "coords": [
+      356,
+      450
+    ],
+    "source": "The Lord of the Rings · II.2",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e122.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 22 Sep",
+    "title": "The Riders cross the border",
+    "description": "The Black Riders drive the Rangers from the ford. As Frodo celebrates his birthday, the road into the Shire lies open before the Nazgûl.",
+    "place": "Sarn Ford",
+    "coords": [
+      511,
+      308
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e123.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 23 Sep",
+    "title": "Frodo leaves Bag End",
+    "description": "With Sam and Pippin, Frodo slips away on foot after dark. A stranger in black has been asking the Gaffer where to find Mr Baggins.",
+    "place": "Bag End",
+    "coords": [
+      558,
+      262
+    ],
+    "source": "The Lord of the Rings · I.3",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e124.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 24 Sep",
+    "title": "The song of the Elves",
+    "description": "A Black Rider draws close to Frodo in the darkness, then slips away at the sound of singing. The hobbits spend the night with Gildor’s company.",
+    "place": "Woody End",
+    "coords": [
+      546,
+      277
+    ],
+    "source": "The Lord of the Rings · I.3",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e125.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 25 Sep",
+    "title": "A conspiracy unmasked",
+    "description": "At his new house in Buckland, Frodo prepares to break the news of his departure. His friends already know about the Ring and have packed to go with him.",
+    "place": "Crickhollow",
+    "coords": [
+      555,
+      295
+    ],
+    "source": "The Lord of the Rings · I.5",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e126.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 26 Sep",
+    "title": "A song in the Old Forest",
+    "description": "Old Man Willow traps Merry and Pippin in his trunk. Tom Bombadil arrives singing and orders the tree to let the two hobbits go.",
+    "place": "Old Man Willow",
+    "coords": [
+      540,
+      305
+    ],
+    "source": "The Lord of the Rings · I.6",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e127.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 28 Sep",
+    "title": "Blades of the old kingdom",
+    "description": "Frodo calls Tom Bombadil to free the hobbits from a Barrow-wight. From the mound Tom selects four blades once made for the wars against Angmar.",
+    "place": "Barrow-downs",
+    "coords": [
+      543,
+      321
+    ],
+    "source": "The Lord of the Rings · I.8",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e128.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 29 Sep",
+    "title": "Strider at the Prancing Pony",
+    "description": "A Ranger watches Frodo disappear in the crowded inn. Later, a long-delayed letter from Gandalf helps the hobbits decide whether to trust him as their guide.",
+    "place": "The Prancing Pony",
+    "coords": [
+      553,
+      334
+    ],
+    "source": "The Lord of the Rings · I.9–10",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e129.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 6 Oct",
+    "title": "The knife on Weathertop",
+    "description": "The Nazgûl attack the camp below the ruined tower. The Witch-king stabs Frodo with a Morgul-knife, leaving a splinter moving towards his heart.",
+    "place": "Weathertop",
+    "coords": [
+      575,
+      386
+    ],
+    "source": "The Lord of the Rings · I.11",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e130.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 20 Oct",
+    "title": "Flight to the Ford",
+    "description": "Glorfindel’s horse carries Frodo across the Bruinen. As the Riders enter the water, a flood summoned by Elrond sweeps them away.",
+    "place": "Ford of Bruinen",
+    "coords": [
+      560,
+      486
+    ],
+    "source": "The Lord of the Rings · I.12",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e131.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 25 Oct",
+    "title": "The Council of Elrond",
+    "description": "Messengers from distant lands piece together the history of the Ring. When the council resolves to destroy it in Mount Doom, Frodo volunteers to carry it.",
+    "place": "Rivendell",
+    "coords": [
+      565,
+      494
+    ],
+    "source": "The Lord of the Rings · II.2",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e132.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3018 · 25 Dec",
+    "title": "The Fellowship sets out",
+    "description": "Nine companions leave Rivendell at dusk. Aragorn carries Andúril, the sword newly forged from the shards of Narsil.",
+    "place": "Rivendell",
+    "coords": [
+      565,
+      494
+    ],
+    "source": "The Lord of the Rings · II.3",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e133.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 8 Jan",
+    "title": "A silence in Hollin",
+    "description": "The Fellowship reaches the ruined land of the Elven smiths. Aragorn notices that the birds have fallen silent. Soon a great flock of black crows passes overhead.",
+    "place": "Eregion",
+    "coords": [
+      493,
+      465
+    ],
+    "source": "The Lord of the Rings · II.3",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e134.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 11–12 Jan",
+    "title": "Snow on Caradhras",
+    "description": "Snow buries the mountain pass as the Fellowship tries to cross the Redhorn Gate. Driven back down the western slopes, they must find another road.",
+    "place": "Caradhras",
+    "coords": [
+      487,
+      499
+    ],
+    "source": "The Lord of the Rings · II.3",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e135.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 13 Jan",
+    "title": "The Doors of Durin",
+    "description": "Gandalf discovers that the password is written on the doors themselves. The Watcher in the Water forces the company inside and seals the way back.",
+    "place": "Doors of Durin",
+    "coords": [
+      468,
+      475
+    ],
+    "source": "The Lord of the Rings · II.4",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e136.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 15 Jan",
+    "title": "The Bridge of Khazad-dûm",
+    "description": "Gandalf breaks the narrow bridge beneath the Balrog. As the creature falls, its whip catches the wizard and drags him into the abyss.",
+    "place": "Bridge of Khazad-dûm",
+    "coords": [
+      473,
+      498
+    ],
+    "source": "The Lord of the Rings · II.5",
+    "kind": "Loss",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e137.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 17 Jan",
+    "title": "The Lord and Lady of the Wood",
+    "description": "High in a mallorn tree, Galadriel and Celeborn receive the eight companions. The travellers find a place to grieve and rest under the golden leaves.",
+    "place": "Caras Galadhon",
+    "coords": [
+      444,
+      534
+    ],
+    "source": "The Lord of the Rings · II.7",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e138.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 25 Jan",
+    "title": "Battle on the peak",
+    "description": "The fight that began at the bridge ends above the clouds. Gandalf hurls the Balrog from the mountainside and dies on the summit.",
+    "place": "Celebdil",
+    "coords": [
+      474,
+      497
+    ],
+    "source": "The Lord of the Rings · III.5",
+    "kind": "Loss",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e139.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 15 Feb",
+    "title": "The Mirror of Galadriel",
+    "description": "Sam sees the Shire in danger. Frodo sees a searching Eye, then offers Galadriel the Ring. She refuses it, accepting that the power of her realm will fade.",
+    "place": "Mirror of Galadriel",
+    "coords": [
+      444,
+      534
+    ],
+    "source": "The Lord of the Rings · II.7",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e140.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 15 Feb",
+    "title": "Gandalf returns to life",
+    "description": "Gandalf wakes high above the snow. Two days later Gwaihir finds him there and bears him to Galadriel in Lórien.",
+    "place": "Celebdil",
+    "coords": [
+      474,
+      497
+    ],
+    "source": "The Lord of the Rings · III.5",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e141.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 16 Feb",
+    "title": "South by the Great River",
+    "description": "The company leaves the Golden Wood in three boats. Among Galadriel’s gifts are a phial of starlight for Frodo and a small box of earth for Sam.",
+    "place": "Lothlórien",
+    "coords": [
+      450,
+      531
+    ],
+    "source": "The Lord of the Rings · II.8",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e142.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 25 Feb",
+    "title": "The Pillars of the Kings",
+    "description": "The boats pass between the towering figures of Isildur and Anárion. Beyond them lies the lake where Frodo must choose between Gondor and the road east.",
+    "place": "Argonath",
+    "coords": [
+      311,
+      605
+    ],
+    "source": "The Lord of the Rings · II.9",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e143.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 25 Feb",
+    "title": "The fall of Théodred",
+    "description": "Saruman’s army attacks the crossing into the Westfold. Théodred, the only son of King Théoden, falls defending the island in the ford.",
+    "place": "Fords of Isen",
+    "coords": [
+      328,
+      450
+    ],
+    "source": "Unfinished Tales · The Battles of the Fords of Isen",
+    "kind": "Loss",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e144.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 26 Feb",
+    "title": "The Fellowship breaks",
+    "description": "After Boromir tries to take the Ring, Frodo resolves to continue alone. Sam guesses his plan and runs into the river after the departing boat.",
+    "place": "Amon Hen",
+    "coords": [
+      301,
+      603
+    ],
+    "source": "The Lord of the Rings · II.10",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e145.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 26 Feb",
+    "title": "Boromir’s last stand",
+    "description": "Boromir dies defending Merry and Pippin. After sending his funeral boat down the Anduin, Aragorn, Legolas and Gimli set out to rescue the captured hobbits.",
+    "place": "Parth Galen",
+    "coords": [
+      302,
+      605
+    ],
+    "source": "The Lord of the Rings · III.1",
+    "kind": "Loss",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e146.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 29 Feb",
+    "title": "Merry and Pippin meet Treebeard",
+    "description": "Escaping during a battle between Orcs and Riders, the hobbits enter Fangorn. Their tales of Saruman’s tree-felling give Treebeard much to think about.",
+    "place": "Fangorn Forest",
+    "coords": [
+      370,
+      490
+    ],
+    "source": "The Lord of the Rings · III.4",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e147.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 29 Feb",
+    "title": "Gollum becomes a guide",
+    "description": "Frodo and Sam catch Gollum climbing down a cliff behind them. Frodo spares his life and makes him promise to guide them towards Mordor.",
+    "place": "Emyn Muil",
+    "coords": [
+      325,
+      623
+    ],
+    "source": "The Lord of the Rings · IV.1",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e148.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 30 Feb",
+    "title": "The Entmoot begins",
+    "description": "The Ents gather in a grassy hollow. Merry and Pippin wait with the young Ent Quickbeam while the others debate what to do about Saruman.",
+    "place": "Derndingle",
+    "coords": [
+      379,
+      482
+    ],
+    "source": "The Lord of the Rings · III.4",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e149.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 1 Mar",
+    "title": "The White Rider",
+    "description": "Aragorn, Legolas and Gimli meet an old man in the forest. Beneath the grey cloak they discover Gandalf, sent back to finish his task.",
+    "place": "Fangorn Forest",
+    "coords": [
+      370,
+      490
+    ],
+    "source": "The Lord of the Rings · III.5",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e150.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 1 Mar",
+    "title": "Lights in the marshes",
+    "description": "Gollum leads the hobbits along a hidden passage through the bog. Beneath the lights Frodo sees faces of warriors who fell outside Mordor long ago.",
+    "place": "Dead Marshes",
+    "coords": [
+      301,
+      653
+    ],
+    "source": "The Lord of the Rings · IV.2",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e151.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 2 Mar",
+    "title": "Théoden takes up his sword",
+    "description": "Gandalf breaks the hold of Gríma Wormtongue’s counsel. Théoden steps out of the hall, calls for his sword and prepares to ride west.",
+    "place": "Edoras",
+    "coords": [
+      289,
+      505
+    ],
+    "source": "The Lord of the Rings · III.6",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e152.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 2–3 Mar",
+    "title": "The march of the Ents",
+    "description": "Treebeard leads the Ents against Isengard. They tear open the outer wall and turn water into Saruman’s pits and furnaces. Orthanc alone resists them.",
+    "place": "Isengard",
+    "coords": [
+      353,
+      450
+    ],
+    "source": "The Lord of the Rings · III.9",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e153.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 3–4 Mar",
+    "title": "The Battle of the Hornburg",
+    "description": "Saruman’s army breaches the Deeping Wall. At dawn Théoden rides out as Gandalf returns with Erkenbrand and the scattered men of the Westfold.",
+    "place": "Helm’s Deep",
+    "coords": [
+      300,
+      480
+    ],
+    "source": "The Lord of the Rings · III.7",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e154.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 5 Mar",
+    "title": "The Gate is closed",
+    "description": "Watching armies enter Mordor, Frodo decides to try the guarded pass. Gollum persuades him to turn south instead, towards a stair above Minas Morgul.",
+    "place": "Black Gate",
+    "coords": [
+      297,
+      692
+    ],
+    "source": "The Lord of the Rings · IV.3",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e155.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 5 Mar",
+    "title": "The breaking of Saruman’s staff",
+    "description": "Saruman tries to win over his visitors from the balcony of Orthanc. Gandalf breaks his staff, and a black stone thrown from above lands near Pippin.",
+    "place": "Isengard",
+    "coords": [
+      353,
+      450
+    ],
+    "source": "The Lord of the Rings · III.10",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e156.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 5 Mar",
+    "title": "Pippin looks into the palantír",
+    "description": "Pippin steals the seeing-stone from the sleeping Gandalf and finds himself face to face with Sauron. Gandalf rides east that night with Pippin on Shadowfax.",
+    "place": "Dol Baran",
+    "coords": [
+      338,
+      442
+    ],
+    "source": "The Lord of the Rings · III.11",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e157.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 7 Mar",
+    "title": "Faramir’s hidden refuge",
+    "description": "Behind a waterfall, Faramir learns what Frodo carries. Though the Ring is within his reach, he keeps his word and lets the hobbits go.",
+    "place": "Henneth Annûn",
+    "coords": [
+      258,
+      664
+    ],
+    "source": "The Lord of the Rings · IV.5–6",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e158.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 8 Mar",
+    "title": "Aragorn takes the dark road",
+    "description": "The Grey Company follows Aragorn beneath the mountains. At the Stone of Erech he calls on the oathbreakers to fulfil their ancient promise to Isildur.",
+    "place": "Paths of the Dead",
+    "coords": [
+      263,
+      510
+    ],
+    "source": "The Lord of the Rings · V.2",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e159.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 9 Mar",
+    "title": "Pippin enters the White City",
+    "description": "Gandalf and Pippin arrive on Shadowfax. Before Denethor, Pippin offers his service to Gondor in memory of Boromir.",
+    "place": "Minas Tirith",
+    "coords": [
+      228,
+      653
+    ],
+    "source": "The Lord of the Rings · V.1",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e160.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 9 Mar",
+    "title": "The Red Arrow",
+    "description": "Hirgon arrives from Gondor bearing the token of a desperate need for help. Théoden promises to bring as many riders as he can muster.",
+    "place": "Dunharrow",
+    "coords": [
+      277,
+      511
+    ],
+    "source": "The Lord of the Rings · V.3",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e161.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 10 Mar",
+    "title": "A crown of flowers",
+    "description": "Beside the broken statue of a king, the last light of sunset falls on the fallen stone head. Frodo sees that white and gold flowers have crowned it.",
+    "place": "Cross-roads",
+    "coords": [
+      231,
+      673
+    ],
+    "source": "The Lord of the Rings · IV.7",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e162.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 10 Mar",
+    "title": "The Dawnless Day",
+    "description": "Beneath a sky darkened by Mordor, Frodo and Sam watch an army pour from the city. At its head rides the Witch-king, bound for Gondor.",
+    "place": "Minas Morgul",
+    "coords": [
+      230,
+      680
+    ],
+    "source": "The Lord of the Rings · IV.8",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e163.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 12–13 Mar",
+    "title": "Shelob’s lair",
+    "description": "Gollum leads the hobbits into the tunnels. When Shelob strikes Frodo, Sam drives her away with Sting and takes the Ring, believing his friend dead.",
+    "place": "Shelob’s Lair",
+    "coords": [
+      239,
+      688
+    ],
+    "source": "The Lord of the Rings · IV.9–10",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e164.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 13 Mar",
+    "title": "The capture of the fleet",
+    "description": "The Dead drive the Corsairs from their ships. Aragorn releases the oathbreakers and gathers living soldiers to sail upriver to Minas Tirith.",
+    "place": "Pelargir",
+    "coords": [
+      161,
+      634
+    ],
+    "source": "The Lord of the Rings · V.9",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e165.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 14 Mar",
+    "title": "Sam finds Frodo",
+    "description": "Following a trail of fallen Orcs, Sam searches the tower. He starts singing in despair and hears a faint answering voice from a room above him.",
+    "place": "Tower of Cirith Ungol",
+    "coords": [
+      239,
+      695
+    ],
+    "source": "The Lord of the Rings · VI.1",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e166.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 15 Mar",
+    "title": "The Battle of the Pelennor Fields",
+    "description": "Rohan rides to Gondor’s aid. After Théoden falls, Merry and Éowyn bring down the Witch-king. Aragorn’s ships reach the city with reinforcements.",
+    "place": "Pelennor Fields",
+    "coords": [
+      230,
+      656
+    ],
+    "source": "The Lord of the Rings · V.6",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e167.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 15 Mar",
+    "title": "The pyre of Denethor",
+    "description": "Pippin brings Gandalf to the tombs in time to save the wounded Faramir. Denethor dies on the pyre he prepared for them both.",
+    "place": "House of the Stewards",
+    "coords": [
+      227,
+      651
+    ],
+    "source": "The Lord of the Rings · V.7",
+    "kind": "Loss",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e168.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 15 Mar",
+    "title": "Battle under the Trees",
+    "description": "Far from the fighting in Gondor, an army from Dol Guldur attacks Thranduil’s kingdom. The Wood-elves hold their ground as fire spreads through the forest.",
+    "place": "Woodland Realm",
+    "coords": [
+      626,
+      639
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e169.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 17 Mar",
+    "title": "The Battle of Dale",
+    "description": "King Brand falls before Erebor, and Dáin Ironfoot dies defending his body. The surviving Men and Dwarves retreat into the Mountain.",
+    "place": "Dale",
+    "coords": [
+      625,
+      683
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e170.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 18 Mar",
+    "title": "The Host of the West marches",
+    "description": "Aragorn leads a small army towards Mordor. The commanders hope to turn Sauron’s attention away from the two hobbits crossing his land.",
+    "place": "Minas Tirith",
+    "coords": [
+      228,
+      653
+    ],
+    "source": "The Lord of the Rings · V.10",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e171.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 22 Mar",
+    "title": "The third assault on Lórien",
+    "description": "For the third time in less than a fortnight, the armies of Dol Guldur attack the Golden Wood. The woods along its borders suffer, but the defenders hold.",
+    "place": "Lothlórien",
+    "coords": [
+      450,
+      531
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e172.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 25 Mar",
+    "title": "The Battle of the Morannon",
+    "description": "The Mouth of Sauron shows Gandalf Frodo’s captured belongings. The captains reject his terms, and the armies of Mordor surround them.",
+    "place": "Black Gate",
+    "coords": [
+      297,
+      692
+    ],
+    "source": "The Lord of the Rings · V.10",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e173.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 25 Mar",
+    "title": "The destruction of the One Ring",
+    "description": "At the brink of the fire, Frodo claims the Ring. Gollum bites it from his finger and loses his footing. He and the Ring fall together into the fire.",
+    "place": "Mount Doom",
+    "coords": [
+      254,
+      723
+    ],
+    "source": "The Lord of the Rings · VI.3",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e174.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 25 Mar",
+    "title": "The fall of the Dark Tower",
+    "description": "The power holding together the foundations of Barad-dûr fails. The tower collapses, Sauron’s armies scatter and the Eagles fly towards the erupting mountain.",
+    "place": "Barad-dûr",
+    "coords": [
+      261,
+      751
+    ],
+    "source": "The Lord of the Rings · VI.3–4",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e175.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 27 Mar",
+    "title": "The siege of Erebor ends",
+    "description": "News of Sauron’s fall reaches the north. Bard II and Thorin III lead their people out of the Mountain and drive the besieging army from Dale.",
+    "place": "Dale",
+    "coords": [
+      625,
+      683
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e176.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 28 Mar",
+    "title": "The assault on Dol Guldur",
+    "description": "Celeborn crosses the Anduin with the forces of Lórien. In the campaign that follows, Galadriel brings down the walls of Sauron’s forest fortress.",
+    "place": "Dol Guldur",
+    "coords": [
+      451,
+      597
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e177.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 8 Apr",
+    "title": "A song for the Ring-bearers",
+    "description": "Frodo and Sam wake to find Gandalf alive. At the feast a minstrel offers to sing the story Sam had wondered if anyone would ever tell.",
+    "place": "Field of Cormallen",
+    "coords": [
+      262,
+      660
+    ],
+    "source": "The Lord of the Rings · VI.4",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e178.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 1 May",
+    "title": "The return of the King",
+    "description": "Frodo carries the crown to Gandalf, who places it on Aragorn’s head. King Elessar enters the White City as the heir of Elendil.",
+    "place": "Minas Tirith",
+    "coords": [
+      228,
+      653
+    ],
+    "source": "The Lord of the Rings · VI.5",
+    "kind": "Realm",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e179.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 25 Jun",
+    "title": "A sapling of the White Tree",
+    "description": "High above the city, Gandalf shows Aragorn a young tree growing in the snow. The king carries it down to plant in the Court of the Fountain.",
+    "place": "Mindolluin",
+    "coords": [
+      229,
+      646
+    ],
+    "source": "The Lord of the Rings · VI.5",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e180.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · Midyear",
+    "title": "The wedding of Aragorn and Arwen",
+    "description": "On Midyear’s Day, Arwen marries Aragorn. The lines of Elrond and Elros, separated at the end of the First Age, meet again.",
+    "place": "Minas Tirith",
+    "coords": [
+      228,
+      653
+    ],
+    "source": "The Lord of the Rings · VI.5",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e181.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 10 Aug",
+    "title": "The burial of Théoden",
+    "description": "The Riders lay their king beneath a mound outside Edoras. At the feast Éomer announces the betrothal of his sister Éowyn to Faramir.",
+    "place": "Barrowfield",
+    "coords": [
+      291,
+      506
+    ],
+    "source": "The Lord of the Rings · VI.6",
+    "kind": "Loss",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e182.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 30 Oct",
+    "title": "A gate across the bridge",
+    "description": "The four hobbits reach the Shire at night to find the crossing barred. New gates, guards and rules give them their first glimpse of what has changed.",
+    "place": "Brandywine Bridge",
+    "coords": [
+      561,
+      289
+    ],
+    "source": "The Lord of the Rings · VI.8",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e183.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 3 Nov",
+    "title": "The Battle of Bywater",
+    "description": "Merry and Pippin help the Shire-folk trap the ruffians on the road. It is the last battle fought in the Shire during the War of the Ring.",
+    "place": "Bywater",
+    "coords": [
+      555,
+      274
+    ],
+    "source": "The Lord of the Rings · VI.8",
+    "kind": "Battle",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e184.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3019 · 3 Nov",
+    "title": "The end of Saruman",
+    "description": "At Bag End the hobbits discover who has been ruling the Shire. Frodo spares Saruman, only for Gríma to turn on his master and kill him.",
+    "place": "Bag End",
+    "coords": [
+      558,
+      262
+    ],
+    "source": "The Lord of the Rings · VI.8",
+    "kind": "Loss",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e185.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3020 · 6 Apr",
+    "title": "The mallorn flowers",
+    "description": "Sam’s work of replanting the Shire bears fruit. On the site of the felled Party Tree, the mallorn grown from Galadriel’s gift flowers in gold.",
+    "place": "Party Field",
+    "coords": [
+      557,
+      264
+    ],
+    "source": "The Lord of the Rings · VI.9",
+    "kind": "Turning point",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e186.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3020 · 1 May",
+    "title": "Sam and Rose marry",
+    "description": "Samwise Gamgee marries Rose Cotton. At Frodo’s invitation the couple make their home with him at Bag End.",
+    "place": "The Shire",
+    "coords": [
+      550,
+      280
+    ],
+    "source": "The Lord of the Rings · VI.9",
+    "kind": "Encounter",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e187.webp"
+  },
+  {
+    "era": "Third Age",
+    "date": "T.A. 3021 · 29 Sep",
+    "title": "The White Ship sails west",
+    "description": "Frodo and Bilbo sail west with Gandalf, Elrond and Galadriel. Sam, Merry and Pippin watch from the shore as the Third Age draws to a close.",
+    "place": "Grey Havens",
+    "coords": [
+      556,
+      179
+    ],
+    "source": "The Lord of the Rings · VI.9",
+    "kind": "Journey",
+    "story": "The Lord of the Rings",
+    "art":"paintings/e188.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 6",
+    "title": "Sam becomes Mayor",
+    "description": "The Hobbits elect Samwise Gamgee to his first term as Mayor of Michel Delving. Over the next half-century they will elect him six more times.",
+    "place": "Michel Delving",
+    "coords": [
+      550,
+      243
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e189.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 11",
+    "title": "Merry becomes Master of Buckland",
+    "description": "Meriadoc succeeds his father as Master of Buckland. Gifts arrive from both the king of Rohan and the Lady of Ithilien.",
+    "place": "Buckland",
+    "coords": [
+      550,
+      293
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e190.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 13",
+    "title": "Pippin becomes Thain",
+    "description": "Peregrin Took succeeds his father as Thain. King Elessar makes the Thain, the Master of Buckland and the Mayor counsellors of the North-kingdom.",
+    "place": "Tuckborough",
+    "coords": [
+      546,
+      263
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e191.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 15",
+    "title": "A meeting on the bridge",
+    "description": "King Elessar travels north and meets his old friends at the Brandywine Bridge. He gives Sam the Star of the Dúnedain, and Elanor joins Queen Arwen’s household.",
+    "place": "Brandywine Bridge",
+    "coords": [
+      561,
+      289
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Encounter",
+    "story": "History",
+    "art":"paintings/e192.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 31",
+    "title": "The Shire grows westward",
+    "description": "The king adds the land between the Far Downs and the Tower Hills to the Shire. Settlers move west into the new territory.",
+    "place": "Westmarch",
+    "coords": [
+      553,
+      227
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Realm",
+    "story": "History",
+    "art":"paintings/e193.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 61",
+    "title": "Sam entrusts the Red Book to Elanor",
+    "description": "After Rose’s death, Sam rides west and leaves the Red Book with his daughter. Her family remembers that he sailed from the Havens, the last of the Ring-bearers.",
+    "place": "Tower Hills",
+    "coords": [
+      550,
+      209
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e194.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 63",
+    "title": "Merry and Pippin ride south",
+    "description": "An invitation from the ageing Éomer brings Merry and Pippin back to Rohan. They spend their remaining years in Gondor.",
+    "place": "Edoras",
+    "coords": [
+      289,
+      505
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e195.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 120 · 1 Mar",
+    "title": "The death of King Elessar",
+    "description": "Aragorn gives up his life in the House of the Kings. His son Eldarion inherits the reunited kingdoms of Arnor and Gondor.",
+    "place": "Minas Tirith",
+    "coords": [
+      228,
+      653
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e196.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 120",
+    "title": "The last of the Fellowship",
+    "description": "Legolas builds a grey ship in Ithilien. Tradition says that Gimli joins him on his voyage down the Anduin and out to sea.",
+    "place": "Ithilien",
+    "coords": [
+      211,
+      666
+    ],
+    "source": "The Lord of the Rings · Appendix B",
+    "kind": "Journey",
+    "story": "History",
+    "art":"paintings/e197.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 121",
+    "title": "Arwen’s last winter",
+    "description": "After Aragorn’s death, Arwen returns to the deserted woods of Lórien. She dies on the hill where they once pledged their love.",
+    "place": "Cerin Amroth",
+    "coords": [
+      451,
+      525
+    ],
+    "source": "The Lord of the Rings · Appendix A",
+    "kind": "Loss",
+    "story": "History",
+    "art":"paintings/e198.webp"
+  },
+  {
+    "era": "Fourth Age",
+    "date": "Fo.A. 171",
+    "title": "Findegil completes his copy",
+    "description": "The King’s Writer finishes copying the Thain’s Book. This manuscript preserves Bilbo’s translations of Elvish lore alongside the story of the Ring.",
+    "place": "Minas Tirith",
+    "coords": [
+      228,
+      653
+    ],
+    "source": "The Lord of the Rings · Prologue",
+    "kind": "Turning point",
+    "story": "History",
+    "art":"paintings/e199.webp"
+  }
+]
