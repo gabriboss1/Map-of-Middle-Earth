@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191816">
+<meta name="description" content="Explore Middle-earth in relief, follow eight journeys and trace the history of Arda across the ages. An interactive fan atlas by Gabriele Bosoni.">
+<title>Middle-earth Atlas · Interactive Map</title>
+<link rel="icon" href="tree.svg">
+<link rel="preload" href="terrain.webp" as="image">
+<link rel="preload" href="fonts/Cinzel.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/EBGaramond.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header>
+ <button id="brand" title="Reset atlas" aria-label="Middle-earth Atlas home"><img alt="" src="tree.svg"><span>Middle-earth <em>Atlas</em></span></button>
+ <nav aria-label="Atlas">
+  <button data-view="map" aria-current="page">Explore</button>
+  <button data-view="journeys">Journeys</button>
+  <button data-view="timeline">Timeline</button>
+ </nav>
+ <div class="tools">
+  <button id="search" aria-label="Search places and events"><i data-icon="search"></i><span>Search places &amp; events</span><kbd>/</kbd></button>
+  <button id="saved" title="Saved places" aria-label="Saved places"><i data-icon="bookmark"></i></button>
+ </div>
+</header>
+<main id="stage" aria-label="Interactive map">
+ <div id="land" tabindex="0" role="region" aria-label="Map of Middle-earth. Drag to move, use the plus and minus keys to zoom, and the arrow keys to pan.">
+  <canvas id="surface"></canvas>
+  <canvas id="ink"></canvas>
+  <canvas id="sunlight" hidden aria-hidden="true"></canvas>
+  <div id="pins"></div>
+  <div id="vignette"></div>
+ </div>
+ <div id="loading" role="status"><img src="tree.svg" alt="">Charting Middle-earth…</div>
+ <div class="map-tools">
+  <div class="control">
+   <button id="layers" title="Map layers" aria-label="Map layers" aria-expanded="false"><i data-icon="layers"></i></button>
+   <button id="tilt" title="Change terrain perspective" aria-label="3D terrain settings" aria-expanded="false" aria-pressed="true">3D</button>
+  </div>
+  <div class="control">
+   <button id="plus" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="plus"></i></button>
+   <button id="minus" title="Zoom out (−)" aria-label="Zoom out"><i data-icon="minus"></i></button>
+   <button id="home" title="Reset map view" aria-label="Reset map view"><i data-icon="center"></i></button>
+  </div>
+  <button class="control" id="expand" title="Full screen" aria-label="Full screen"><i data-icon="expand"></i></button>
+ </div>
+ <button id="lucky" title="Visit a random place (L)" aria-keyshortcuts="l">
+  <i data-icon="dice"></i><span>I’m feeling lucky</span>
+ </button>
+ <div id="mapKey">
+  <button id="compass" title="Reset north" aria-label="Compass, reset north"></button>
+  <div id="scale"></div>
+ </div>
+ <div id="credit"><button id="about"><i data-icon="info"></i> <span>About the atlas</span></button></div>
+ <aside id="popover" class="window" hidden></aside>
+ <aside id="drawer" class="window" hidden></aside>
+ <section id="chronicle" class="window" hidden aria-label="Timeline playback"></section>
+ <div id="message" role="status"></div>
+</main>
+<dialog id="finder" aria-label="Search the atlas">
+ <form id="lookup" autocomplete="off">
+  <i data-icon="search"></i><input id="query" type="search" placeholder="Search places and events…" aria-label="Search places and events" aria-controls="results">
+  <button type="button" class="close" aria-label="Close search"><i data-icon="close"></i></button>
+ </form>
+ <div id="categories" class="filters"></div>
+ <div id="results"></div>
+ <button id="luckySearch"><i data-icon="dice"></i>I’m feeling lucky</button>
+</dialog>
+<dialog id="plate" aria-labelledby="plateTitle">
+ <figure>
+  <button class="close" aria-label="Close illustration"><i data-icon="close"></i></button>
+  <img id="plateImage" alt="">
+  <figcaption><span id="plateTitle"></span><span id="plateInfo"></span></figcaption>
+ </figure>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <button class="close" aria-label="Close information"><i data-icon="close"></i></button>
+ <img src="tree.svg" alt="">
+ <h2 id="guideTitle">Middle-earth Atlas</h2>
+ <p>An interactive fan map by Gabriele Bosoni, inspired by the works of <a target="_blank" rel="noopener" href="https://www.tolkienestate.com/">J.R.R. Tolkien</a>.</p>
+ <p>Select an icon, a region name or a 3D building to read its card without moving the map. Drag to pan and pinch or scroll to zoom. Shift-drag or right-drag to rotate and tilt. On a touch screen, twist two fingers to turn. Press Q or E to turn in steps. Click the compass to reset north. Use <kbd>/</kbd> to search by name or alias and <kbd>L</kbd> to visit a random place. With the map focused, use the arrow keys to pan, <kbd>+</kbd> and <kbd>−</kbd> to zoom, and <kbd>0</kbd> to reset.</p>
+ <h3>Reading the map</h3>
+ <p>Zoom into the relief map to see 3D buildings, bridges and the ferry. Where available, choose View in 3D to inspect a model from close by. The buildings are enlarged for visibility. Where space is tight, open the nearest landmark to find smaller sites under Nearby places. The cave symbol marks the places beneath Moria. Use Layers to switch off 3D buildings or open the manuscript to see the original drawing.</p>
+ <p>Open Journeys to follow the outward routes. Selecting a quest adds its path until you clear the quest. Paths you chose separately stay on. Tunnels are hidden between their entrances and exits. A ridge can hide a trail until you turn the map. A copied place link includes the active journeys. The named stops follow the books. The tracks between them, distances and some locations are approximate.</p>
+ <p>The terrain and buildings are artistic interpretations. Select an illustration to enlarge it. The landmark illustrations and scenes were generated with AI from the entries and may differ in detail from the books.</p>
+ <h3>Reading the timeline</h3>
+ <p>The timeline follows selected events in story order. Each stop has a reading reference. Dates follow the Years of the Trees, Years of the Sun and the later Ages. Dates in the Shire calendar include 30 February. Some dates are estimates. Earlier coastlines differ from this Third Age map.</p>
+ <p><a href="https://lotrmap.gabrielebosoni.com/original/" target="_blank" rel="noopener">Open Gabriele’s original map</a></p>
+ <p id="stats"></p>
+</dialog>
+<noscript>Enable JavaScript to explore the atlas.</noscript>
+<script type="module" src="atlas.js"></script>
+</body></html>

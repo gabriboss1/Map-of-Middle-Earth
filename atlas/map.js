@@ -187,8 +187,8 @@ export function createMap(terrain,places,paths,choose){
    const font=priority?20:main?(narrow?16:18):16;
    ctx.font='600 '+font+'px Garamond, Georgia, serif';
    const width=Math.ceil(ctx.measureText(title).width)+ (priority?31:12),height=Math.ceil(font*1.1)+(priority?14:5);
-   const dot=priority?d/2+11:d*.53;
-   const drawing=priority?[x-dot-2,y-top-11,x+dot+2,y+bottom+13]:[x-dot-2,y-top-2,x+dot+2,y+bottom+2];
+   const dot=priority?Math.max(34,d*.56+3):d*.53;
+   const drawing=[x-dot-2,y-top-2,x+dot+2,y+(priority?Math.max(15,bottom):bottom)+2];
    if(!mesh&&!priority&&!fits(drawing))return false;
    // Reserve every rendered mesh before placing any names. Try a caption
    // on each side so turning a ridge never sends text through another city.
@@ -328,7 +328,8 @@ export function createMap(terrain,places,paths,choose){
    if(!drawModels.active(target,v,settings)){
     const [x,y]=point(...getPoint(item.coords));
     const d=miniature(item.place||item.name)&&!underground.has(item.place||item.name)?89:38;
-    reserve=[x-d*.5-13,y-d-12,x+d*.5+13,y+d*.1+14];
+    const radius=Math.max(36,d*.56+5);
+    reserve=[x-radius,y-d-4,x+radius,y+17];
    }
   }
   models=drawModels(ctx,v,settings,reserve);

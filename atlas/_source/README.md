@@ -6,7 +6,7 @@ Gabriele Bosoni’s interactive map of Middle-earth. The site runs as static HTM
 
 Run `node verify.mjs` with Node 22 or later. Serve the `dist` directory with a static HTTP server. Opening the HTML directly as a file will not load the JSON and ES modules.
 
-The original map remains at https://lotrmap.gabrielebosoni.com/ with its own scripts, artwork and CNAME. This edition is served separately at https://lotrmap.gabrielebosoni.com/atlas/. Only files under `atlas/` belong to the new site. Run `node editorial/pages.mjs <empty-directory>` from here to prepare its contents. This requires Info-ZIP. The static export keeps the WebP files in plain, uncompressed ZIP archives. `media.js` requests just the required range, with a fallback for static servers that return the entire archive. The packer checks every byte range against its source. Use `dist` as-is for development.
+The [atlas](https://lotrmap.gabrielebosoni.com/) is the homepage. Its assets live in `atlas/`. The previous atlas URL forwards bookmarks to the homepage with the query string and fragment intact. The [original map](https://lotrmap.gabrielebosoni.com/original/) has its own files in `original/`. Run `node editorial/pages.mjs <empty-directory>` from here to export the homepage and atlas folder. This requires Info-ZIP. Preserve the existing `original/`, CNAME and all unrelated repository files. The static export keeps the WebP files in plain, uncompressed ZIP archives. `media.js` requests just the required range, with a fallback for static servers that return the entire archive. The packer checks every byte range against its source. Use `dist` as-is for development.
 
 ## Edit the atlas
 
@@ -29,7 +29,7 @@ The 24 transparent overview illustrations in `vignettes/` were generated with AI
 
 ## Visibility and buildings
 
-Quest stops add a temporary path to the paths chosen by the reader. Clearing or switching the quest removes only its own contribution. This state is kept in `dist/journeys.js`. An active marker keeps its halo up to the normal zoom threshold for the corresponding 3D model. From there the surface of the model receives the click. Region lettering carries a matching accessible button. Nearby names are spaced using projected bounds and isolated places appear earlier.
+Quest stops add a temporary path to the paths chosen by the reader. Clearing or switching the quest removes only its own contribution. This state is kept in `dist/journeys.js`. An active marker casts an oval glow on the ground up to the normal zoom threshold for the corresponding 3D model. From there the surface of the model receives the click. Region lettering carries a matching accessible button. Nearby names are spaced using projected bounds and isolated places appear earlier.
 
 Each journey stores an array of underground spans for each leg, using the indices of its surface portals. The renderer leaves those edges underground. For surface tracks, `trails.js` casts a ray toward the viewer through the shared height field. A small elevation tolerance keeps the trail legible in grass and trees. The ridge test is inactive in plan view. Select an individual traveller in Journeys to inspect that route.
 

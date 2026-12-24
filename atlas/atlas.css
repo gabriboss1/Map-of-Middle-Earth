@@ -79,20 +79,13 @@ main{position:relative;height:calc(100dvh - var(--nav));isolation:isolate;overfl
 .illustrated .medal img{display:block;width:100%;height:100%;pointer-events:none}
 .illustrated .medal:after,.pin:is(.minor,.dot) .medal:after{display:none}
 .pin:is(:hover,:focus-visible) .medal{scale:1.055;filter:drop-shadow(0 0 4px #ffe992)}
-/* Keep the selection ring attached to the visible miniature. On the
-   relief layer the mesh replaces the entire medal, including its glow. */
-.pin.chosen:not(.building) .medal:before{
- content:'';position:absolute;inset:-6px;border-radius:50%;pointer-events:none;
- border:1.6px solid #fff4bf;
- box-shadow:0 0 0 1px #684211b3,0 0 0 3px #ffd57794,0 0 18px 5px #ffcb54a8,inset 0 0 9px #ffde8485;
- animation:select-halo .26s ease-out both
+/* The selection glow lies on the ground, behind the icon. */
+.pin.chosen:not(.building):before{
+ content:'';width:max(62px,var(--diameter)*1.12);height:max(22px,var(--diameter)*.30);position:absolute;pointer-events:none;
+ left:50%;top:50%;transform:translate(-50%,-50%);border-radius:100%;
+ box-shadow:inset 0 0 8px #feda6e,0 0 1px 1px #322405,0 0 0 3px #ffde8eaa,0 0 20px 4px #ffce60bc;
+ border:1.5px solid #ffedbe
 }
-.pin.chosen.illustrated .medal:before{
- background:radial-gradient(closest-side,#ffebac00 40%,#ffe39c4f 97%,#ffdd8500);
- z-index:-1
-}
-@keyframes select-halo{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.pin.chosen .medal:before{animation:none!important}}
 .placeName{position:absolute;top:20px;left:16px;transform:translateX(-50%);color:#251c12;font:600 19px/1.1 Garamond,Georgia,serif;text-shadow:0 0 4px #fff3ca,0 0 9px #fff0cf,0 1px 4px #fff5d6;-webkit-text-stroke:2.6px #f6e8c9ec;paint-order:stroke fill}
 .pin:is(:hover,:focus-visible,.chosen) .placeName{
  color:#fff1cf;background:#1a1b17f5;border:1px solid #dfbf86;border-radius:2px;padding:4px 11px;
@@ -314,7 +307,7 @@ h3,.dateline,.panel-top>span{font:600 .79rem/1.35 Cinzel,Georgia,serif;letter-sp
 #land .pin.illustrated .medal{pointer-events:auto}
 #land .pin.illustrated .medal img{pointer-events:none}
 #land .pin.illustrated .medal{transform-origin:0 90%}
-#land .pin.chosen .medal{scale:1;filter:drop-shadow(0 2px 3px #291b0a96)}
+#land .pin.illustrated.chosen .medal{filter:drop-shadow(0 3px 4px #291b0a96)}
 #sunlight{pointer-events:none}
 #mapKey{pointer-events:none}
 #compass{pointer-events:auto}

@@ -1,4 +1,4 @@
-// Prepare the self-contained /atlas/ directory for the original Pages site.
+// Export the atlas homepage and its assets. Leave /original/ and CNAME alone.
 // The source images remain plain WebP files. Group neighbouring tiles and
 // consecutive plates as standard uncompressed ZIPs for range-addressed reads.
 // Nothing in this script writes to the original site or its Git repository.
@@ -9,13 +9,32 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 
 if(!process.argv[2])throw Error('Provide an empty destination directory for the atlas.');
-const out=resolve(process.argv[2]),src=resolve('dist');
-if(existsSync(out)&&readdirSync(out).length)throw Error('Destination must be empty');
+const root=resolve(process.argv[2]),out=join(root,'atlas'),src=resolve('dist');
+if(existsSync(root)&&readdirSync(root).length)throw Error('Destination must be empty');
 mkdirSync(join(out,'media'),{recursive:true});
 for(const f of readdirSync(src)){
  if(['paintings','detail','scenes'].includes(f))continue;
  cpSync(join(src,f),join(out,f),{recursive:true});
 }
+// The root loads the existing asset URLs. Old bookmarks including a place,
+// event or route fragment continue to work after moving the homepage.
+const template=read(join(src,'index.html'),'utf8');
+mkdirSync(join(out,'_source'),{recursive:true});
+write(join(out,'_source','index.html'),template);
+write(join(root,'index.html'),template
+ .replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="./atlas/">')
+ .replace('href="atlas.css"','href="atlas.css?v=7"'));
+write(join(out,'index.html'),`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Middle-earth Atlas</title>
+<link rel="canonical" href="https://lotrmap.gabrielebosoni.com/">
+<script>location.replace('../'+location.search+location.hash)</script>
+</head>
+<body><a href="../">Open the Middle-earth Atlas</a></body>
+</html>
+`);
 const index={};
 function pack(name,files){
  // zip writes a data descriptor after each item when streaming.
