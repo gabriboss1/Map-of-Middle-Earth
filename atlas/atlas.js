@@ -4,7 +4,7 @@ import {underground} from './architecture.js';
 import {crossings} from './bridges.js';
 import {discoveries} from './discover.js';
 import {makeTerrain} from './terrain.js';
-import {createMap} from './map.js';
+import {createMap} from './map.js?v=8';
 import {icon,compass} from './symbols.js';
 const $=id=>document.getElementById(id);
 const on=(id,fn)=>$(id).onclick=fn;
@@ -269,7 +269,7 @@ function showPop(type){
  const choose=(a,b,s)=>'<div class="choice"><button aria-pressed="'+s+'">'+a+'</button><button aria-pressed="'+!s+'">'+b+'</button></div>';
  if(type==='tilt'){
   const ang=map.v.original?0:map.v.angle;
-  pop.innerHTML='<div class="panel-top"><h2>Perspective</h2>'+close+'</div>'+choose('2D','3D',ang===0)+'<label for="pitch">Tilt <output>'+ang+'°</output></label><input id="pitch" type="range" min="0" max="60" step="1" value="'+ang+'"><label for="azimuth">Rotation <output id="direction">0°</output></label><input id="azimuth" type="range" min="-180" max="180" step="1" value="0"><button id="northUp">Reset north</button><small class="shortcut">Shift-drag to turn or tilt. Use Q and E to rotate.</small>';
+  pop.innerHTML='<div class="panel-top"><h2>Perspective</h2>'+close+'</div>'+choose('2D','3D',ang===0)+'<label for="pitch">Tilt <output>'+ang+'°</output></label><input id="pitch" type="range" min="0" max="60" step="1" value="'+ang+'"><label for="azimuth">Rotation <output id="direction">0°</output></label><input id="azimuth" type="range" min="-180" max="180" step="1" value="0"><button id="northUp">Reset north</button><small class="shortcut">Hold Shift, Ctrl or Cmd and drag to rotate or tilt. Q and E rotate in steps.</small>';
   const spin=$('azimuth');
   spin.value=Math.round(map.v.bearing*180/Math.PI);
   $('direction').value=(+spin.value+360)%360+'°';

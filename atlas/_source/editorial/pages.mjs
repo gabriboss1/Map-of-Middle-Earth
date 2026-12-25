@@ -23,7 +23,8 @@ mkdirSync(join(out,'_source'),{recursive:true});
 write(join(out,'_source','index.html'),template);
 write(join(root,'index.html'),template
  .replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="./atlas/">')
- .replace('href="atlas.css"','href="atlas.css?v=7"'));
+ .replace('href="atlas.css"','href="atlas.css?v=7"')
+ .replace('src="atlas.js"','src="atlas.js?v=8"'));
 write(join(out,'index.html'),`<!doctype html>
 <html lang="en">
 <head>

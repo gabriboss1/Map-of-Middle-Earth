@@ -392,7 +392,7 @@ export function createMap(terrain,places,paths,choose){
  root.addEventListener('pointerdown',e=>{
   if(e.button!==0&&e.button!==2)return;
   stop();dragged=false;
-  start={x:e.clientX,y:e.clientY,tilting:e.button===2||e.shiftKey,pitch:v.angle,bearing:v.bearing};
+  start={x:e.clientX,y:e.clientY,tilting:e.button===2||e.shiftKey||e.ctrlKey||e.metaKey,pitch:v.angle,bearing:v.bearing};
   if(start.tilting)start.pivot=rotationPivot();
   capture.set(e.pointerId,start);
   if(capture.size===2){

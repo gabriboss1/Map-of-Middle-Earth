@@ -6,7 +6,7 @@ The homepage is `../index.html`. The assets and source tools for it live in this
 
 ## Explore
 
-Select any marker, large region name or building. Shift-drag to rotate and tilt, or use two fingers on a touch screen. Press L to discover a place and / to search. The map contains 505 places, of which 457 can be shown on this sheet, 200 timeline events and eight outward journeys. Historical sites, routes and the sizes of buildings and landforms are approximate.
+Select any marker, large region name or building. Hold Shift, Ctrl or Cmd and drag to rotate and tilt. You can also drag with the right mouse button or use two fingers on a touch screen. Press L to discover a place and / to search. The map contains 505 places, of which 457 can be shown on this sheet, 200 timeline events and eight outward journeys. Historical sites, routes and the sizes of buildings and landforms are approximate.
 
 ## Maintain
 
