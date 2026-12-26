@@ -1,9 +1,11 @@
 import {journeySelection,quests} from './dist/journeys.js';
 import {crossings} from './dist/bridges.js';
 import {modelLayer,overlaps} from './dist/models.js';
-import {buildModel,underground} from './dist/architecture.js';
+import {buildModel,underground,surfaceSite} from './dist/architecture.js';
 import {visibility,paintRoutes} from './dist/trails.js';
 import {pick,project,centerFor} from './dist/camera.js';
+import {unpackRelief,packRelief,side} from './dist/relief.js';
+import {drawForest} from './dist/forest.js';
 import {createHash} from 'node:crypto';
 import {discoveries} from './dist/discover.js';
 import {miniature} from './dist/miniatures.js';
@@ -92,7 +94,12 @@ for(const p of paths){
  assert.equal(p.lines.length,p.legs.length);
  assert.equal(p.stops.length,p.legs.length);
  for(const [i,names] of p.stops.entries())for(const name of names){
-  const [north,east]=places.find(t=>t.name===name).coords;
+  const place=places.find(t=>t.name===name);
+  const [north,east]=place.routeCoords??place.coords;
+  if(place.routeCoords){
+   assert.equal(name,'Mirrormere');
+   assert(Math.hypot(north-place.coords[0],east-place.coords[1])<2);
+  }
   assert(p.lines[i].some(([x,y])=>Math.hypot(east*1300/1024-x,(768-north)*1300/1024-y)<.005),name);
  }
 }
@@ -135,7 +142,12 @@ for(const p of places.filter(p=>p.coords&&!p.date)){
  assert(m.triangles.every(t=>t.every(Number.isFinite)),p.name);built++;
 }
 assert(built>=100);
-for(const name of underground)assert.equal(buildModel(places.find(p=>p.name===name)),null,name);
+for(const name of underground){
+ assert.equal(buildModel(places.find(p=>p.name===name)),null,name);
+ const site=places.find(p=>p.name===surfaceSite.get(name));
+ assert(site?.coords&&buildModel(site),name+' has no surface model');
+}
+assert.equal(surfaceSite.get('Goblin-town'),'Front Porch');
 for(const name of crossings.keys()){
  const p=places.find(t=>t.name===name);
  assert(p&&buildModel(p).span&&buildModel(p,()=>0,false,true).triangles.length>20);
@@ -154,10 +166,12 @@ for(const pitch of [0,24,37,60])for(const bearing of [0,.9,1.57,3.14159,-1.7,-.4
  for(const [x,y] of [[560,350],[325,578],[990,169],[90,215]]){
   const a=pick(v,x,y,surface);
   assert(Math.abs(a[2]-surface(a[0],a[1]))<.001||pitch===0);
-  const target={...v,z:9.51,perspective:gpu?v.lift*.21*9.51/v.h:0};
-  [target.x,target.y]=centerFor(target,a,x,y);
-  const [xx,yy]=project(target,a[0],a[1],surface(a[0],a[1]));
-  assert(Math.hypot(xx-x,yy-y)<.001);cameraChecks++;
+  for(const z of [9.51,68,104]){
+   const target={...v,z,perspective:gpu?v.lift*.21*z/v.h:0};
+   [target.x,target.y]=centerFor(target,a,x,y);
+   const [xx,yy]=project(target,a[0],a[1],surface(a[0],a[1]));
+   assert(Math.hypot(xx-x,yy-y)<.001);cameraChecks++;
+  }
  }
 }
 // Exercise the real z-buffer, scale reduction, culling and hit testing
@@ -166,6 +180,12 @@ const canvas=()=>({getContext:()=>({createImageData:(w,h)=>({data:new Uint8Clamp
 const frame={canvas:{width:680},drawImage(){}};
 const sample=(x,y)=>2+.5*Math.sin(x*.19)*Math.cos(y*.68);
 const layer=modelLayer(places,sample,canvas);
+const landmark=name=>eligible.find(p=>p.name===name);
+assert(landmark('Eregion').aliases.includes('Hollin'));
+for(const name of ['Eregion','House of the Mírdain','Hollin Ridge'])assert(layer.has(landmark(name)),name);
+for(const [site,parts] of [['Erebor',['Front Gate of Erebor']],['Black Gate',['Towers of the Teeth','Carchost','Narchost']]]){
+ for(const name of parts)assert.deepEqual(layer.center(landmark(name)),layer.center(landmark(site)),name+' moved its parent gate');
+}
 let checks=0,visible=0;
 for(const name of ['Helm’s Deep','Hobbiton','Minas Tirith','Argonath','Hornburg']){
  const p=places.find(t=>t.name===name),settings={models:true,bridges:true,selected:p,marks:true,groups:new Set()};
@@ -207,7 +227,7 @@ for(const m of art){
  assert.equal(data.toString('ascii',8,12),'WEBP');
  assert(data.length>8000);
 }
-for(const f of ['atlas','terrain','sea','map','symbols','miniatures','software','discover','camera','bridges','trails','architecture','siting','models','journeys','media','towns','citadels'])execFileSync(process.execPath,['--check','dist/'+f+'.js']);
+for(const f of ['atlas','terrain','relief','forest','roads','sea','map','symbols','miniatures','software','discover','camera','bridges','trails','architecture','siting','models','journeys','media','towns','citadels','hollin','approaches'])execFileSync(process.execPath,['--check','dist/'+f+'.js']);
 const html=read('dist/index.html','utf8'),css=read('dist/atlas.css','utf8');
 for(const [_,f] of [...html.matchAll(/(?:src|href)="([^"]+)"/g),...css.matchAll(/url\(([^)]+)\)/g)]){
  if(!/^["']?data:|^http/.test(f))assert(statSync('dist/'+f).size>0,f);
@@ -220,7 +240,104 @@ const webp=(file,width,height)=>{
  assert.equal(data.readUInt16LE(28)&16383,height,file);
 };
 webp('terrain.webp',3900,2925);
-for(let x=0;x<16;x++)for(let y=0;y<12;y++)webp('detail/'+x+'-'+y+'.webp',983,983);
+webp('stone.webp',1024,1024);
+// Simulate full exposure along the half-step seams of adjacent tiles.
+// Coarse samples remain exact, and an unmasked bench stays level.
+const plate=Buffer.alloc(492*492*4);
+for(let i=0;i<plate.length;i+=4){plate[i]=120;plate[i+1]=15}
+const nw=unpackRelief(plate,0,0),east=unpackRelief(plate,1,0),south=unpackRelief(plate,0,1);
+for(let k=0;k<side;k++){
+ assert.equal(nw[k*side+side-1],east[k*side]);
+ assert.equal(nw[side*(side-1)+k],south[k]);
+}
+assert(nw.some(n=>n!==1920));
+for(let i=0;i<side;i+=2)for(let j=0;j<side;j+=2)assert.equal(nw[i*side+j],1920);
+for(let i=1;i<plate.length;i+=4)plate[i]=0;
+assert(unpackRelief(plate,0,0).every(n=>n===1920));
+// A leader one sample into the overlap belongs only to its eastern tile.
+// The high nibble is used by the GPU alone. It must not lift the land.
+for(let i=2;i<plate.length;i+=4)plate[i]=19<<3;
+plate[4*(490+492*246)+2]|=5;
+const grove=unpackRelief(plate,0,0),packed=packRelief(grove);
+assert.equal(grove.crowns.length,0);
+assert(packed.every((n,i)=>(n&4095)===grove[i]&&(n>>12)===9));
+plate[4*(490+492*246)+2]=19<<3;
+plate[4*(3+492*246)+2]|=5;
+const wood=unpackRelief(plate,1,0);
+assert.equal(wood.crowns.length,1);
+assert.equal(wood.crowns[0].x,488/6);
+assert.equal(wood.crowns[0].h,20);
+for(let k=0;k<side;k++){
+ assert.equal(grove[k*side+975],wood[k*side]);
+ assert.equal(grove.foliage[k*side+975],wood.foliage[k*side]);
+}
+// A single patch in the outside column contributes to both sides of
+// the interpolated edge, even if the whole first tile is otherwise bare.
+const patch=Buffer.alloc(plate.length);
+patch[4*(490+492*246)+2]=24<<3;
+const edge=unpackRelief(patch,0,0);
+patch.fill(0);
+patch[4*(3+492*246)+2]=24<<3;
+const other=unpackRelief(patch,1,0);
+assert.equal(edge.foliage[488*side+975],12);
+for(let k=0;k<side;k++)assert.equal(edge.foliage[k*side+975],other.foliage[k*side]);
+for(const v of [{original:true,z:65},{original:false,z:6}])drawForest(null,v,[wood],null);
+const geography=JSON.parse(read('cartography/geography.json','utf8'));
+// Verify the join on a sloping surface. Each end of a ramp should sit
+// just above the road, including after any local mesh rotation.
+const landings=[
+ ['Minas Tirith',2,4.4241,1.0701],['Edoras',2,0,-2.951],
+ ['Bree',2,-.8719,5.3588],['Bree',0,5.2631,.2998],
+ ['Rivendell',0,-3.2484,4.0852],['Rivendell',1,4.7836,-.8508],
+ ['Fornost',2,1.6301,4.071],['Isengard',19,-.7981,5.8205],
+ ['Doors of Durin',26,-.54734,-.95938],['Helm’s Deep',23,-.68551,-4.87515]
+];
+for(const [name,id,u,v] of landings){
+ const place=landmark(name),[x,y]=layer.center(place),h=sample(x,y);
+ const ground=(a,b)=>sample(x+a,y+b)-h;
+ const {points,scale}=buildModel(place,ground);
+ assert(points.some(([a,b,c])=>Math.hypot(a*scale-u,b*scale-v)<.001&&
+  Math.abs(c*scale*.81-ground(u,v)-.014)<.003),'Detached landing at '+name);
+ const r=geography.roads[id];
+ assert(r.slice(1).some(([a,b],n)=>{
+  const [p,q]=r[n],dx=a-p,dy=b-q;
+  const t=Math.max(0,Math.min(1,((x+u-p)*dx+(y+v-q)*dy)/(dx*dx+dy*dy||1)));
+  return Math.hypot(p+t*dx-x-u,q+t*dy-y-v)<.001;
+ }),'Road misses '+name);
+}
+const woodCity=layer.center(landmark('Caras Galadhon'));
+for(const route of paths.filter(p=>p.stops.some(s=>s.includes('Caras Galadhon')))){
+ assert(route.lines.some(l=>l.some(([x,y])=>Math.hypot(x-woodCity[0],y-woodCity[1])<.001)),route.name+' misses Caras Galadhon');
+}
+console.log('Verified road landings',landings.length);
+for(const {road,profile} of JSON.parse(read('cartography/grades.json','utf8'))){
+ const route=geography.roads[road];
+ let last=-1,length=0;
+ const span=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+ for(const [x,y] of profile){
+  const index=route.findIndex(([a,b],n)=>n>last&&a===x&&b===y);
+  assert(index>last,'Missing bend in road '+road);
+  if(last>=0)for(let k=last;k<index;k++)length+=span(route[k],route[k+1]);
+  last=index;
+ }
+ assert(length>1.3*span(profile[0],profile.at(-1)),'Mountain trail straightened on road '+road);
+}
+const roadSource=read('dist/roads.js','utf8');
+assert(roadSource.includes('const roads='+JSON.stringify(geography.roads)+';'),'Rebuild close-up road vectors after editing the geography');
+for(let x=0;x<16;x++)for(let y=0;y<12;y++){
+ webp('detail/'+x+'-'+y+'.webp',983,983);
+ const name='dist/relief/'+x+'-'+y+'.webp',data=read(name);
+ const bank=read('dist/banks/'+x+'-'+y+'.webp');
+ assert.equal(bank.toString('ascii',8,16),'WEBPVP8L');
+ assert.equal(bank.readUInt32LE(4)+8,bank.length);
+ assert.equal(bank.readUInt32LE(21)&0x0fffffff,(491<<14)|491);
+ assert.equal(data.toString('ascii',8,16),'WEBPVP8L',name);
+ assert.equal(data.readUInt32LE(4)+8,data.length,name);
+ assert.equal(data[20],47,name);
+ const dimensions=data.readUInt32LE(21);
+ assert.equal(1+(dimensions&16383),492,name);
+ assert.equal(1+((dimensions>>>14)&16383),492,name);
+}
 for(const f of ['elevation','water']){
  const png=read('dist/'+f+'.png');
  assert.equal(png.readUInt32BE(16),3900);

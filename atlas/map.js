@@ -1,12 +1,13 @@
-import {journeySelection} from './journeys.js';
-import {paintRoutes} from './trails.js';
-import {modelLayer} from './models.js';
-import {crossingPins} from './bridges.js';
-import {underground} from './architecture.js';
-import {project,pick,centerFor,unrotate,atHeight} from './camera.js';
-import {miniature} from './miniatures.js';
-import {badge} from './symbols.js';
-import {WIDTH,HEIGHT} from './terrain.js';
+import {journeySelection} from './journeys.js?v=17';
+import {paintRoutes} from './trails.js?v=17';
+import {drawForest} from './forest.js?v=17';
+import {modelLayer} from './models.js?v=17';
+import {crossingPins} from './bridges.js?v=17';
+import {underground,variants} from './architecture.js?v=17';
+import {project,pick,centerFor,unrotate,atHeight} from './camera.js?v=17';
+import {miniature} from './miniatures.js?v=17';
+import {badge} from './symbols.js?v=17';
+import {WIDTH,HEIGHT} from './terrain.js?v=17';
 const $=id=>document.getElementById(id);
 const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
 const large=new Map(Object.entries({
@@ -22,12 +23,35 @@ const regions=[
  ['White Mountains',566,667,-12,13,'range'],['Fangorn Forest',637,484,-3,13,'woods'],
  ['Bay of Belfalas',431,808,6,15,'sea'],['Harad',907,921,-3,22],['Forodwaith',687,39,4,22],
  ['Sea of Rhûn',1156,410,-7,13,'sea'],['Wilderland',941,366,12,16],['Iron Hills',1027,203,-2,14,'range'],
- ['Blue Mountains',226,160,-83,13,'range'],['Anduin',742,368,-61,13,'river'],['Eregion',547,363,-10,14],
+ ['Blue Mountains',226,160,-83,13,'range'],['Anduin',742,368,-61,13,'river'],['Eregion',566,358,-10,14],
  ['Ithilien',837,632,-75,13],['Khand',1180,861,6,17],['Brown Lands',835,483,-5,14]
 ];
 const norm=(s='')=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const rank=p=>crossingPins.has(p.name)?24:large.has(p.name)?[...large.keys()].indexOf(p.name):small.includes(p.name)?30+small.indexOf(p.name):p.group==='Geography'?100:80;
 const getPoint=([lat,lon])=>[lon*WIDTH/1024,HEIGHT-lat*HEIGHT/768];
+// Look upstream across each lip. The close camera can be different from
+// the map pin, particularly for long rivers and mountain passes.
+const scenery=new Map([
+ ['Falls of Rauros',[775.684,599.219,.78,40,79,6.85]],
+ ['Stair Falls',[597.263,382.379,-1.51,40,77,6.85]],
+ ['Henneth Annûn',[842.969,647.461,-1.23,40,102,5.1]],
+ ['Forbidden Pool',[842.51,647.461,-1.23,40,94,5.1]],
+ ['Wellinghall',[625.879,482.422,.73,36,90,5.75]],
+ ['Celduin',[865.66,174.545,1.14,40,38,13.8]],
+ ['Dunharrow',[646.82,622.12,-1.42,37,86,8.4]],
+ ['High Pass',[637,254.76,-2.36,28,49,10.6]]
+]);
+// Bearing, pitch, maximum framing zoom, vertical balance and width.
+const closeViews=new Map([
+ ['Black Gate',[-2.57,30,46,1.58,16.3]],
+ ['Erebor',[-.31,33,71,.13,9.3]],
+ ['Caras Galadhon',[.21,23,41,1.16,16.9]],
+ ['Hobbiton',[0,28,54,.09,14.4]],
+ ['Overhill',[0,28,54,.09,14.4]],
+ ['Eregion',[-.27,34,91,.56,7.8]],
+ ['Hollin Ridge',[-.1,33,96,.49,7.7]],
+ ['House of the Mírdain',[.18,32,101,.35,6.1]]
+]);
 export function createMap(terrain,places,paths,choose){
  const root=$('land'), pins=$('pins'), canvas=$('ink'),ctx=canvas.getContext('2d');
  const v={x:633,y:466,w:1,h:1,z:1,angle:37,bearing:0,perspective:0,cos:1,lift:0,original:false};
@@ -73,7 +97,7 @@ export function createMap(terrain,places,paths,choose){
   [v.x,v.y]=centerFor(v,target,px,py);
  }
  const minZoom=()=>Math.min(v.w/WIDTH,v.h/(HEIGHT*v.cos))*.98;
- const maxZoom=()=>Math.max(34,defaultZoom()*12);
+ const maxZoom=()=>Math.max(v.original?34:104,defaultZoom()*12);
  const defaultZoom=()=>Math.max(v.w/1240,Math.min(v.h/(813*v.cos),Math.max(v.w/940,.94)),v.h/(944*v.cos));
  function bounds(){
   v.z=clamp(v.z,minZoom(),maxZoom());
@@ -117,19 +141,33 @@ export function createMap(terrain,places,paths,choose){
  function focus(item,mode='place',ms=780){
   settings.selected=item;
   if(!item?.coords){reset(ms);return}
-  const [x,y]=mode==='model'?drawModels.center(item):getPoint(item.coords),isEvent=mode==='event';
+  const isEvent=mode==='event';
   const city=['Settlement','Fortress','Landmark'].includes(item.kind)||large.has(item.name);
   const inspect=mode==='model';
+  const site=variants.get(item.name)??item.name;
+  const scenic=inspect&&scenery.get(item.name),framing=inspect&&closeViews.get(site);
+  settings.scenic=scenic?item:null;
+  let [x,y]=scenic|| (inspect?drawModels.center(item):getPoint(item.coords));
+  const hill=framing&&(site==='Hobbiton'||site==='Overhill');
+  if(hill){x=333.1;y=265.55}
   if(inspect){
    // A deliberate close view starts at the entrance. A pin click never calls this.
-   const views={'Minas Tirith':.81,'Citadel of Gondor':.81,'Doors of Durin':-1.23,'Minas Morgul':-2.95,'Edoras':2.84,'Meduseld':2.84,'Black Gate':Math.PI,'Helm’s Deep':Math.PI,'Hornburg':Math.PI,'Argonath':-2.95};
-   v.bearing=views[item.name]??0;v.angle=38;v.original=false;tilt();
+   const views={'Front Porch':-1.05,'Minas Tirith':.81,'Citadel of Gondor':.81,'Doors of Durin':-1.23,'Minas Morgul':-2.95,'Edoras':2.84,'Meduseld':2.84,'Helm’s Deep':Math.PI,'Hornburg':Math.PI,'Argonath':-2.95};
+   v.bearing=scenic?scenic[2]:framing?framing[0]:views[item.name]??0;
+   v.angle=scenic?scenic[3]:framing?framing[1]:item.name==='Front Porch'?27:38;
+   v.original=false;tilt();
   }
-  const z=inspect?Math.max(v.z,v.w<650?15.3:22.4):Math.max(defaultZoom()*(isEvent?1.6:2.45),isEvent?1.9:city?8.2:4.7);
+  const porch=inspect&&item.name==='Front Porch';
   const drawer=$('drawer'),chron=$('chronicle');
   const side=!drawer.hidden&&(v.w>740||v.h<=546)?drawer.offsetWidth+20:0;
   const below=!chron.hidden?chron.offsetHeight+22:(!side&&!drawer.hidden?drawer.offsetHeight:0);
-  const offset=below/2-14-(inspect?z*2:0);
+  const width=Math.max(200,v.w-side),height=Math.max(160,v.h-below);
+  const close=scenic?Math.min(scenic[4],height/scenic[5],width/7):
+   framing?Math.min(framing[2],height/(hill?12.4:site==='Caras Galadhon'?14.8:site==='Black Gate'?10:8.7),width/framing[4]):
+   porch?55:v.w<650?15.3:22.4;
+  const z=inspect?(scenic||framing?close:Math.max(v.z,close)):Math.max(defaultZoom()*(isEvent?1.6:2.45),isEvent?1.9:city?8.2:4.7);
+  const rise=scenic?0:framing?framing[3]:porch?.35:2;
+  const offset=below/2-14-(inspect?z*rise:0);
   const [cx,cy]=centerFor({...v,z,perspective:perspective(z)},[x,y,terrain.altitude(x,y)],v.w/2+side/2,v.h/2-offset);
   const arc=Math.min(.87,Math.hypot(x-v.x,y-v.y)/680)*clamp((v.z-1)/2,0,1);
   move(cx,cy,z,false,ms,inspect?0:arc);
@@ -238,7 +276,10 @@ export function createMap(terrain,places,paths,choose){
    if(!btn.isConnected)pins.append(btn);
    return true;
   }
-  if(selected?.coords)show(selected,...point(...getPoint(selected.coords)),'active',large.get(selected.name)||(selected.kind==='Battle'?'swords':'star'),true);
+  const highlighted=showRegions&&!v.original&&selected&&!selected.title&&regions.find(r=>byName.get(regionKey(r[0]))===selected);
+  if(highlighted)drawRegion(highlighted,true);
+  const inspecting=settings.scenic===selected&&!v.original&&scale>10;
+  if(selected?.coords&&!inspecting&&!regionNames.has(regionKey(selectedName)))show(selected,...point(...getPoint(selected.coords)),'active',large.get(selected.name)||(selected.kind==='Battle'?'swords':'star'),true);
   function candidate(p){
    if(shown.has(p)||!p.coords||p.name===selectedName)return;
    if(groups.size&&!(p.groups||[p.group]).some(g=>groups.has(g)))return;
@@ -265,21 +306,21 @@ export function createMap(terrain,places,paths,choose){
   if(scale>=2.7&&settings.bridges&&!v.original)for(const p of ordered)if(crossingPins.has(p.name))candidate(p);
   const mainCount=active?ordered.length:15;
   for(let n=0;n<mainCount;n++)candidate(ordered[n]);
-  if(showRegions&&!v.original){
-   for(const [name,rx,ry,degrees,size,kind] of regions){
+  if(showRegions&&!v.original)for(const r of regions)if(r!==highlighted)drawRegion(r,false);
+  function drawRegion([name,rx,ry,degrees,size,kind],pressed){
     const [x,y]=point(rx,ry);
     const bearing=degrees*Math.PI/180+v.bearing;
     const rad=Math.atan(Math.tan(bearing)*v.cos);
     const sea=kind==='sea'||kind==='woods';
     const fs=size*clamp(scale**.45,.65,1.45)*(narrow?.83:1);
-    if(fs<11||scale>4.5||scale>3&&size>20)continue;
+    if(fs<11||scale>4.5||scale>3&&size>20)return;
     ctx.save();ctx.translate(x,y);ctx.rotate(rad);ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font=kind==='river'?'italic '+fs+'px Garamond,serif':fs+'px Cinzel,Georgia,serif';
     ctx.letterSpacing=fs*(size>=19?.24:.14)+'px';
     const w=ctx.measureText(name).width,a=Math.abs(Math.cos(rad)),b=Math.abs(Math.sin(rad)),rw=(w*a+fs*b)/2,rh=(w*b+fs*a)/2;
     const box=[x-rw,y-rh,x+rw,y+rh];
     const id=regionKey(name),site=byName.get(id);
-    if(fits(box)&&id!==regionKey(selectedName)&&!shown.has(site)){
+    if(fits(box)&&(pressed||id!==regionKey(selectedName))&&!shown.has(site)){
      regionNames.add(id);
      // Keep the illuminated lettering on canvas, with an exact rotated
      // keyboard and pointer target. No extra pin on top of a region name.
@@ -291,6 +332,7 @@ export function createMap(terrain,places,paths,choose){
        button.onclick=()=>{if(!dragged)choose(site)};
        regionButtons.set(id,button);
       }
+      button.setAttribute('aria-pressed',String(pressed));
       button.style.width=w+'px';button.style.height=Math.max(22,fs+4)+'px';
       button.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) rotate('+rad+'rad)';
       if(!button.isConnected)pins.append(button);
@@ -304,7 +346,6 @@ export function createMap(terrain,places,paths,choose){
      ctx.strokeText(name,0,0);ctx.fillText(name,0,0);
     }
     ctx.restore();
-   }
   }
   for(let n=mainCount;n<ordered.length;n++)candidate(ordered[n]);
   for(const [id,b] of regionButtons)if(!regionNames.has(id)&&b.isConnected)b.remove();
@@ -312,18 +353,21 @@ export function createMap(terrain,places,paths,choose){
  }
  function draw(){
   frame=0;ctx.clearRect(0,0,v.w,v.h);
-  const key=[v.x,v.y,v.z,v.cos,v.bearing,v.original,terrain.hd.version].join();
-  if(previous!==key||$('surface').hidden)terrain.draw(ctx,v);
-  previous=key;
-  if(v.modelView!==key){
-   v.modelView=key;v.preview=true;
+  const pose=[v.x,v.y,v.z,v.cos,v.bearing,v.original].join();
+  v.reliefVersion=terrain.hd.version;
+  const key=pose+','+v.reliefVersion;
+  if(v.modelView!==pose){
+   v.modelView=pose;v.preview=true;
    clearTimeout(idle);
    idle=setTimeout(()=>{v.preview=false;refresh()},120);
   }
+  if(previous!==key||$('surface').hidden)terrain.draw(ctx,v);
+  previous=key;
+  if(!terrain.gpu)drawForest(ctx,v,terrain.hd.fields,terrain.altitude);
   paintRoutes(ctx,v,paths,settings,terrain.altitude);
   const item=settings.selected;
   let reserve=null;
-  if(item?.coords){
+  if(item?.coords&&!(settings.scenic===item&&!v.original&&v.z>10)){
    const target=item.title?places.find(p=>p.name===item.place):item;
    if(!drawModels.active(target,v,settings)){
     const [x,y]=point(...getPoint(item.coords));
@@ -340,7 +384,7 @@ export function createMap(terrain,places,paths,choose){
   if($('azimuth')&&document.activeElement!==$('azimuth'))$('azimuth').value=heading>180?heading-360:heading;
   if($('direction'))$('direction').value=heading+'°';
 
-  const mi=[5,10,20,25,50,100,200,500].find(n=>n*v.z>.9*(v.w<650?49:80))||500;
+  const mi=[1,2,5,10,20,25,50,100,200,500].find(n=>n*v.z>.9*(v.w<650?49:80))||500;
   $('scale').textContent='≈ '+mi+' mi';$('scale').style.width=Math.round(mi*v.z*.92)+'px';
   $('plus').disabled=v.z>=maxZoom()-.001;$('minus').disabled=v.z<=minZoom()+.001;
  }
@@ -360,7 +404,7 @@ export function createMap(terrain,places,paths,choose){
  function rotationPivot(){
   const item=settings.selected;
   if(item?.coords){
-   const [x,y]=models.has(item.name)?drawModels.center(item):getPoint(item.coords),h=terrain.altitude(x,y);
+   const [x,y]=settings.scenic===item?scenery.get(item.name):models.has(item.name)?drawModels.center(item):getPoint(item.coords),h=terrain.altitude(x,y);
    const [u,w]=project(v,x,y,h);
    if(u>0&&u<v.w&&w>0&&w<v.h)return [[x,y,h],u,w];
   }
@@ -457,5 +501,5 @@ export function createMap(terrain,places,paths,choose){
   if(original)await terrain.loadOriginal();
   v.original=original;tilt();bounds();refresh();
  }
- return {settings,v,refresh,focus,reset,zoom,fitPaths,setAngle,setOriginal,orient,stop,hasModel:drawModels.has};
+ return {settings,v,refresh,focus,reset,zoom,fitPaths,setAngle,setOriginal,orient,stop,hasView:p=>scenery.has(p.name)||drawModels.has(p)};
 }

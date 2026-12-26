@@ -1,7 +1,13 @@
+import {paintRoad} from './roads.js?v=17';
+import {cascades} from './sea.js?v=17';
+
 // Orthographic back-up for browsers without WebGL2. Cache *projected* patches
 // so a pan changes only the edge of the view. A tall mountain in the patch
 // immediately to the south can occlude land to its north at steep angles.
 const UNIT=81.25, NX=16, NY=12, STRIDE=3900, ROWS=2925;
+// Each of these five falls fits inside one tile, including the rock shoulders.
+const drops=[];
+for(const site of cascades)drops[(site[0]/UNIT|0)+NX*(site[1]/UNIT|0)]=site;
 const canvas=(w,h=w)=>{
  const c=document.createElement('canvas');
  c.width=w;c.height=h;
@@ -53,6 +59,48 @@ function illuminate(data,offset,i,wx,wy,depth,waves){
  data[offset+2]+=sun*107+sky*52+dy*11;
 }
 
+// Fixed, filtered value noise for the close-range rock layers.
+const facets=new Float32Array(65536);
+for(let n=0,seed=18209;n<facets.length;n++){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ facets[n]=seed/2147483648-1;
+}
+function rough(x,y){
+ const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j;
+ const a=i&255,b=(i+1)&255,c=(j&255)<<8,d=((j+1)&255)<<8;
+ return (facets[c+a]*(1-u)+facets[c+b]*u)*(1-v)
+       +(facets[d+a]*(1-u)+facets[d+b]*u)*v;
+}
+
+// Keep the narrow strands visible on the steep face even when a
+// single terrain texel projects to a dozen or more screen pixels.
+function cascadeTint(out,i,x,y,height,site,fade){
+ const u=x-site[0],v=y-site[1];
+ if(Math.abs(u)>site[5]||Math.abs(v)>site[6])return;
+ const across=u*site[3]-v*site[2];
+ let t=u*site[2]+v*site[3];
+ if(site[4]&&t>site[4]-.65)t-=site[4];
+ if(t<-.72||t>1.63)return;
+ const strand=rough(across*17,height*1.25);
+ const foam=rough(across*49+strand,height*7.8+t*12);
+ const veil=Math.max(0,Math.min(1,(t+.72)*2.1,(.62-t)*2.4));
+ const pool=Math.max(0,Math.min(1,(t-.03)*2.33,(1.63-t+.27*strand)*.79));
+ const light=135+strand*60+foam*33;
+ for(let j=0;j<3;j++){
+  const sheet=light+(j===0?0:38);
+  out[i+j]+=(sheet-out[i+j])*veil*fade*.59;
+  out[i+j]+=((j?244:229)-out[i+j])*pool*fade*(.53+.31*foam);
+ }
+}
+
+// The close view uses the same tiling stone as the GPU. Use a second
+// projection on vertical faces so the cracks have a constant world size.
+function sampleStone(tex,u,v){
+ const x=Math.floor(u),y=Math.floor(v),a=u-x,b=v-y;
+ const j=(y&1023)*1024,k=((y+1)&1023)*1024;
+ const s=x&1023,t=(x+1)&1023;
+ return (tex[j+s]*(1-a)+tex[j+t]*a)*(1-b)+(tex[k+s]*(1-a)+tex[k+t]*a)*b-128;
+}
 export function software(img,a,sea,altitude){
  // Index the southern reach once, avoiding a full extra source patch for
  // every strip of plains. Include edge samples used by bilinear elevation.
@@ -168,7 +216,210 @@ export function software(img,a,sea,altitude){
   paint.putImageData(buf,0,0);
   ctx.drawImage(projected,0,0,w,h);
  }
- function draw(ctx,v,tiles){
+ // Near the ground the footprint of a full tile can be several thousand
+ // pixels wide. Walk a vertical slice of the terrain from front to back,
+ // shading only visible spans. This also keeps cliffs at screen resolution.
+ const base=new Map(),plain=new WeakMap();
+ function texture(k,tile){
+  if(tile?.pixels){plain.delete(tile);return tile.pixels}
+  if(tile&&plain.has(tile))return plain.get(tile);
+  if(!tile&&base.has(k))return base.get(k);
+  const side=tile?983:248;
+  scratch.width=scratch.height=side;
+  if(tile)source.drawImage(tile,0,0);
+  else source.drawImage(img,2-k%NX*UNIT*3,2-(k>>4)*UNIT*3);
+  const pixels=source.getImageData(0,0,side,side).data;
+  if(tile)plain.set(tile,pixels);
+  else{
+   if(base.size===12)base.delete(base.keys().next().value);
+   base.set(k,pixels);
+  }
+  return pixels;
+ }
+ let frame;
+ function close(ctx,v,tiles,schist){
+  for(const k of cache.keys())drop(k);
+  const {w,h,x,y,z,bearing,cos,lift}=v;
+  const moving=v.preview||v.changingPitch;
+  const key=[x,y,w,h,z,bearing,cos,ctx.canvas.width,!!moving,v.reliefVersion,...tiles.keys()].join();
+  if(lastOrbit===key){ctx.drawImage(projected,0,0,w,h);return}
+  lastOrbit=key;
+  const cap=moving?220000:2100000;
+  const res=Math.min(ctx.canvas.width/w,Math.sqrt(cap/(w*h)));
+  const width=Math.ceil(w*res),height=Math.ceil(h*res);
+  if(projected.width!==width||projected.height!==height||!frame){
+   projected.width=width;projected.height=height;
+   frame=paint.createImageData(width,height);
+  }else frame.data.fill(0);
+  const out=frame.data,scale=z*res,s=Math.sin(bearing),c=Math.cos(bearing);
+ const zstep=1/Math.min(moving?8:z>62?30:18,scale),half=h*res*.5-.5;
+  const far=-h*.5/(z*cos),near=(h*.5/z+42.51*lift)/cos;
+  const fade=Math.min(1,(z-8)/12),fine=Math.min(1,Math.max(0,(z-19)/22));
+ const micro=Math.min(1,Math.max(0,(z-42)/51));
+ let old=-1,tex,stride,tx,ty,rate,pad,roads,foliage,banks;
+  for(let col=0;col<width;col++){
+   const u=((col+.5)/res-w*.5)/z,X=x+c*u,Y=y-s*u;
+   // Clip this column to the map before sampling either texture.
+   let lo=far,hi=near;
+   if(Math.abs(s)<1e-10){if(X<0||X>=1300)continue}
+   else{
+    const a=-X/s,b=(1300-X)/s;
+    lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+   }
+   if(Math.abs(c)<1e-10){if(Y<0||Y>=975)continue}
+   else{
+    const a=-Y/c,b=(975-Y)/c;
+    lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+   }
+   if(hi<=lo)continue;
+   let t=hi,H=altitude(X+s*t,Y+c*t),row=half+scale*(cos*t-lift*H);
+   let horizon=Math.min(height,Math.ceil(row));
+   while(t>lo&&horizon>0){
+    // Coarser steps where a sample is well below the visible surface.
+    const dt=Math.min(t-lo,row-horizon>scale*4 ? .22 : zstep);
+    const prevH=H,prevRow=row;
+    t-=dt;
+    H=altitude(X+s*t,Y+c*t);
+    row=half+scale*(cos*t-lift*H);
+    if(row>horizon-1)continue;
+    const end=Math.max(0,Math.ceil(row)),inv=1/(prevRow-row);
+    const slope=Math.abs(H-prevH)/dt;
+    let blend=0,ledgeFace=0;
+    if(schist&&!moving&&horizon>end){
+     const x=X+s*t,y=Y+c*t;
+     const site=drops[(x/UNIT|0)+NX*(y/UNIT|0)];
+     if(site){
+      const du=x-site[0],dv=y-site[1],radius=site[5];
+      ledgeFace=Math.max(0,1-(du*du+dv*dv)/(radius*radius));
+     }
+     if(H>5||ledgeFace){
+      const a=altitude(x+.083,y)-altitude(x-.083,y);
+      const b=altitude(x,y+.083)-altitude(x,y-.083);
+      blend=a*a/(a*a+b*b+.00001);
+      // The drop is measured in world space, independent of orbit angle.
+      if(ledgeFace)ledgeFace*=Math.max(0,Math.min(1,(Math.sqrt(a*a+b*b)/.166-.31)*1.01));
+     }
+    }
+    for(let n=horizon-1;n>=end;n--){
+     const f=(n-row)*inv,d=t+dt*f;
+     const wx=X+s*d,wy=Y+c*d,alt=H+(prevH-H)*f;
+     const ix=Math.max(0,Math.min(15,Math.floor(wx/UNIT)));
+     const iy=Math.max(0,Math.min(11,Math.floor(wy/UNIT))),k=ix+iy*NX;
+     if(old!==k){
+      const tile=tiles.get(k);
+      tex=texture(k,tile);tx=ix*UNIT;ty=iy*UNIT;old=k;
+      foliage=tile?.heights?.foliage;
+      banks=tile?.heights?.banks;
+      rate=tile?12:3;pad=tile?3.5:1.5;stride=tile?983:248;roads=!!tile?.pixels;
+     }
+     const dx=(wx-tx)*rate+pad,dy=(wy-ty)*rate+pad;
+     const j=((dx|0)+(dy|0)*stride)*4,l=j+stride*4;
+     const a=dx-(dx|0),b=dy-(dy|0);
+     const A=(1-a)*(1-b),B=a*(1-b),C=(1-a)*b,D=a*b;
+     const i=(n*width+col)*4;
+     const seaX=Math.min(3899,Math.max(0,wx*3|0)),seaY=Math.min(2924,Math.max(0,wy*3|0));
+     let depth=sea[seaX+STRIDE*seaY],bank=9,run=0,tint=0,brush=0,ledge=0;
+     if(banks){
+      // Relief samples lie on vertices. Odd tiles start half a sample
+      // into the overlap in the corresponding direction.
+      const rx=(wx-tx)*6+2+.5*(ix&1),ry=(wy-ty)*6+2+.5*(iy&1);
+      const m=((rx|0)+(ry|0)*492)*4,fx=rx%1,fy=ry%1;
+      bank=(128-(banks[m]*(1-fx)+banks[m+4]*fx)*(1-fy)
+           -(banks[m+1968]*(1-fx)+banks[m+1972]*fx)*fy)/60;
+      if(Math.abs(bank)<.6)bank+=.044*rough(wx*7,wy*7)+.022*rough(wx*37,wy*37);
+      run=(Math.abs(banks[m+1]-128)+Math.abs(banks[m+2]-128))>51?1:0;
+      depth=bank>0?0:run||alt>.29||depth<4?2:Math.max(depth,4-4*bank);
+     }
+     if(!moving&&!depth){
+      // Use height as a texture coordinate to carry fine rock bedding
+      // and fractured seams over near-vertical faces, in world space.
+      const stone=Math.min(1,Math.max(0,(alt-2)*.22))*Math.min(1,.34+slope*.5);
+      const q=wx+.41*wy,r=wy-.32*wx;
+      const grain=rough(45*q+alt*31,43*r+alt*39);
+      tint=fade*(3+fine*6)*grain+micro*(10*rough(73*q,63*r+alt*31)+7*rough(wx*41,wy*19));
+      const leaf=foliage?.[((dx-3)|0)+976*((dy-3)|0)];
+      if(leaf){
+       const u=wx+.72*alt,v=wy-.34*alt;
+       brush=fade*Math.min(1,leaf/14);
+       tint+=brush*(18*rough(u*10,v*10)+23*rough(u*27,v*27)+fine*12*grain-6);
+      }else if(schist&&(ledgeFace||stone>0&&alt>5)){
+       if(ledgeFace){
+        // Weathered slabs break through the turf at different heights.
+        const seam=rough(wx*2.7+.61*wy,wy*2.1-1.6*alt);
+        const grit=rough(wx*9.1-alt,wy*8-alt*3.1);
+        const lip=Math.max(0,Math.min(1,ledgeFace*(1.03+1.17*seam+.67*grit+.29*grain)));
+        ledge=fade*lip*lip*(3-2*lip);
+       }
+       const bed=-1.24*alt+.19*wx-.24*wy;
+       const u=wy+.16*wx,v=wx-.12*wy+13.7;
+       const parts=sampleStone(schist,u*36.864,bed*74.752)*blend
+         +sampleStone(schist,v*36.864,(bed+13.7)*74.752)*(1-blend);
+       const chips=sampleStone(schist,(wx-.44*wy)*104,(wy-alt*.91+wx*.24)*119);
+       const snow=Math.min(1,Math.max(0,(tex[j+2]-143)/80));
+       tint+=Math.max(ledge,stone*fade*Math.min(1,(alt-5)/6))*(1-.48*snow)
+        *(.39*parts+(.11+.26*fine)*chips+fine*13*grain+3);
+      }
+     }
+     for(let m=0;m<3;m++){
+      const base=tex[j+m]*A+tex[j+m+4]*B+tex[l+m]*C+tex[l+m+4]*D;
+      out[i+m]=base+brush*.74*((m===1?57:34)-base)+ledge*.68*(103-6*m-base)+tint;
+     }
+     out[i+3]=255;
+     if(Math.abs(bank)<.47){
+      const ridge=1-Math.abs(bank)/.47,earth=rough(wx*9,wy*10)*21+rough(wx*37,wy*37)*28;
+      const sand=alt<.29&&!run,wet=bank<0;
+      const a=fade*ridge*ridge*(wet?.54:.49);
+      const lip=1-a-.17*Math.max(0,1-Math.abs(bank)/.11)*fade;
+      out[i]=out[i]*lip+a*((wet?66:sand?181:106)+earth);
+      out[i+1]=out[i+1]*lip+a*((wet?104:sand?160:110)+earth);
+      out[i+2]=out[i+2]*lip+a*((wet?93:sand?114:89)+earth);
+     }
+     if(depth>=4){
+      waves??=ripples();
+      illuminate(out,i,((wy*12&511)<<9)+(wx*12&511),wx,wy,depth,waves);
+      if(fine>0){
+       const facet=rough(wx*12,wy*34)+.41*rough(wx*28,wy*47);
+       const light=(facet*19+Math.max(0,facet-.94)*232)*fine;
+       out[i]+=light;out[i+1]+=light*.91;out[i+2]+=light*.76;
+      }
+     }else if(depth){
+      if(roads&&run){
+       const mask=(tex[j+3]*A+tex[j+7]*B+tex[l+3]*C+tex[l+7]*D)/255;
+       if(mask>.12){
+        const grit=rough(wx*36,wy*36),rock=rough(wx*8,wy*8);
+        const ford=fade*Math.max(0,Math.min(1,(mask-.15+grit*.1)*2.5))*(rock>.36?.8:.52);
+        const pebble=grit*32+rock*23;
+        out[i]+=ford*((rock>.36?177:82)+pebble-out[i]);
+        out[i+1]+=ford*((rock>.36?164:110)+pebble-out[i+1]);
+        out[i+2]+=ford*((rock>.36?125:93)+pebble-out[i+2]);
+       }
+      }
+      const a=wx-.32*wy,b=wy+.18*wx;
+      const swell=rough(a*1.52,b*3.86),ripple=rough(a*6.4,b*10.8);
+      const cap=rough(a*15.3,b*31.7);
+      const q=.59*swell+.52*ripple+fine*.34*cap;
+      const glint=Math.max(0,1-7.9*Math.abs(q-.62)-3.4*Math.abs(ripple+.36*cap-.3));
+      const sun=glint*glint*203*fade;
+      const sky=Math.max(0,q+.19);
+      const foam=run*Math.max(0,1+bank*2)*Math.max(0,cap+.32*ripple-.39)*83;
+      out[i]+=sun+foam+26*sky+q*7;
+      out[i+1]+=sun*.84+foam+45*sky+q*14;
+      out[i+2]+=sun*.59+foam+56*sky+q*16;
+      if(drops[k])cascadeTint(out,i,wx,wy,alt,drops[k],fade);
+     }else if(!depth&&roads){
+      const mask=tex[j+3]*A+tex[j+7]*B+tex[l+3]*C+tex[l+7]*D;
+      if(mask>51)paintRoad(out,i,wx,wy,mask/255,z,alt);
+     }
+    }
+    horizon=end;
+   }
+  }
+  paint.putImageData(frame,0,0);
+  ctx.drawImage(projected,0,0,w,h);
+ }
+ function draw(ctx,v,tiles,schist){
+  if(v.z>8){close(ctx,v,tiles,schist);illuminateSea(v);return}
+  frame=null;
   if(v.bearing!==0){drawOrbit(ctx,v,tiles);illuminateSea(v);return}
   lastOrbit='';
   const ratio=ctx.canvas.width/v.w,shift=v.lift/v.cos,density=v.z*ratio;

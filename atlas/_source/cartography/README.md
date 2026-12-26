@@ -4,8 +4,27 @@ Run `node build.mjs ../dist` here after editing the terrain or the underlying ga
 
 The 1300 × 975 working grid has its origin at the northwest corner. For an atlas coordinate pair `[north, east]`, the corresponding map position is `[east × 1300 / 1024, (768 − north) × 1300 / 1024]`. The terrain is an interpretation of the Third Age map. Heights, shoreline details and local distances are approximate. The fields and planting patterns illustrate terrain types and do not mark individual documented farms.
 
+## Switchbacks and woodlands
+
+The High Pass and the climb to Dunharrow use the road vertices in `geography.json` as control points. The profiles in `grades.json` give selected bends an elevation. The builder measures distance along the turns, interpolates the grade between those controls, then cuts a narrow bench into the slope. If a control moves, update its coordinates in both files and refresh the road vectors in `dist/roads.js`. The lane, windbreaks and field divisions around Grimslade are illustrative.
+
+For the remaining roads, the generator limits the grade in both directions along the road and feathers the width of the cut into the slope. It leaves fords and open water at their own levels. Village foundations follow the local slope. `terraces.json` supplies specific profiles for exceptional sites.
+
+Each tile in `dist/banks/` matches a 492 × 492 relief tile. Red encodes signed distance to the shoreline with 128 at the edge and 60 levels per map unit, increasing into water. Green and blue carry current direction, centred on 128. These samples refine the wet margin, shallow gravel and reflected light in the browser. The courses of small tributaries are approximate.
+
+The upper five blue bits of a relief tile hold canopy depth. The lower three identify a visible leader and its palette, with 1–3 for conifers and 4–7 for broadleaf trees. Zero means no visible leader. Each tree belongs to exactly one tile, even on a shared edge. At close zoom `dist/forest.js` projects clusters of needles and leaves over the shaded floor. The WebGL renderer depth-tests branches against the relief. The fallback projects the same clusters at the current pitch and bearing. Both renderers use the same canopy and road data.
+
+## Exposed stone
+
+`fracture()` splits high ground into tilted, intersecting planes after road grading. The effect tapers off at waterways, woods, road verges and building terraces. Both elevation grids sample this surface. Snow thins on steep faces and collects on ledges. The low four green bits in each lossless relief tile store the exposure mask. At close zoom, the renderer uses this mask to chip only the intermediate vertices. The pattern uses global coordinates so tile boundaries meet at identical heights.
+
+The full build runs `node stone.mjs ../dist` to bake a seamless 1,024 × 1,024 grain and fracture texture. To change only the fine rock texture, run this command separately. The renderer requests the texture at close range. The WebGL shader projects it onto three planes and filters it by the size of each pixel on the surface. The software renderer uses a simpler blend on cliffs.
+
 ## Geographical checks
 
+- **Hollin.** Eregion and Hollin refer to the same country. The stone arches, workshop ruins and holly grove are illustrative reconstructions. Ost-in-Edhil remains a separate site.
+- **Gates and falls.** The River Running emerges beneath the centre of Erebor's Front Gate. The western stair reaches the dry bank. At the Morannon the road into Udûn crosses the wall between two continuous ridges. Keep the slopes in `gates.h` aligned with `dist/siting.js`. The terrain build tests the pass with the gate both open and closed, then checks the Wellinghall stream for uphill reaches.
+- **Road approaches.** The far end of each town ramp in `dist/approaches.js` meets a surveyed road point. Width and height blend into the ground there. The additional profiles in `approaches.h` support the gate at Minas Tirith and the north stair at Edoras. If a road moves, update the matching landing and the road checks in `verify.mjs`.
 - **Edoras and the Folde.** A grassy hill stands at the northern end of [Harrowdale](https://tolkiengateway.net/wiki/Harrowdale). The [Snowbourn](https://tolkiengateway.net/wiki/Snowbourn) runs from the foot of the [Starkhorn](https://tolkiengateway.net/wiki/Starkhorn) past Edoras before turning east to the Entwash. [Dunharrow](https://tolkiengateway.net/wiki/Dunharrow) is on the eastern shelf, above Underharrow. See *The Two Towers*, III.6 and *The Return of the King*, V.3, with the map of Rohan, Gondor and Mordor.
 - **The Gap.** The valley of the Isen opens between two mountain ranges. The road crosses both arms of the river at the [Fords of Isen](https://tolkiengateway.net/wiki/Fords_of_Isen). The [Deeping-stream](https://tolkiengateway.net/wiki/Deeping-stream) is traced into the Westfold Vale. Its ultimate destination is unknown.
 - **The Anduin.** [Tol Brandir](https://tolkiengateway.net/wiki/Tol_Brandir) divides the water at the southern end of Nen Hithoel, between Amon Hen and Amon Lhaw. [Parth Galen](https://tolkiengateway.net/wiki/Parth_Galen) is on the western shore. Farther downstream [Cair Andros](https://tolkiengateway.net/wiki/Cair_Andros) divides the river north of Osgiliath. See *The Fellowship of the Ring*, II.9–10 and *The Return of the King*, V.4.

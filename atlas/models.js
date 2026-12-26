@@ -1,7 +1,7 @@
-import {siting} from './siting.js';
-import {buildModel} from './architecture.js';
-import {crossings,crossingPins} from './bridges.js';
-import {project} from './camera.js';
+import {siting} from './siting.js?v=17';
+import {buildModel,variants} from './architecture.js?v=17';
+import {crossings,crossingPins} from './bridges.js?v=17';
+import {project} from './camera.js?v=17';
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const sunX=.69,sunY=.44,SS=12,SW=324,SH=300,OX=120,OY=120;
@@ -57,8 +57,12 @@ export function renderSite(v,m,X,Y,altitude,canvas,device,Z=m.scale){
   x1=Math.min(x1,px);x2=Math.max(x2,px);y1=Math.min(y1,py);y2=Math.max(y2,py);
   return [px,py,(t-t0)*sine+z*V*1.72*cos,x,y,z,a];
  });
- const lo=Math.floor(Math.min(x1-2,cx-size*8)),hi=Math.ceil(Math.max(x2+2,cx+size*8));
- const top=Math.floor(Math.min(y1-2,cy-size*8)),end=Math.ceil(Math.max(y2+2,cy+size*8));
+ // The edge of the shadow field falls outside the masonry. Keep a
+ // two-unit margin around the silhouette and cull the empty corners of
+ // the old fixed sixteen-unit square on smaller sites.
+ const pad=Math.min(size*(m.rank===0?3.7:2.35),Math.max(3,138/anti));
+ const lo=Math.floor(x1-pad),hi=Math.ceil(x2+pad);
+ const top=Math.floor(y1-pad),end=Math.ceil(y2+pad);
  const l=clamp(lo,-12,v.w+12),r=clamp(hi,-12,v.w+12),a=clamp(top,-12,v.h+12),b=clamp(end,-12,v.h+12);
  if(r-l<=1||b-a<=1)return null;
  const W=Math.ceil((r-l)*anti),H=Math.ceil((b-a)*anti);
@@ -114,7 +118,7 @@ export function renderSite(v,m,X,Y,altitude,canvas,device,Z=m.scale){
     last=limit;
    }
    prev=row;prevH=h;prevT=t;
-   t-=v.preview?.78:Math.abs(t-t0)>23?.56:.26;
+   t-=v.preview?.78:Math.abs(t-t0)>23?.56:v.z>=20?.09:.26;
   }
  }
  let minX=W,maxX=0,minY=H,maxY=0;
@@ -164,7 +168,7 @@ export function renderSite(v,m,X,Y,altitude,canvas,device,Z=m.scale){
  ctx.putImageData(img,0,0);
  return {l,r,a,b,cx,cy,heights,W,H,rect:[l+minX/anti,a+minY/anti,l+maxX/anti,a+maxY/anti]};
 }
-const named=['Minas Tirith','Hobbiton','Rivendell','Erebor','Bree','Isengard','Barad-dûr','Helm’s Deep','Doors of Durin','Edoras','Dol Guldur','Osgiliath','Minas Morgul','Black Gate','Grey Havens','Esgaroth','Pelargir','Weathertop','Dale','Caras Galadhon','Argonath','Dol Amroth','Fornost','Beorn’s Hall','Elvenking’s Hall','Goblin-town'];
+const named=['Minas Tirith','Hobbiton','Rivendell','Erebor','Bree','Isengard','Barad-dûr','Helm’s Deep','Doors of Durin','Edoras','Dol Guldur','Osgiliath','Minas Morgul','Black Gate','Grey Havens','Esgaroth','Pelargir','Weathertop','Dale','Caras Galadhon','Argonath','Dol Amroth','Fornost','Beorn’s Hall','Elvenking’s Hall','Front Porch'];
 
 // Fit after projection. Comparing the latitude and longitude of two bases
 // misses a tall spire projected across a low roof when looking along a valley.
@@ -187,30 +191,38 @@ export function modelLayer(places,altitude,makeCanvas=()=>document.createElement
  const models=new Map(),layers=new Map(),current=new Map(),hits=[];
  const rank=p=>named.includes(p.name)?named.indexOf(p.name):crossings.has(p.name)?28:p.kind==='Settlement'?40:50;
  const plots=new Map();
- const gate=places.find(p=>p.name==='Helm’s Deep'&&p.coords);
+ // A landmark inside a town reuses the parent mesh at its actual
+ // footprint. Recentring the entire model on a gate can put it over a cliff.
+ const parents=new Map(places.filter(p=>p.coords&&!p.date).map(p=>[p.name,p]));
  function plot(p){
-  if(p.name==='Hornburg'&&gate)p=gate;
+  if(p.name!=='Doors of Durin')p=parents.get(variants.get(p.name))??p;
   if(!plots.has(p))plots.set(p,siting(p,p.coords[1]*1300/1024,(768-p.coords[0])*1300/1024,altitude,water));
   return plots.get(p);
  }
- const list=places.filter(p=>p.coords&&!p.date&&(['Settlement','Fortress','Landmark'].includes(p.kind)||named.includes(p.name)))
+ const list=places.filter(p=>p.coords&&!p.date&&(['Settlement','Fortress','Landmark'].includes(p.kind)||named.includes(p.name)||p.name==='Eregion'))
  .map(p=>({p,...plot(p)}))
  .sort((a,b)=>rank(a.p)-rank(b.p));
- function get(p,city=true,bridge=true){
+ let version;
+ function get(p,city=true,bridge=true,factor=1){
   if(!p?.coords||p.date)return null;
-  const id=p.name+Number(city)+Number(bridge&&crossings.has(p.name));
-  if(!models.has(id)){
+  const id=p.name+Number(city)+Number(bridge&&crossings.has(p.name))+'/'+factor;
+  const cached=models.get(id);
+  if(!cached||cached.mesh&&cached.version!==version){
    const {x,y,angle}=plot(p),h=altitude(x,y);
-   models.set(id,buildModel(p,(u,v)=>altitude(x+u,y+v)-h,city,bridge,angle));
+   // Terrain tiles arrive asynchronously. Refit only when the terrain
+   // under this site changes, retaining the cached mesh during a drag.
+   const sample=[h,altitude(x+.41,y+.47),altitude(x-.69,y+.19),altitude(x+.16,y-.58)];
+   if(cached&&sample.every((v,i)=>v===cached.sample[i]))cached.version=version;
+   else models.set(id,{sample,version,mesh:buildModel(p,(u,v)=>altitude(x+u,y+v)-h,city,bridge,angle,factor)});
   }
-  return models.get(id);
+  return models.get(id).mesh;
  }
  // Tapping an icon never moves a building into a different level of detail.
  // A named part of a larger model is drawn only when explicitly selected.
  const canShow=(m,v,focused)=>v.z>=[4.2,8.35,10.6,focused?4.2:Infinity][m.rank];
  const canCross=(p,v,settings)=>settings.bridges&&crossings.has(p.name)&&v.z>=(crossingPins.has(p.name)?3.12:4.2);
  function draw(ctx,v,settings,reserve=null){
-  current.clear();hits.length=0;
+  version=v.reliefVersion;current.clear();hits.length=0;
   if((!settings.models&&!settings.bridges)||v.original||v.z<3.12){layers.clear();return current}
   const index=new Set(),sites=[],occupied=reserve?[reserve]:[];
   const selected=settings.selected?.place||settings.selected?.name;
@@ -243,16 +255,18 @@ export function modelLayer(places,altitude,makeCanvas=()=>document.createElement
    for(m of candidates){
     if(placed||!m)break;
     // The Deeping Wall meets both spurs. The Argonath need both banks.
-    const fixed=bridge||focused||m.key==='Helm’s Deep'||m.key==='Argonath';
+    const fixed=bridge||focused||m.key==='Helm’s Deep'||m.key==='Argonath'||m.key==='Erebor'||m.key==='Black Gate';
     for(const factor of (fixed?[1]:[1,.79,.62,.49])){
      const scale=m.scale*factor;
      if(!focused&&factor<1&&scale*v.z<2.1)break;
      if(occupied.length&&blocked(footprint(v,m,x,y,terrain,scale)))continue;
-     const key=[v.preview,v.z,v.bearing,v.angle,v.perspective,v.perspective?v.x:0,v.perspective?v.y:0,v.w,v.h,scale,ctx.canvas.width].join();
+     const key=[v.preview,v.z,v.bearing,v.angle,v.perspective,v.perspective?v.x:0,v.perspective?v.y:0,v.w,v.h,scale,ctx.canvas.width,v.reliefVersion].join();
      let data=layers.get(p);
      if(!data||data.m!==m||data.key!==key||!data.full&&(data.cx!==px||data.cy!==py)){
       const canvas=data?.canvas||makeCanvas();
-      const view=renderSite(v,m,x,y,altitude,canvas,ctx.canvas.width/v.w,scale);
+      // Collision fitting changes the footing's position on the slope.
+      const fitted=factor===1?m:get(p,city,bridge,factor);
+      const view=renderSite(v,fitted,x,y,altitude,canvas,ctx.canvas.width/v.w,scale);
       if(!view){layers.delete(p);break}
       data={...view,m,key,canvas,full:view.l> -11&&view.r<v.w+11&&view.a> -11&&view.b<v.h+11};
       layers.set(p,data);

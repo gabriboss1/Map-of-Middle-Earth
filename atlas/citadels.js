@@ -171,16 +171,7 @@ function minasTirith(b){
    b.box(gx,gy,-1.46,.24,.89,2.24,'#696967');
    inset(b,gx+.128,gy,-.09,.61,.8,gate,'#a4a295');
    inset(b,gx+.134,gy,-.1,.48,.72,gate,'#201e1e');
-   // The causeway turns slightly north towards Osgiliath.
-   const paving=(x,y,z,w)=>{
-    const a=[x,y-w,z],q=[x,y+w,z];
-    return [[x,y-w,-1.34],a,q,[x,y+w,-1.34]];
-   };
-   const laid=[paving(gx+.08,0,.033,.226),paving(3.127,-.149,-.089,.21),paving(3.78,-.486,-.764,.2)];
-   for(let j=1;j<laid.length;j++){
-    const u=laid[j-1],v=laid[j];
-    for(let k=0;k<3;k++)b.face([u[k],u[k+1],v[k+1],v[k]],k===1?sand:grey);
-   }
+   // The exterior causeway is fitted to the road after the city scales.
    for(const s of [-1,1]){
     const y=s*.485;
     profile(b,gx,y,8,[[-1.46,.257,dark],[.62,.209,'#535457'],[.7,.26,ash],[.92,.26,'#878681'],[.94,.26,grey]]);
@@ -436,7 +427,8 @@ function morgul(mesh){
 
 function morannon(b){
  const graphite='#4d4744',red='#c76645';
- // Both faces of the gate are detailed, as the pass runs north to south.
+ // Local transverse axis follows the line between the two spurs.
+ // The angle in siting.js turns the passage onto the road through the pass.
  b.box(0,0,-1.5,4.09,.49,4.02,charcoal);
  for(const side of [-1,1]){
   // Twin leaves, bands, hinges and a voussoir arch above their meeting.
@@ -453,12 +445,39 @@ function morannon(b){
    b.face([pt(i,0),pt(i,.25),pt(i+1,.25),pt(i+1,0)],i%3?graphite:ash);
   }
   const x=2.44*side;
-  wall(b,x,0,side*5.31,-.85,-1.09,2.24,.89,iron,5);
+  // Step the outer curtain up into the folds of both mountain spurs.
+  // The buried ends are intentional. The last visible step varies with
+  // the depth and direction of the rock face on either side of the pass.
+  wall(b,x,0,side*4.82,-.67,-1.52,2.24,.89,iron,6);
+  for(let k=0;k<6;k++){
+   const u=4.82+.53*k,v=-.67-.136*k,top=2.24+.174*k;
+   wall(b,side*u,v,side*(u+.55),v-.143,-1.6,top,.89,k%2?graphite:iron,2);
+   for(const face of [-1,1]){
+    b.box(side*u,v+face*.41,-1.25,.182,.258,top+1.12,graphite);
+    b.box(side*u,v+face*.49,top-.33,.224,.335,.167,ash);
+   }
+  }
   profile(b,x,0,8,[[-1.86,1.26,ash],[.72,1.16,graphite],[1.97,.88,iron],
    [4.13,.77,graphite],[4.42,.98,ash],[4.82,.98,iron],[5.11,.72,graphite]]);
   lights(b,x,0,3.22,.84,8,.18,.60,red);
   each(6,a=>b.tube(...polar(x,0,.84,a),4.80,.24,0,.74,charcoal,4,a));
   b.tube(x,0,4.97,.67,0,1.41,iron,8);
+  // The road ascends from Dagorlad but is nearly level behind the gate.
+  // Drape each paving stone on the actual road after turning the gate.
+  // End the flagstones at the tread width of the adjoining track.
+  for(let j=0;j<7;j++){
+   const radius=1.44-j*.128,y=side*(.486+.185*j);
+   const edge=(row,col)=>[(1.475-.148*row)*(col/4-1),side*(.39+.185*row),0];
+   for(let k=0;k<8;k++){
+    const p=[edge(j,k),edge(j,k+1),edge(j+1,k+1),edge(j+1,k)];
+    b.path(p,(j+k)%3===0?'#77695b':j%2?'#766957':'#6d6354');
+   }
+   for(const a of [-1,1])if(!(j%2)){
+    const top=side<0?.58:.58-.019*j*j;
+    b.box(a*(radius+.064),y,-1,.125,.178,top+1,graphite);
+    b.tube(a*(radius+.064),y,top,.085,.012,.231,iron,4,PI/4);
+   }
+  }
   for(const s of [-1,1]){
    b.box(x,s*.89,-.42,.40,.37,3.4,graphite);
    for(let i=0;i<4;i++){
@@ -499,7 +518,7 @@ function dolGuldur(b){
 
 // The Hornburg guards the northern way in. The Deeping Wall crosses the
 // stream with a low culvert and returns into the far side of the valley.
-function helmsDeep(b){
+function helmsDeep(b,ground){
  const stone='#c6b28a',rock='#908267';
  profile(b,-1.92,.17,10,[[-1.85,3.01,ash],[1.42,2.38,rock],[1.97,2.28,stone]]);
  ruins(b,-1.92,.17,2.35,.43,1.30,[3.11,2.80,2.88,2.81,2.72,3.11,2.95,2.90,3.11,3.22,3.08,2.8,2.76,null,3.14,3.34], [stone,sand,stone,rock]);
@@ -528,12 +547,18 @@ function helmsDeep(b){
  for(let i=0;i<3;i++)b.box(-1.25,-1.94,3.18,.155,.20,.223,limestone);
  // Sloping stone causeway with a level landing at the gate. Its last
  // course sinks into the approaching road, away from the watercourse.
- const deck=(u,v,h=0)=>[-1.25+u-.79*v,-1.855-3.32*v,2.014-1.91*v+h];
+ const deck=(u,v,h=0)=>{
+  const x=-1.25+u-.875375*v,y=-1.855-3.32*v;
+  const road=ground(x*cos(.25)-y*sin(.25),x*sin(.25)+y*cos(.25));
+  const w=Math.min(1,Math.max(0,(v-.48)/.52));
+  const top=(2.014-1.91*v)*(1-w)+w*(road+.021);
+  return [x,y,top+h];
+ };
  for(let i=0;i<11;i++){
   const a=i/11,d=(i+1)/11;
-  b.face([deck(-.388,a),deck(-.388,d),deck(.388,d),deck(.388,a)],i%2?sand:stone);
   for(const s of [-1,1]){
    const u=s*.388,w=s*.293;
+   b.face([deck(0,a),deck(0,d),deck(u,d),deck(u,a)],i%2?sand:stone);
    b.face([deck(u,a,-2.5),deck(u,d,-2.5),deck(u,d,.18),deck(u,a,.18)],i%3?rock:ash);
    b.face([deck(u,a,.18),deck(u,d,.18),deck(w,d,.18),deck(w,a,.18)],limestone);
    b.face([deck(w,a),deck(w,d),deck(w,d,.18),deck(w,a,.18)],stone);
@@ -778,49 +803,112 @@ function crag(b,x,y,r,h,seed,snow=true){
  b.face(last,snow?drifts[0]:ash);
 }
 function erebor(b){
- crag(b,-1.43,-1.12,2.4,4.52,.68);
- crag(b,1.39,-1.38,2.48,4.0,1.29);
- crag(b,.12,-.57,2.62,6.12,1.0);
- const shale='#545964',patina='#54756c',metal='#ad8a55';
- // A carved arched portal between the two southward spurs of Erebor.
- b.box(0,1.21,-4.51,3.98,1.94,7.36,shale);
- inset(b,0,2.198,-.34,2.357,3.202,PI/2,patina);
- inset(b,0,2.206,-.34,1.997,3.052,PI/2,metal);
- inset(b,0,2.213,-.34,1.833,2.949,PI/2,'#26242a');
- for(const side of [-1,1]){
-  const x=side*1.35;
-  b.box(x,2.17,-5.20,.91,1.12,8.68,grey);
-  b.box(x,2.76,-1.02,.58,.13,4.16,shale);
-  b.box(x,2.85,.13,.063,.08,2.38,bronze);
-  b.box(x,2.21,2.96,1.093,1.51,.49,patina);
-  b.tube(x,2.16,3.45,.741,0,.736,shale,4,PI/4);
-  for(let i=0;i<5;i++){
-   const h=2.85-i*.464,u=side*(1.99+.367*i),v=1.625-.25*i;
-   b.box(u,v,-4.16,.41,1.42,h+4.16,shale);
-   b.box(u,v,h-.114,.48,1.55,.18,i%2?ash:grey);
-   inset(b,u,v+.718,h-.647,.139,.387,PI/2,shadow);
-   b.box(u,v+.759,h-1.171,.322,.292,.112,patina);
+ // The summit and the Celduin are entirely terrain. The local origin
+ // is the sill of the doorway above the outlet of the underground river.
+ const dark='#444d54',granite='#808581',cream='#bdbcab',verdigris='#526f6b';
+ const leaf='#363739',brass='#ca9b53',glint='#ffce80';
+ // A recessed opening, with paired doors in shadow at the back. The
+ // stone jambs return into the mountain behind the drawn surface.
+ b.box(0,-.466,-.51,2.21,.85,3.54,dark);
+ b.box(0,-.027,-.13,1.85,.126,2.66,'#151819');
+ for(const s of [-1,1]){
+  b.box(s*.35,.063,.17,.664,.076,1.75,leaf);
+  for(let j=0;j<4;j++)b.box(s*(.087+j*.16),.111,.176,.038,.042,1.748,verdigris);
+  for(const z of [.378,1.06,1.71]){
+   b.box(s*.36,.139,z,.62,.042,.058,bronze);
+   for(const x of [.139,.537])b.tube(s*x,.173,z+.004,.031,.03,.046,brass,5);
   }
-  for(const z of [.254,2.322]){
-   b.box(x,2.83,z,.542,.188,.107,grey);
-   b.face([[x-.194,2.953,z+.097],[x,2.953,z-.092],[x+.194,2.953,z+.097],[x,2.953,z+.293]],metal);
+  // Successively wider frames have cut upper corners, with an inset
+  // dark line separating the stone courses from the copper moulding.
+  for(const [w,z,h,q,y,c] of [
+   [.68,1.66,2.07,.091,.331,brass],[.771,1.70,2.16,.144,.386,granite],
+   [.915,1.76,2.304,.083,.433,verdigris],[.998,1.804,2.387,.128,.468,cream]
+  ]){
+   b.box(s*(w+.5*q),y*.5-.045,-.36,q,y+.09,z+.36,c);
+   const p=(a,d,v)=>[s*a,v,d];
+   const edge=[[w,z],[w-h+z,h],[0,h]];
+   const outer=[[w+q,z],[w-h+z+.42*q,h+q],[0,h+q]];
+   for(let j=0;j<2;j++){
+    const a=edge[j],d=edge[j+1],A=outer[j],D=outer[j+1];
+    b.face([p(...a,y),p(...d,y),p(...D,y),p(...A,y)],c);
+    b.face([p(...a,y),p(...d,y),p(...d,-.14),p(...a,-.14)],dark);
+    b.face([p(...A,y),p(...D,y),p(...D,-.14),p(...A,-.14)],c);
+   }
   }
-  b.box(side*.612,2.86,-2.16,.61,1.38,2.273,'#918f81');
-  for(let i=0;i<4;i++)b.box(side*.612,3.42+i*.152,-2.724,.624,.211,2.768-i*.149,ash);
+  const x=s*1.214;
+  b.box(x,-.64,-1.06,.536,2.25,3.84,granite);
+  b.box(x,.423,-.67,.419,.547,3.23,dark);
+  b.box(x,.677,-.12,.286,.149,2.49,granite);
+  b.box(x,.763,.325,.052,.045,1.778,brass);
+  b.box(x,.346,-.556,.608,1.184,1.004,cream);
+  b.box(x,.236,2.392,.684,1.157,.163,verdigris);
+  b.box(x,-.251,2.555,.557,1.875,.27,cream);
+  b.box(x,-.413,2.825,.41,1.841,.186,dark);
+  for(const z of [.63,2.11]){
+   b.face([[x-.155,.8,z],[x,.8,z-.177],[x+.155,.8,z],[x,.8,z+.177]],brass);
+   b.face([[x-.08,.812,z],[x,.812,z-.106],[x+.08,.812,z],[x,.812,z+.106]],verdigris);
+  }
+  for(let i=0;i<(s<0?4:3);i++){
+   const u=s*(1.654+.326*i),v=.19-.24*i,h=2.23-.368*i;
+   b.box(u,v-1,-1.41,.379,2,h+1.41,granite);
+   b.box(u,v-.947,h-.15,.448,2.147,.18,i%2?cream:ash);
+   inset(b,u,v+.012,h-.839,.115,.427,PI/2,shadow);
+  }
  }
- b.box(0,2.085,2.762,2.21,.467,.177,patina);
- b.box(0,2.048,2.932,1.73,.497,.176,sand);
- b.box(0,2.059,3.101,1.12,.501,.136,bronze);
- b.face([[-.253,2.369,2.954],[0,2.369,2.676],[.253,2.369,2.954],[0,2.369,3.219]],metal);
- // Where the River Running first emerges beside the paved approach.
- const stream=[[2.211,.069],[3.254,.038],[3.594,-.164],[3.678,-1.53],[3.852,-1.76],[4.019,-4.52]];
- for(let i=1;i<stream.length;i++){
-  const [v,z]=stream[i-1],[u,h]=stream[i];
-  for(let j=0;j<5;j++){
-   const x=(j-2.5)*.117;
-   b.face([[x,v,z],[x+.117,v,z],[x+.117,u,h],[x,u,h]],(i+j)%3?'#68919c':'#b9d1c9');
-  }
+ b.box(0,-.418,2.52,2.07,1.863,.186,verdigris);
+ b.box(0,-.495,2.706,1.786,1.985,.181,granite);
+ b.box(0,-.613,2.887,1.31,2.164,.137,cream);
+ b.box(0,-.681,3.024,.944,2.271,.111,dark);
+ // Faceted keystone over the centre joint of the doors.
+ const corners=[[0,.567,2.209],[.206,.567,2.582],[0,.567,2.936],[-.206,.567,2.582]];
+ for(let i=0;i<4;i++)b.face([corners[i],corners[(i+1)%4],[.012,.692,2.59]],i%2?brass:glint);
+ // Build the bridge as individual open spans. The automatic footings
+ // used for ordinary stairs would close the waterway underneath them.
+ function slab(y,d,z,h,w,color,x=0){
+  const rim=k=>[[x-w/2,y-d/2,k],[x+w/2,y-d/2,k],[x+w/2,y+d/2,k],[x-w/2,y+d/2,k]];
+  const top=rim(z),bottom=rim(z-h);
+  b.face(top,color);b.face(bottom,dark);
+  for(let i=0;i<4;i++){const j=(i+1)%4;b.face([top[i],top[j],bottom[j],bottom[i]],color)}
  }
+ // The river passes beneath an eleven-stone arch in the middle of
+ // the landing. The central joint of the doors marks its centreline.
+ for(const s of [-1,1]){
+  b.box(s*.946,1.022,-2.61,.564,1.165,1.686,dark);
+  b.box(s*.95,1.655,-2.34,.565,.178,1.07,granite);
+  for(let j=0;j<4;j++)b.box(s*.963,1.671,-2.211+.241*j,.559,.169,.217,j%2?granite:grey);
+  b.box(s*.949,1.675,-1.296,.578,.232,.111,cream);
+ }
+ for(let j=0;j<11;j++){
+  const stone=(i,y,r)=>{
+   const a=PI*i/11;
+   return [cos(a)*r,y,-1.286+(.022+r)*sin(a)];
+  };
+  const p=y=>[stone(j,y,.666),stone(j+1,y,.666),stone(j+1,y,.859),stone(j,y,.859)];
+  const front=p(j===5?1.805:1.766),back=p(1.548);
+  b.face(front,j===5?cream:j%2?granite:ash);
+  for(let k=0;k<3;k++)b.face([front[k],back[k],back[k+1],front[k+1]],dark);
+  const spring=i=>[1.23*cos(i*PI/11),1.729,-.346];
+  b.face([stone(j,1.729,.855),stone(j+1,1.729,.855),spring(j+1),spring(j)],grey);
+  b.face([stone(j,1.548,.666),stone(j+1,1.548,.666),stone(j+1,.354,.666),stone(j,.354,.666)],dark);
+ }
+ for(const s of [-1,1]){
+  b.box(s*1.044,1.648,-1.26,.374,.169,.912,grey);
+  b.box(s*.948,1.672,-.22,.55,.192,.189,verdigris);
+  b.box(s*.948,1.672,-.031,.574,.217,.092,cream);
+ }
+ slab(1.327,.692,-.166,.216,1.889,granite,.271);
+ slab(1.702,.117,-.156,.116,2.492,cream);
+ for(let i=0;i<6;i++){
+  const t=i/5;
+  slab(.239+t*.745,.154,.246-.302*t,.487-.102*t,1.862-.428*t,i%2?granite:grey);
+ }
+ // Western steps descend to the dry road at 860.035, 173.042.
+ for(let i=0;i<6;i++){
+  const x=-.723-i*.104;
+  b.box(x,1.267,-1.53,.107,.624,1.263-.102*i,i%2?granite:grey);
+ }
+ b.box(1.084,1.277,-.185,.235,.596,.394,dark);
+ b.box(1.084,1.277,.209,.269,.622,.073,cream);
 }
 // Only the West-door belongs on the surface. Its face looks across the
 // pool, with both holly trees growing on the shore beside the threshold.
@@ -876,9 +964,9 @@ const models=new Map([
  ['Black Gate',morannon],['Fornost',fornost],['Osgiliath',osgiliath],
  ['Dol Amroth',dolAmroth],['Weathertop',weathertop],['Erebor',erebor],['Moria',moria]
 ]);
-export function citadel(name,b){
+export function citadel(name,b,ground=()=>0){
  const draw=models.get(name);
  if(!draw)return false;
- draw(b);
+ draw(b,ground);
  return true;
 }

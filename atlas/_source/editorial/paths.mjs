@@ -8,8 +8,10 @@ const out=resolve(process.argv[2]||'dist');
 const load=file=>JSON.parse(read(file,'utf8'));
 const places=load(out+'/places.json');
 const {roads,rivers}=load(new URL('../cartography/geography.json',import.meta.url));
-const pins=new Map(places.filter(p=>p.coords).map(({name,coords:[y,x]})=>
- [name,[x*1300/1024,975-y*975/768]]));
+const pins=new Map(places.filter(p=>p.coords).map(({name,coords,routeCoords})=>{
+ const [y,x]=routeCoords??coords;
+ return [name,[x*1300/1024,975-y*975/768]];
+}));
 const xy=p=>{
  if(Array.isArray(p))return p;
  assert(pins.has(p),'Missing location '+p);
@@ -56,6 +58,11 @@ function reverse(route){
 // underlying polyline so interior stops remain searchable and testable.
 const portal=point=>({portal:point});
 
+// These short, hand-placed bends follow shelves and gullies in the relief.
+// Sample the bends more closely than open-country stretches. A through road
+// or a river already has its own mapped line and must retain that shape.
+const climb=(...path)=>({path,foot:true});
+
 // Draw bends through the waypoints on cross-country sections only.
 // Limit the tangent by the shorter adjacent reach to prevent loops at
 // sharp turns, especially where tunnels, roads and ferries meet.
@@ -71,14 +78,14 @@ function trace(nodes){
   if(!path.length||distance(path.at(-1),p)>1e-8)path.push(p);
  };
  const sample=p=>put(p.map(n=>Math.round(n*1000)/1000));
- function draw(section,curve){
+ function draw(section,curve,spacing=1.35){
   const pts=section.map(xy);
   if(!pts.length)return;
   put(pts[0]);
   for(let i=1;i<pts.length;i++){
    const a=pts[i-1],b=pts[i],len=distance(a,b);
    const v=tangent(pts,i-1),w=tangent(pts,i);
-   const steps=Math.ceil(len/1.35);
+   const steps=Math.ceil(len/spacing);
    for(let j=1;j<steps;j++){
     const t=j/steps,q=1-t;
     if(curve){
@@ -98,7 +105,7 @@ function trace(nodes){
    if(!run.length||distance(xy(run.at(-1)),xy(start))>1e-8)run.push(start);
    draw(run,true);
    node.path.forEach(include);
-   draw(node.path,false);
+   draw(node.path,!!node.foot,node.foot ? .36 : 1.35);
    run=[node.path.at(-1)];
   }else{
    if(!run.length||distance(xy(run.at(-1)),xy(node))>1e-8)run.push(node);
@@ -146,16 +153,24 @@ itinerary('Thorin and Company','#9c4219',{
   road(9,'Bag End','Hobbiton','Hobbiton Mill','Bywater','Bywater Road'),
   road(0,...eastRoad,'Last Bridge'),[563.2,252.9],[572,253.8],'Stone Trolls',
   'Trolls’ Cave',[588,255.2],road(0,[596.2,261.1],'Ford of Bruinen','Rivendell'),
-  road(1,'Rivendell',[661,251]),[662.2,246.6],[659.1,241],portal('Front Porch'),
-  'Goblin-town',[671,230.3],[676,232.2],portal([681.6,229.9]),[685.3,234.3],
-  [689.8,235.6],'Eagles’ Eyrie','Carrock','Beorn’s Hall',
+  road(1,'Rivendell',[661,251]),
+  climb([661,251],[662,249],[661.96,247.92],[661.65,247.37],[660.38,246.71],
+   [660.44,246.04],[661,244.69],[660.74,244.02],[660.95,242.66],[660.53,241.7],
+   [659.71,240.04],[658.37,238.62],[658.12,237.8],[658.33,236.68],'Front Porch'),
+  portal('Front Porch'),'Goblin-town',[671,230.3],[676,232.2],portal([681.6,229.9]),
+  climb([681.6,229.9],[681.86,230.52],[683.24,231.05],[684.27,231.97],
+   [685.3,233.33],[687.63,234.66],[688.09,235.36],[689.8,235.6]),
+  'Eagles’ Eyrie','Carrock','Beorn’s Hall',
   [721.5,220.3],[733,214.2],'Forest Gate',[748,206.8],[751.3,205.2],[761,206.1],
   [766.7,203],[774.2,203.5],'Elf-path',[786,203.6],[796.8,206.8],
   [801.4,205.4],'Enchanted River',[814.2,207.5],[820.8,203.3],
   'Giant Spiders',[830.1,201.1],[830.9,195.4],[835.2,191.2],
   stream('Forest River','Elvenking’s Hall',riverEnd),'Esgaroth',[862.1,190.1],
   [863.6,185.8],[862.1,182.4],[859.6,180.8],'Ravenhill',
-  [856.4,176.8],[855.2,172.6],portal('Secret Door of Erebor'),'Erebor',
+  climb('Ravenhill',[858.08,177.64],[856.47,176.74],[855.59,176.15],
+   [854.87,175.05],[854.57,174.63],[856.17,174.78],[855.7,173.45],
+   [856.46,172.16],[856.4,171.04],[857.24,169.26],[858.64,168.48],'Secret Door of Erebor'),
+  portal('Secret Door of Erebor'),'Erebor',
   portal('Front Gate of Erebor'),'Battle of Five Armies'
  ]
 });
@@ -172,7 +187,7 @@ const ferry=[
 const shire=[
  ...woodsRoute,'Woodhall',
  [356.5,282.7],[360.2,283.1],[362.1,281.6],'Bamfurlong',
- road(11,'Bamfurlong',[364.74,278.3]),[365.3,277.2],road(10,[366.3,276.7578125],'Bucklebury Ferry'),...ferry,
+ road(11,'Bamfurlong',[364.74,278.3]),[365.3,277.2],road(10,[366.3,276.51056],'Bucklebury Ferry'),...ferry,
  [376.2,271.4],[377.2,274.7],'Bonfire Glade',[384.1,277],[386.3,275.6],
  [388.6,279.4],'Old Forest',[387.5,285.2],'Old Man Willow',
  [389.6,286.7],'Tom Bombadil’s House',[397.1,283.2],[402.7,282.1],
@@ -193,12 +208,24 @@ const strider=[
 
 // Book II. Caradhras was an attempt. Do not send the company through the
 // mountains at the pass, or continue Gandalf beyond the broken bridge.
+// The retreat follows the same narrow ledges back to the fork, skirting
+// the steep ribs of the mountain.
+const redhorn=[
+ [606.65,357.06],[608.31,357.35],[610.68,356.02],[612,356.12],[613.7,356.68],
+ [614.69,356.34],[615.69,357.33],[617.7,357.56],[619.04,357.32],[621.12,358.34],
+ [622.95,359.32],[623.41,360.45],[624.59,361.15],[624.97,361.97],[626.7,361.4]
+];
 const toBridge=[
- 'Rivendell',[626.3,263.3],[621.7,273.6],[620.1,281.5],[610.5,291.7],
- [607.4,302.8],[598.7,311.2],[596.2,320.8],[590.5,326.3],[588.4,336],
- 'Eregion',[599.3,351.2],[607.5,357.2],[615.3,357.3],[623.3,360.5],
- [626.7,361.4],[625.4,359.4],[618.4,358.5],[611.6,357.7],
- [605.1,357.9],[595.3,364.2],[587.7,369.6],[585.7,377.6],
+ 'Rivendell',[626.34,262.67],[621,273],[621,277.3],[619,282.68],[612.3,290.37],
+ [606.7,303.28],[600,310],[596.68,317.68],[592,324.67],[589,331],[588.67,338],
+ [590,342.67],'Eregion',
+ climb('Eregion',[592.34,350.01],[593.68,349.05],[595.14,349.48],[597.31,350.71],
+  [599.67,351],[600.68,352.67],[601.97,353.73],[602.93,354.59],[603.76,354.36],
+  [604.54,355.27],[604.89,356.34],redhorn[0]),
+ climb(...redhorn),climb(...redhorn.slice().reverse()),
+ climb(redhorn[0],[605.1,357.9],[601.76,358.7],[600.65,359.98],[598.03,362.02],
+  [597.01,363.67],[594.35,364.34],[592.01,367.04],[589.02,368.68],[586.68,370.93],
+  [586.02,373.3],[586,375.3],[586.57,377.7],[586.03,379.37],'Sirannon'),
  'Sirannon',[592.4,382.1],'Stair Falls',[599.9,380.4],'The Watcher’s Pool',
  portal('Doors of Durin'),[607.6,380.3],[612.2,377.9],[616.8,379.5],[620.2,377.1],
  'Twenty-first Hall','Moria','Chamber of Mazarbul',[626.3,374.1],'Second Hall of Moria',
@@ -206,8 +233,12 @@ const toBridge=[
 ];
 const boatStart=[695.1,414.2];
 const fellowship=[
- ...toBridge,'First Hall of Moria',portal('Dimrill Gate'),'Mirrormere','Durin’s Stone',
- [635.8,385.5],[635.9,392.4],[635,397.1],'Nimrodel',[639.4,405.6],
+ ...toBridge,'First Hall of Moria',portal('Dimrill Gate'),
+ // Follow the eastern bank on foot. Cross the narrow outflow once.
+ climb('Dimrill Gate',[635.92,373.43],[637.03,374.21],[637.82,375.02],[638.56,375.94],
+  [638.47,376.72],[637.74,378.18],'Mirrormere','Durin’s Stone',[637.61,381.55],
+  [638.38,381.96],[639.53,382.43],[639.33,383.86],[638.5,384.51],[636.83,384.86],[635.8,385.5]),
+ [635.9,392.4],[635,397.1],'Nimrodel',[639.4,405.6],
  [648.6,405.2],'Silverlode',[658.5,402.5],'Cerin Amroth','Lothlórien',
  'Caras Galadhon',[682.5,411.1],[686.8,413.1],
  stream('Celebrant','Haven of Lórien',boatStart),
@@ -234,13 +265,27 @@ const footsteps=[
  [846.9,632.4],[844.6,636.5],'Henneth Annûn',[849,655.2],[849.3,663.8],
  [851,673.4],[853.5,676.6],road(5,[853.8,678.6],'Cross-roads'),
  road(22,'Cross-roads',[857.7,680.4],[862.8,678.45]),
- [863.5,677.1],'Stairs of Cirith Ungol',portal([871.1,674.1]),
+ // Cross the lower ledge before the steeper returns of the Winding Stair.
+ climb([862.8,678.45],[863.52,677.58],[865.49,676.72],[866.63,676.57],
+  'Stairs of Cirith Ungol',[869.78,676.49],[870.07,676.38],[869.66,676.23],
+  [868.86,675.83],[868.71,675.57],[869.3,675.7],[871.01,675.77],
+  [871.61,675.23],[871.51,675.12],[870.4,674.8],[870.28,674.66],
+  [870.82,674.37],[871.1,674.1]),portal([871.1,674.1]),
  'Shelob’s Lair',portal([875.2,670.54]),'Shelob','Cirith Ungol',
- 'Tower of Cirith Ungol','Silent Watchers',[883.1,665.3],[882.1,662.4],
- [883.9,657.8],[883.1,650.2],[880.6,644.1],[881.6,636.6],[879.1,632.5],
- [880.6,629.7],[887.1,625.9],[891.1,625.4],'Isenmouthe',
- [900.7,623.7],[908.1,625.3],[919.6,628.8],[921.6,631.1],[920.4,636.6],
- [921.2,642.7],[917.5,647.8],[915.9,650.2],'Mount Doom','Sammath Naur'
+ 'Tower of Cirith Ungol','Silent Watchers',
+ climb('Silent Watchers',[882.68,670.03],[883.39,667.58],[883.23,665.98],
+  [882.33,665.07],[882.88,664.55],[882.43,663.01],[883.33,658.73],
+  [883.31,654.13],[882.64,648.61],[881.07,645.03],[880.91,641.56],
+  [881.37,638.08],[880.79,636.71],[881.96,635.01],[882.12,632.56],
+  [884.04,629.17],[886.98,626.41],[891.65,624.71],[893.74,624.63],'Isenmouthe'),
+ [900.7,623.7],[908.1,625.3],[919.6,628.8],[921.6,631.1],
+ // Traverse the shoulders of the cone, turning back across the grade
+ // before the final approach to the rim.
+ climb([920.4,636.6],[919.96,637.65],[921.18,639.87],[921.1,640.4],
+  [919.42,641.25],[919.62,641.72],[920.75,642.99],[921.1,643.41],
+  [919.73,644.36],[918.66,644.92],[916.86,645.85],[916.49,646.36],
+  [918.09,646.96],[918.4,647.21],[917.27,648.5],[917.05,649.33],
+  [917.82,650.91],[916.81,651.38],[917.4,651.89],'Mount Doom'),'Sammath Naur'
 ];
 
 // Among the Rohirrim. Shared sections use precisely the same vertices so
@@ -272,7 +317,11 @@ const harrowdale=[road(20,'Edoras','Harrowdale','Underharrow','Dunharrow')];
 const southernRoad=[
  ...reverse(fords),...helm,...reverse(helm),road(2,fork,[613,584]),
  [625.5,603.1],[632.9,608.2],[635.8,613.4],road(20,'Harrowdale','Underharrow','Dunharrow'),
- 'Dimholt',portal('Dwimorberg'),'Paths of the Dead',portal([644,646.4]),'Erech',
+ climb('Dunharrow',[648.64,624.19],[648.96,625.06],[649.77,625.93],'Dimholt',
+  [650.26,627.46],[649.31,628.57],[649.53,629.52],'Dwimorberg'),
+ portal('Dwimorberg'),'Paths of the Dead',portal([644,646.4]),
+ climb([644,646.4],[642.24,647.71],[642.09,649.47],[641.96,650.65],
+  [641.77,651.51],[641.68,652.78],'Erech'),
  [643.1,657.8],[650.6,663.2],'Tarlang’s Neck',[661.5,678.2],[669.1,687.9],
  'Calembel',[680.8,700.4],[686.3,696.4],road(7,[691.3,695.03],'Ethring',[707,704],[716,728],'Linhir','Pelargir'),
  stream('Anduin','Pelargir',[831.6,696.3]),'Harlond','Battle of the Pelennor Fields','Minas Tirith'
@@ -287,8 +336,7 @@ const woses=[
 const shadowfax=[...rideOut,road(2,'Fords of Isen','Edoras'),...capital];
 const gate=[
  road(2,'Minas Tirith','Great Gate of Minas Tirith','Causeway','Osgiliath'),
- road(5,'Osgiliath','Cross-roads','Southward Road',[859,593]),
- [867.3,593.7],'Battle of the Morannon'
+ road(5,'Osgiliath','Cross-roads','Southward Road','Battle of the Morannon')
 ];
 const hunters=[
  ...fellowship,'Amon Hen','Boromir',...chase,...toEdoras,...deep,...parley,
@@ -328,7 +376,7 @@ itinerary('Gimli & Legolas','#90406b',{
 const greenway=[road(2,'Bree','Greenway','Tharbad','Fords of Isen')];
 itinerary('Gandalf the Grey','#334350',{
  'The summons':[
-  'Bag End',[332,269.5],road(10,[333.6,270.7],[333.6,275.15]),road(0,[333.6,275.0],'Waymeet'),
+  'Bag End',[332,269.5],road(10,[333.6,270.7],[333.614251,274.943485]),road(0,[333.614251,274.943485],'Waymeet'),
   road(3,'Waymeet','Southfarthing','Longbottom','Sarn Ford'),[386.4,322.9],[376.8,317.6],[362.5,309],
   [365.6,316.1],road(3,[371,324],'Sarn Ford',[420,330]),
   road(2,[420,330],'Bree'),road(18,...pony),road(18,...pony.slice().reverse()),...greenway,...orthanc

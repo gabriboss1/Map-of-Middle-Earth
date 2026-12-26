@@ -59,7 +59,7 @@ main{position:relative;height:calc(100dvh - var(--nav));isolation:isolate;overfl
 #loading{z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--ink);gap:20px;font:1.05rem Cinzel,serif;color:var(--gold)}
 #loading img{width:80px}
 .regionName{position:absolute;left:0;top:0;transform-origin:center;border-radius:4px}
-.regionName:is(:hover,:focus-visible){background:#ffdf8d12;box-shadow:0 1px 0 #fce1a2bc}
+.regionName:is(:hover,:focus-visible,[aria-pressed=true]){background:#ffdf8d1c;box-shadow:0 0 10px 3px #ffe4a11f}
 .regionName:focus-visible{outline:2px solid #fff3cc}
 .pin{
  position:absolute;display:block;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;
@@ -387,4 +387,4 @@ h3,.dateline,.panel-top>span{font:600 .79rem/1.35 Cinzel,Georgia,serif;letter-sp
 
 .vicinity summary{color:var(--gold);font:500 16px Garamond,Georgia,serif;padding:13px 18px;cursor:pointer}
 .vicinity summary:hover,.vicinity summary:focus-visible{color:#ffebbe}
-#westGate{border-top:var(--line);margin:0;width:100%;padding:13px 10px}
+#surfaceView{border-top:var(--line);margin:0;width:100%;padding:13px 10px}

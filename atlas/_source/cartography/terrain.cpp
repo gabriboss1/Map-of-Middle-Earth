@@ -79,6 +79,10 @@ void distanceMap(field&f){
  }
 }
 // A distance envelope for each mountain chain and watercourse.
+// Signed unit direction in the downstream direction for each river sample.
+// Always use the same winning segment as the channel envelope.
+struct Current{int8_t x,y;};
+vector<Current> current(N);
 void line(field&f,vector<P> l,F radius,F peak=0){
  for(int j=1;j<l.size();j++){
   auto a=l[j-1],b=l[j]; F r=radius+(peak?0:4);
@@ -87,22 +91,39 @@ void line(field&f,vector<P> l,F radius,F peak=0){
    for(int x=max(0,(int)((min(a.x,b.x)-r)*S));x<min(W,(int)((max(a.x,b.x)+r)*S+1));x++){
     F xx=F(x)/S-a.x,yy=F(y)/S-a.y,t=sat((xx*dx+yy*dy)/len);
     F dist=sqrt(sq(xx-dx*t)+sq(yy-dy*t));
-    int i=x+y*W;f[i]=max(f[i],peak?peak*powf(sat(1-dist/radius),1.25f):radius-dist);
+    int i=x+y*W;
+    if(&f==&rivers&&radius-dist>f[i]){
+     F k=123.f/sqrtf(len);
+     current[i]={int8_t(k*dx),int8_t(k*dy)};
+    }
+    f[i]=max(f[i],peak?peak*powf(sat(1-dist/radius),1.25f):radius-dist);
    }
  }
 }
 void chain(F r,F scale,vector<P> p){line(ranges,p,r,scale);}
 struct Terrace {P xy; F radius,z;};
 vector<Terrace> terraces;
+vector<P> villages;
+struct Station{F x,y,z;};
+struct Track{int id; F radius; vector<Station> points;};
+vector<Track> tracks;
 void contours(){
  ifstream in("geometry.txt");int id,n;F w;
  while(in>>id>>w>>n){
+  if(id==7){
+   int road;in>>road;
+   Track track{road,w,vector<Station>(n)};
+   for(auto &p:track.points)in>>p.x>>p.y>>p.z;
+   tracks.push_back(move(track));
+   continue;
+  }
   vector<P> p(n);for(auto& pt:p)in>>pt.x>>pt.y;
   if(id==1||id==2)poly(coast,p,id==1?1:-1);
   if(id==3)line(rivers,p,w*.57f);
   if(id==4)poly(woods,p,1);
   if(id==5)line(roads,p,.33f);
   if(id==6)terraces.push_back({p[0],p[1].x,p[1].y});
+  if(id==8)villages.push_back(p[0]);
  }
  distanceMap(coast);distanceMap(woods);
  chain(51,30,{{559,82},{604,103},{636,137},{662,177},{666,223},{650,273},{651,307},{616,380},{599,412},{601,461},{567,507},{550,544}});
@@ -170,8 +191,7 @@ void riddermark(F x,F y,F n,F r,F rv,F &h,F &f,F &mt){
  // Nan Curunír and the Fords connect the Isen valley with the Westfold.
  F isen=grad(1.f,.36f,ell(v,w,573,541,17,38));
  F west=grad(1.f,.23f,ell(v,w-.64f*(v-598),598,573,50,16));
- F grims=grad(1.f,.20f,ell(v,w,592.9f,581.4f,11.3f,9.f));
- west=max(west,grims);
+
  F folde=grad(1.f,.16f,ell(v,w-.17f*(v-644),644,600,48,22));
  F east=grad(1.f,.28f,ell(v,w-.57f*(v-698),698,621,47,19));
  F anorien=grad(1.f,.32f,ell(v,w-.11f*(v-762),762,647,59,15));
@@ -197,7 +217,8 @@ void riddermark(F x,F y,F n,F r,F rv,F &h,F &f,F &mt){
   F floor=1.86f+.12f*n+.18f*r+.09f*max(0.f,y-603)-.52f*grad(-1.6,.2,rv);
   h=mix(h,floor,valley);mt*=1-valley;f*=1-valley*.8f;
   F hill=ell(x,y,641.1133f,608.1055f,5.45f,5.3f);
-  h=mix(h,3.83f+.055f*r,grad(1,.26f,hill)*grad(-.2,-1.35,rv));
+  // Ease the northern approach from the Snowbourn through Barrowfield.
+  h=mix(h,3.12f+.055f*r,grad(1,.26f,hill)*grad(-.2,-1.35,rv)*grad(603.25f,607.45f,y));
   F aldburg=grad(1,.08f,ell(x,y,662.7,611.9,6.7,5.6));
   h=mix(h,3.83f+.12f*r,aldburg);mt*=1-aldburg;
   F dunharrow=grad(645.3f,647.8f,x+.36f*n)*grad(654,650,x)*grad(1,.27f,ell(x,y,648,624.5f,7,5));
@@ -215,8 +236,31 @@ void riddermark(F x,F y,F n,F r,F rv,F &h,F &f,F &mt){
   h=mix(h,min(h,12.48f+.375f*(y-631)+.29f*n+.74f*r),horizon);
   F lowland=grad(15,7,abs(x-661))*grad(611,622,y)*grad(651,638,y);
   h=mix(h,min(h,4.f+max(0.f,y-614)*.43f+n+.85f*r),lowland);
-  F grim=grad(11,3,abs(x-593))*grad(580,585,y)*grad(618,598,y);
-  h=mix(h,min(h,3.8f+max(0.f,y-582)*.5f+.67f*n+1.29f*r),grim);
+  // Grimslade sits on a low spur of the Westfold. Open the meadow to
+  // the north road and the Deeping-coomb, then let the foothills rise
+  // gradually behind it instead of punching a round hole in the range.
+  F u=x-592.87f,b=y-581.45f;
+  // Break the uniform front of the escarpment into interleaved spurs.
+  // Fade the offsets before the village and the road through the Westfold.
+  F foot=grad(2.f,8.f,b);
+  F ribs=fbm(u*.19f,b*.094f,4);
+  F divide=u-.32f*b+.61f*n+1.64f*fbm(u*.14f,b*.18f,4);
+  F field=grad(564,570,x)*grad(-21.f,-7.f,divide)*grad(13.f,6.f,u+.46f*n)
+         *grad(-17.f,-8.f,b-.44f*u)*grad(563,568,y)*grad(21.f,5.f,b+.17f*u+2.7f*ribs*foot);
+  F slope=max(0.f,b-2.6f+.22f*u+.55f*n);
+  F rise=grad(1.f,.075f,ell(u-.25f*b,b,0,0,8.5f,7.9f));
+  F meadow=3.18f+.3f*n+.42f*r+.21f*grad(-9,6,b)
+          +slope*(.13f+.019f*slope)+rise*(1.01f-.23f*n-.37f*r);
+  h=mix(h,meadow,field);
+  mt*=1-field;f*=1-.88f*field;
+  F apron=grad(14,4,abs(u-.04f*b+.72f*ribs))*grad(2,7,b)*grad(38,23,b);
+  F spur=foot*(1.34f*ribs+.35f*fbm(u*.51f,b*.32f,3));
+  h=mix(h,min(h,3.58f+max(0.f,b)*.423f+.37f*n+.55f*r+spur),apron);
+  // Shelter belts west of the farm and along the turn of its approach.
+  F hedge=min({ell(u+.31f*b,b,-3.9f,-.2f,1.52f,4.7f),
+               ell(u,b-.23f*u,1.11f,-3.65f,3.9f,1.21f),
+               ell(u,b,6.1f,1.44f,2.1f,2.45f)});
+  f=max(f,.68f*grad(1.f,.08f,hedge+.21f*noise(u,b)));
  }
 }
 using Byte=unsigned char;
@@ -326,7 +370,7 @@ void build(){
     F flat=grad(3.2f,1.5f,t)*grad(-1.6f,.03f,t)*grad(4,2,abs(l));
     h=mix(h,13.63f,flat);
    }
-   if(east>.01f&&co<0) {rv=max(rv,-co);co=1;}
+
    F wall=grad(-.1f,1.84f,t)*grad(8.7f,5.f,t)*grad(7.f,3.f,abs(l));
    h=mix(h,max(h,13.56f+max(0.f,t-1.6f)*1.12f+.23f*n),wall);
    if(l>0){
@@ -334,6 +378,33 @@ void build(){
     F dale=grad(12,4,abs(x-636))*grad(40,25,l)*grad(0,4,l);
     h=mix(h,min(h,13.49f+.35f*l+.4f*n+.43f*r),approach);
     h=mix(h,min(h,6.91f+.40f*l+.58f*n+.6f*r),dale);
+   }
+   // Mirrormere is a perched lake. Carry the entire bank through the
+   // inland channel field, including the land side of the waterline.
+   // Otherwise the general coastal falloff pulls the bank to sea level.
+   if(east>0){
+    F bowl=grad(1.f,.45f,ell(x,y,636.1f,381.f,7.4f,6.4f));
+    co=max(co,1.8f);
+    F u=x-636.04f,v=y-380.86f;
+    F bank=1.36f-sqrt(sq(u+.37f+.075f*v+.085f*dx)+sq((v+.04f*dy)*.51f));
+    // The stream enters from the north and exits below the eastern
+    // headland. Durin's Stone stands above the water on that headland.
+    F inlet=.48f-abs(u+.37f+.405f*v+.09f*dx);
+    F outlet=.54f-abs(v-1.73f-.214f*u+.12f*dy);
+    inlet=min(inlet,-v-.91f);
+    outlet=min(outlet,u+.46f);
+    rv=mix(rv,max({bank,inlet,outlet}),bowl);
+    // Keep the headwater west of the Dimrill Gate. The party emerging
+    // from Moria can reach the eastern headland on foot.
+    F head=grad(369.8f,372.1f,y)*grad(376.06f,374.94f,y)*grad(6.f,3.8f,abs(u));
+    F channel=633.32f+.29f*(y-373.24f)+3.6f*grad(373.16f,375.95f,y);
+    rv=mix(rv,.71f-abs(x-channel+.057f*dx),head);
+    F ledge=grad(1.f,.04f,ell(u,v,1.34f,0,.76f,.89f));
+    rv-=ledge*.18f;
+    F shore=grad(-.11f,-1.63f,rv);
+    F level=6.5f+.43f*max(0.f,-v-2.85f)-.061f*max(0.f,u-2.f);
+    h=mix(h,level+shore*(.50f+.16f*r+.12f*n)+.105f*ledge,bowl);
+    mt*=1-.84f*bowl;f*=1-bowl;
    }
   }
   F plants=f*grad(12,5,h)*grad(.5,-2,rv)*grad(0,3,co);
@@ -347,18 +418,64 @@ void build(){
    water[(iy/2)*3900+ix/2]=co<0?Byte(clamp(4.f-co*4,4.f,255.f)):rv>0?2:0;
   }
  }
- // Narrow mountain benches for the geometry. Leave a softly sloping bank
- // on both sides of every stream and taper the approach into the existing hill.
+ // The Sirannon drops out of its cleft into the open western valley of
+ // Eregion. Continue the low ground past the ruins, towards the Glanduin.
+ for(int y=368*S;y<400*S;y++)for(int x=559*S;x<601*S;x++){
+  int i=ind(x,y); F u=F(x)/S-581.45f,v=F(y)/S-385.94f;
+  F side=abs(v+.29f*u-.65f*noise(u*.33f,v*.24f));
+  F valley=grad(13,3,side)*grad(-21,-10,u)*grad(17,9,u);
+  F bed=7.76f+u*.284f+max(0.f,side-2.8f)*.38f+.26f*fbm(u*.48f,v*.46f,3);
+  heights[i]=mix(heights[i],bed-.31f*grad(.88f,-.2f,slope[i]),valley);
+  rock[i]*=1.f-valley;
+ }
+ // Smooth just the footprint of smaller settlements into a shallow
+ // tangent plane. Retain the shape of the hillside and bypass wet banks.
+ for(auto q:villages){
+  F h=bilinear(heights,q.x,q.y);
+  if(bilinear(slope,q.x,q.y)<.22f)continue;
+  F gx=clamp(.24f*(bilinear(heights,q.x+2,q.y)-bilinear(heights,q.x-2,q.y)),-.12f,.12f);
+  F gy=clamp(.24f*(bilinear(heights,q.x,q.y+2)-bilinear(heights,q.x,q.y-2)),-.12f,.12f);
+  for(int y=int(q.y*S)-31;y<=int(q.y*S)+31;y++)for(int x=int(q.x*S)-31;x<=int(q.x*S)+31;x++){
+   int i=ind(x,y); F u=F(x)/S-q.x,v=F(y)/S-q.y;
+   F d=sqrt(sq(u+.21f*v)+.88f*sq(v))+.27f*noise(u,v);
+   F blend=grad(4.14f,1.07f,d)*grad(.05f,.91f,slope[i]);
+   heights[i]=mix(heights[i],h+u*gx+v*gy,blend);
+   trees[i]*=1-grad(2.35f,1.f,d);
+   rock[i]*=1.f-.96f*blend;
+  }
+ }
+ // Preserve a small building pad, then let its edge run out into
+ // asymmetric folds. Blend into the existing drainage below each site.
  for(auto t:terraces){
-  int cx=round(t.xy.x*S),cy=round(t.xy.y*S),r=ceil((t.radius+5)*S);
+  int cx=round(t.xy.x*S),cy=round(t.xy.y*S),r=ceil((t.radius+17)*S);
   for(int y=cy-r;y<=cy+r;y++)for(int x=cx-r;x<=cx+r;x++){
    const int i=ind(x,y);
-   F d=sqrt(sq(F(x)/S-t.xy.x)+sq(F(y)/S-t.xy.y));
-   F a=grad(t.radius+4.8f,t.radius-.5f,d)*grad(0.f,1.f,coast[i]);
-   F bank=grad(-.95f,.6f,rivers[i]);
-   heights[i]=mix(heights[i],t.z+min(.19f,heights[i]*.008f)-min(1.15f,t.z*.25f)*bank,a);
-   trees[i]*=1.f-a;
+   F u=F(x)/S-t.xy.x,v=F(y)/S-t.xy.y;
+   F d=sqrt(u*u+v*v);
+   F pad=max(1.22f,t.radius*.54f);
+   F lip=grad(pad,pad+4.5f,d);
+   F warp=fbm((u+t.xy.x)*.18f,v*.22f,4);
+   F run=clamp(5.f+.49f*t.radius,5.2f,8.5f);
+   if(t.z>20.f)run=3.5f;
+   F flank=d+lip*(warp*1.67f+.21f*u-.16f*v+.037f*u*v/(1.f+d*.11f));
+   F a=grad(t.radius+run,pad,flank)*grad(t.radius+16,t.radius+9,d)*grad(0.f,1.f,coast[i]);
+   F bank=grad(-1.07f,.45f,rivers[i]);
+   F ground=t.z+min(.18f,heights[i]*.008f)-min(.65f,t.z*.147f)*bank;
+   ground+=lip*(.29f*warp+.09f*noise(u*.71f,v*.6f));
+   heights[i]=mix(heights[i],ground,a);
+   trees[i]*=1.f-grad(t.radius+1,pad,flank);
+   rock[i]*=1.f-.92f*a;
   }
+ }
+ // The River Running turns around Dale at the foot of the Mountain.
+ // Keep the alluvial shelf below Erebor clear on the Long Lake side.
+ for(int y=172*S;y<194*S;y++)for(int x=854*S;x<882*S;x++){
+  int i=ind(x,y); F u=F(x)/S-867.09f,v=F(y)/S-181.54f;
+  F dist=sqrtf(sq(u*.82f)+sq(v));
+  F reach=grad(9.4f,2.4f,dist+.48f*noise(u,v))*grad(-8,-3.3f,v+.26f*u);
+  F shelf=2.28f-.035f*v+.17f*max(0.f,-v-2.f)+.07f*noise(u,v);
+  heights[i]=mix(heights[i],shelf-.42f*grad(.84f,-.2f,slope[i]),reach);
+  rock[i]*=1.f-reach;trees[i]*=1.f-reach;
  }
  // The neck towards Mindolluin touches the shoulder behind the Citadel.
  // Ease the front into farmland and do not lift the banks of the Anduin.
@@ -417,19 +534,294 @@ void build(){
  }
  freeField(woods);freeField(ranges);freeField(rivers);
 }
+// Linear facets across a triangular lattice. Each change of plane gives a
+// hard arris. Shear and rotate the frame between octaves to break up the grid.
+F facet(F x,F y){
+ x+=.5f*y;
+ const int i=floor(x),j=floor(y);
+ F a=x-i,b=y-j;
+ return a+b<=1 ? (1-a-b)*hash2(i,j)+a*hash2(i+1,j)+b*hash2(i,j+1)
+               : (a+b-1)*hash2(i+1,j+1)+(1-a)*hash2(i,j+1)+(1-b)*hash2(i+1,j);
+}
+vector<Byte> crags(N);
+void fracture(){
+ // Leave the engineered benches, stream banks, forest floors and roads
+ // intact. The road surface has already been graded against the original relief.
+ for(auto t:terraces){
+  int cx=round(t.xy.x*S),cy=round(t.xy.y*S),r=ceil((t.radius+4)*S);
+  for(int y=cy-r;y<=cy+r;y++)for(int x=cx-r;x<=cx+r;x++){
+   F d=sqrt(sq(F(x)/S-t.xy.x)+sq(F(y)/S-t.xy.y))-t.radius;
+   crags[ind(x,y)]=max(crags[ind(x,y)],Byte(255*grad(3.55f,.6f,d)));
+  }
+ }
+ field result=heights;
+ #pragma omp parallel for schedule(dynamic,12)
+ for(int iy=0;iy<H;iy++)for(int ix=0;ix<W;ix++){
+  const int i=iy*W+ix;
+  const F h=heights[i],x=F(ix)/S,y=F(iy)/S;
+  F w=grad(5.5f,14.f,h)*grad(3.1f,10.f,rock[i])*grad(.65f,3.8f,slope[i])
+     *grad(-.31f,-1.23f,roads[i])*(1.f-crags[i]/255.f)*grad(.6f,.06f,trees[i]);
+  crags[i]=0;
+  if(w<=0)continue;
+  // Protect the Moria portals and the narrow approach to the Hornburg.
+  w*=grad(.72f,1.3f,ell(x,y,603.03f,380.86f,4.55f,5.f))
+    *grad(.55f,1.12f,ell(x,y,636.1f,380.8f,5.6f,6.f))
+    *grad(.53f,1.f,ell(x,y,609.375f,594.14f,10.f,10.3f));
+  crags[i]=Byte(w*255+.5f);
+  // Emphasise divides and troughs on the original ridge before splitting
+  // them into fins. The two sets of faults cut across one another at an
+  // oblique angle. Smaller ribs descend along the dominant strike.
+  auto crest=[&](int k){
+   return h-.25f*(heights[ind(ix-k,iy)]+heights[ind(ix+k,iy)]+
+                   heights[ind(ix,iy-k)]+heights[ind(ix,iy+k)]);
+  };
+  F edge=clamp(.081f*crest(9)+.13f*crest(3),-.45f,.45f);
+  F u=.91f*x-.41f*y+1.23f*noise(x*.13f,y*.13f)+.047f*h;
+  F v=.41f*x+.91f*y+1.48f*noise(y*.112f,x*.112f)-.061f*h;
+  F a=facet(u*.29f,v*.105f);
+  F b=facet(.23f*u+.32f*v,.21f*u-.19f*v);
+  F c=facet(.84f*u-.29f*v,.255f*v+.095f*u);
+  F d=facet(1.63f*v+.58f*u,-1.23f*u+.44f*v);
+  F e=facet(2.84f*u-.8f*v,1.84f*v+.23f*u);
+  F spine=.29f-abs(a+.136f*b+.042f*c);
+  F spur=.29f-abs(b+.17f*c);
+  F flutes=.30f-abs(c+.16f*d);
+  F rift=grad(.21f,.007f,abs(b-.23f+.16f*c+.058f*e));
+  F block=1.95f*spine+1.08f*spur+.61f*flutes-.47f*rift;
+  F ledge=.63f*h+.21f*u-.34f*v+.35f*c+.1f*e;
+  F part=ledge-floor(ledge);
+  F strata=grad(.39f,.55f,part)-part;
+  F exposure=.54f+.25f*noise(u*.17f,v*.14f);
+  F broken=h+edge+exposure*(block+.19f*d+.16f*e+.24f*strata+.107f*hash2(ix,iy));
+  // Compress only the highest points to avoid flat-topping at the camera ceiling.
+  if(broken>38.f)broken=38.f+4.4f*(1.f-expf((38.f-broken)/4.4f));
+  result[i]=mix(h,broken,w);
+ }
+ heights.swap(result);
+}
 field canopy;
-// Discrete crown heights and a second shadow surface for woodland.
+// Use a narrower reconstruction filter on broken rock than on the lowlands.
+// Both elevation resolutions use this same surface at their common vertices.
+F surfaceHeight(int x,int y){
+ int i=ind(x,y);
+ F sum=heights[ind(x-1,y)]+heights[ind(x+1,y)]+heights[ind(x,y-1)]+heights[ind(x,y+1)];
+ F mean=(heights[i]*4+sum)*.125f;
+ F edge=max(crags[i]*(.68f/255.f),.78f*grad(.02f,.38f,canopy[i]));
+ return mix(mean,heights[i],edge);
+}
+#include "passes.h"
+// Grade the actual path over the pass. The cut is level across the tread
+// and eases back into the hillside. Neighbouring switchbacks share a bank.
+void gradeTrack(const Track &track){
+ const auto &p=track.points;
+ const F radius=track.radius;
+ F l=W,r=0,t=H,b=0;
+ for(auto q:p){l=min(l,q.x);r=max(r,q.x);t=min(t,q.y);b=max(b,q.y);}
+ int x0=floor((l-radius)*S),y0=floor((t-radius)*S);
+ int w=ceil((r+radius)*S)-x0+1,h=ceil((b+radius)*S)-y0+1;
+ field dist(w*h,100),amount(w*h),sum(w*h);
+ for(int j=1;j<p.size();j++){
+  auto a=p[j-1],q=p[j];
+  F dx=q.x-a.x,dy=q.y-a.y,length=dx*dx+dy*dy;
+  if(length<.0000001f)continue;
+  for(int y=floor((min(a.y,q.y)-radius)*S);y<=ceil((max(a.y,q.y)+radius)*S);y++)
+   for(int x=floor((min(a.x,q.x)-radius)*S);x<=ceil((max(a.x,q.x)+radius)*S);x++){
+    F u=F(x)/S-a.x,v=F(y)/S-a.y,s=sat((u*dx+v*dy)/length);
+    F d2=sq(u-s*dx)+sq(v-s*dy);
+    if(d2>=sq(radius))continue;
+    int k=x-x0+(y-y0)*w;
+    F weight=1.f/sq(.038f+d2)*sqrtf(length);
+    sum[k]+=weight*mix(a.z,q.z,s);
+    amount[k]+=weight;dist[k]=min(dist[k],d2);
+   }
+ }
+ for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+  int k=x+y*w,i=ind(x+x0,y+y0);
+  if(amount[k]==0)continue;
+  F d=sqrtf(dist[k]),z=sum[k]/amount[k];
+  F cut=min(radius,1.08f+.55f*abs(z-heights[i]));
+  F bed=grad(cut,.33f,d)*grad(.12f,.88f,slope[i]);
+  F camber=.012f-.057f*min(.4f,d)+.019f*noise(x*.33f,y*.33f);
+  heights[i]=mix(heights[i],z+camber,bed);
+ }
+}
+// Fit one road surface to every connected crossing. Sweep a limiting
+// grade along the tread from both directions. Water stays at its own
+// elevation, and the two authored mountain profiles are applied afterwards.
+void easeRoads(){
+ vector<int> tread,verge;
+ field bed=heights;
+ for(int i=W+1;i<N-W-1;i++){
+  if(roads[i]<-2.6f||i%W==0||i%W==W-1)continue;
+  if(roads[i]>=-.075f)tread.push_back(i);
+  else verge.push_back(i);
+ }
+ for(int pass=0;pass<10;pass++){
+  bool changed=false;
+  for(int dir:{1,-1})for(int k=0;k<tread.size();k++){
+   int i=tread[dir==1?k:tread.size()-1-k];
+   if(slope[i]<=0)continue;
+   // The final ramp under the Great Gate must meet the existing
+   // stone platform before the causeway descends to the Anduin.
+   bool ramp=i%W>828*S&&i%W<837*S&&i/W>681*S&&i/W<689*S;
+   F limit=(ramp?.435f:.256f+.08f*grad(5,11,heights[i]))/S;
+   for(int n:{1,W,W+1,W-1}){
+    int j=i-dir*n;
+    if(roads[j]<-.075f)continue;
+    F hi=bed[j]+limit*(n==1||n==W?1.f:1.414214f);
+    if(bed[i]>hi){bed[i]=hi;changed=true;}
+   }
+  }
+  if(!changed)break;
+ }
+ // Cut into the centre and feather the cut into adjacent banks. Blend
+ // nearby shoulders to avoid making a notch between parallel hairpins.
+ #pragma omp parallel for schedule(static)
+ for(int k=0;k<verge.size();k++){
+  int i=verge[k],x=i%W,y=i/W;
+  F d=.33f-roads[i],amount=0,total=0;
+  int r=ceilf((d+.19f)*S);
+  for(int dy=-r;dy<=r;dy+=2)for(int dx=-r;dx<=r;dx+=2){
+   int j=ind(x+dx,y+dy);
+   if(roads[j]<-.075f)continue;
+   F w=1.f/sq(3.f+dx*dx+dy*dy);
+   amount+=w*(bed[j]-heights[j]);total+=w;
+  }
+  if(total>0){
+   F cut=amount/total;
+   F reach=min(2.93f,1.21f+.85f*abs(cut));
+   heights[i]+=cut*grad(reach,.39f,d)*grad(0,.41f,slope[i]);
+  }
+ }
+ for(int i:tread)heights[i]=mix(heights[i],bed[i],grad(0,.41f,slope[i]));
+}
+
+#include "falls.h"
+#include "gates.h"
+
+// Keep a rolling shelf between the mountains and the old road through
+// Hollin. A low ridge with clumps of holly marks the northern approach.
+void hollin(){
+ for(int iy=326*S;iy<382*S;iy++)for(int ix=561*S;ix<604*S;ix++){
+  int i=ind(ix,iy);
+  F x=F(ix)/S,y=F(iy)/S,dx=x-589.06f;
+  F undulation=fbm(x*.41f,y*.35f,3),grain=facet(x*.49f,y*.68f);
+  F spine=y-335.16f+.28f*dx+.64f*undulation;
+  F crest=grad(4.12f,.25f,abs(spine))*grad(12,2,abs(dx));
+  F bend=587.f-.19f*(y-360)+1.4f*undulation;
+  F rim=grad(570,582,x)*grad(bend+11,bend+1,x)*grad(342,351,y)*grad(381,372,y);
+  F dry=grad(.1f,2.f,slope[i]);
+  F plain=6.9f+.054f*(y-350)+.068f*(x-586)+.48f*undulation+.17f*grain;
+  heights[i]=mix(heights[i],min(heights[i],plain),rim*dry)+crest*(1.16f+.18f*grain)*dry;
+  rock[i]*=1.f-.86f*rim;
+  F stand=grad(.22f,.62f,.72f*undulation+.28f*grain+.21f);
+  F clear=grad(1.7f,3.8f,hypotf(x-590.332f,y-349.12f))*grad(1.38f,2.4f,hypotf(dx,y-335.16f));
+  trees[i]=max(trees[i],.82f*stand*dry*clear*max(crest,rim)*grad(.02f,-1.23f,roads[i]));
+ }
+}
+
+// Relax the water surface more strongly across a channel than along its
+// current. Anchor mountain pools, falls and engineered crossings. Spread
+// the correction over dry gravel as well, so cliffs cannot split a bank.
+void riverBeds(){
+ vector<int> wet,margin;
+ field level=heights;
+ for(int i=0;i<N;i++){
+  if(slope[i]>2.5f)continue;
+  int x=i%W,y=i/W;
+  if(x<=2||x>=W-3||y<=2||y>=H-3)continue;
+  if((x>628*S&&x<644*S&&y>373*S&&y<386*S)||
+     (x>596*S&&x<607*S&&y>377*S&&y<384*S)||
+     (x>604*S&&x<616*S&&y>590*S&&y<598*S))continue;
+  if(slope[i]<=0){
+   if(!current[i].x&&!current[i].y&&coast[i]>1)continue;
+   if(coast[i]<-.12f&&slope[i]<-2.6f)continue;
+   wet.push_back(i);
+   if(coast[i]<=0)level[i]=0;
+  }else if(heights[i]>.02f)margin.push_back(i);
+ }
+ for(int pass=0;pass<6;pass++)for(int dir:{1,-1}){
+  for(int k=0;k<wet.size();k++){
+   int i=wet[dir>0?k:wet.size()-1-k];
+   F along=current[i].x/123.f,down=current[i].y/123.f;
+   for(int step:{1,W,W+1,W-1}){
+    int j=i-dir*step;
+    if(slope[j]>0)continue;
+    F forward=abs((step==W?0:step==W-1?-along:along)+(step==1?0:down));
+    F limit=.032f+forward*(.136f+.39f*grad(4,17,heights[i]));
+    level[i]=min(level[i],level[j]+limit/S);
+   }
+  }
+ }
+ #pragma omp parallel for schedule(dynamic,128)
+ for(int k=0;k<margin.size();k++){
+  int i=margin[k],x=i%W,y=i/W;
+  F d=slope[i],z=0,a=0;
+  int radius=int(S*(d+.73f));
+  for(int u=-radius;u<=radius;u+=2)for(int v=-radius;v<=radius;v+=2){
+   int j=ind(x+u,y+v);
+   if(slope[j]>0)continue;
+   F w=1.f/sq(3.f+u*u+v*v);
+   z+=level[j]*w;a+=w;
+  }
+  if(a<=0)continue;
+  F bank=z/a+.24f*d+.10f*d*d;
+  F blend=grad(2.42f,0.f,d)*grad(.32f,-.26f,roads[i]);
+  // Keep the immediate shore continuous even at fords.
+  heights[i]=mix(heights[i],bank,max(blend,grad(.58f,0.f,d)));
+ }
+ for(int i:wet)heights[i]=level[i];
+}
+
+#include "approaches.h"
+vector<Byte> foliage,leaders;
+// Each crown owns its colour, including the lateral boughs. Layer lobes over
+// one another, keeping only the highest sun-facing surface at each sample.
 void grove(){
  canopy.resize(N,0);
- for(int iy=4;iy<H-5;iy++)for(int ix=4;ix<W-5;ix++){
+ foliage.resize(N,0);
+ leaders.resize(N,0);
+ for(int iy=7;iy<H-7;iy++)for(int ix=7;ix<W-7;ix++){
   int i=iy*W+ix;
-  if(trees[i]<.08f||hash2(iy+421,ix+224)+1>.145f*trees[i])continue;
-  F q=hash2(ix,iy)*.5f+.5f;
-  F b=1.6f+q*2.7f,h=.45f+q*.96f;
-  for(int ry=-4;ry<=4;ry++)for(int rx=-4;rx<=4;rx++){
-   int j=i+ry*W+rx;
-   F taper=sat(1-sqrt(sq(ry)+sq(rx))/b);
-   canopy[j]=max(canopy[j],h*taper*(.96f+.14f*hash2(ix+rx*83,iy+ry*39)));
+  const F chance=hash2(iy+421,ix+224)+1;
+  if(trees[i]<.08f||chance>.165f*trees[i]||slope[i]<.61f||roads[i]>-.36f)continue;
+  const F x=F(ix)/S,y=F(iy)/S;
+  F stand=noise(x*.131f,y*.131f),gap=noise(x*.39f+31,y*.39f);
+  if(chance>trees[i]*(.115f+.036f*stand+.076f*gap))continue;
+  const F sap=hash2(ix,iy)*.5f+.5f;
+  F cold=.16f+grad(425,136,y)*.56f+grad(3,8,heights[i])*.31f
+         +noise(x*.031f,y*.031f)*.38f+stand*.19f;
+  const bool pine=hash2(ix+983,iy+231)<2*cold-1;
+  F hue=sat((pine?.19f:.64f)+.21f*stand+.19f*hash2(ix-417,iy)+dryness[i]*.09f);
+  F h=(.61f+.84f*sap+.16f*stand)*(pine?1.12f:.91f);
+  F r=(2.11f+1.74f*sap+.53f*hash2(ix+85,iy-21))*(pine?.88f:1.02f);
+  F angle=3.141593f*hash2(ix+53,iy);
+  // A central leader, surrounded by uneven, successively lower sprays.
+  // High firs have a narrow spire. The broad crowns fork out to the sides.
+  for(int n=0;n<7;n++){
+   F q=hash2(ix+n*37,iy-313),jitter=hash2(ix-103,iy+n*43);
+   F turn=angle+n*2.39996f+.38f*q;
+   F reach=n?r*(.39f+.066f*n+.12f*jitter):0;
+   F u=cosf(turn)*reach,v=sinf(turn)*reach;
+   F rad=r*(n?.42f+.08f*q:pine?.48f:.61f);
+   F top=h*(n?(pine?.89f-.074f*n:.99f-.046f*n)+jitter*.114f:1.f);
+   int cx=round(u),cy=round(v),bound=ceil(rad);
+   for(int ry=cy-bound;ry<=cy+bound;ry++)for(int rx=cx-bound;rx<=cx+bound;rx++){
+    F d=(sq(rx-u)+sq(ry-v))/(rad*rad);
+    if(d>=1.f)continue;
+    int j=i+ry*W+rx;
+    if(slope[j]<.32f||trees[j]<.024f)continue;
+    F edge=hash2(ix+rx*83,iy+ry*39);
+    F z=top*(pine?1.f-.53f*sqrtf(d):sqrtf(1.f-d*.71f))*(.95f+.147f*edge);
+    z*=grad(.32f,.74f,slope[j])*grad(.024f,.13f,trees[j]);
+    if(z>canopy[j]){
+     canopy[j]=z;
+     foliage[j]=Byte(255*sat(hue+.08f*q));
+     // Record only leaders that break through the surrounding canopy.
+     // Lateral sprays can hide a shorter tree at the same sample.
+     leaders[j]=j==i&&!n?(pine?1+min(2,int(hue*5)):4+min(3,int(hue*4))):0;
+    }
+   }
   }
  }
  // Cut a narrow corridor at roads. Keep the low-frequency relief of the
@@ -446,9 +838,22 @@ void grove(){
   canopy[i]*=grad(-.08f,-.76f,roads[i]);
  }
  freeField(grade);
- for(int i=0;i<N;i++)heights[i]+=canopy[i]*.66f;
+ easeRoads();
+ approachGrades();
+ stairsOfTheHold();
+ passValley();
+ for(const auto &track:tracks){
+  if(track.id==20||track.id==1)terracePass(track,track.id==20);
+  else gradeTrack(track);
+ }
+ ereborLanding();
+ fracture();
+ // Keep a low base of interlocking boughs for the distant forest.
+ // At close zoom the individual leaders rise above this layer.
+ // Crowns are separate geometry. Leave the actual forest floor at grade
+ // so there is no second hill poking through a trunk during a camera turn.
  for(int y=0;y<H;y+=2)for(int x=0;x<W;x+=2){
-  F h=(heights[ind(x,y)]*4+heights[ind(x-1,y)]+heights[ind(x+1,y)]+heights[ind(x,y-1)]+heights[ind(x,y+1)])*.125f;
+  F h=surfaceHeight(x,y);
   elevation[(y/2)*(W/2)+x/2]=Byte(clamp(h*6.f+.5f,0.f,255.f));
  }
 }
@@ -462,7 +867,8 @@ void shadows(){
   F shade=-1,occlusion=0;
   for(int k=2;k<450;k+=k/3+1){
    int l=k*2/3;
-   F d=(heights[ind(x-k,y-l)]-heights[i])*S/k;
+   int j=ind(x-k,y-l);
+   F d=(heights[j]+.61f*canopy[j]-heights[i])*S/k;
    shade=max(shade,d);
    if(k<80)occlusion+=clamp(d,-.6f,.6f);
   }
@@ -524,7 +930,7 @@ Color terrainColor(F x,F y){
   water=mix(water,Color{37,80,107}+n3*14+waves*1.2f+fine*6,mirror);
   F lake=grad(1,.19f,ell(x,y,772,589.2f,14.f,15.f));
   water=mix(water,Color{49,114,128}+n3*13+waves*1.4f+fine*6,lake*grad(-.03f,-.79f,sd)*.89f);
-  return water;
+  return cascadeColor(water,x,y,scratch,fine);
  }
  F dx=0,dy=0;
  for(int k:{1,3,10}){
@@ -551,6 +957,7 @@ Color terrainColor(F x,F y){
  base=mix(base,Color{163,163,78}+n3*15,mark*.67f);
  base=mix(base,Color{126,154,70}+n2*17,sat(.72f*meadow+.84f*lawn));
  F pasture=max(green,.91f*pelennor)+grad(5,2,h)*grad(.8f,.26f,dry)*grad(.01,.38,noise(x/80,y/72))*.46f;
+ pasture=max(pasture,.83f*grad(1,.17f,ell(x,y,592.87f,579.74f,10.6f,8.4f)));
  pasture=sat(max(pasture,.5f*meadow)*(1-marsh)*(1-lawn));
  if(pasture>.01f&&f<.44f){
   // Separate fields share a hedgerow. The furrows and orchard rows
@@ -583,10 +990,39 @@ Color terrainColor(F x,F y){
   bog=mix(bog,mix(Color{55,113,109},Color{37,68,71},dead)+n3*24+noise(x*1.04f,y*3.86f)*16,pond);
   base=mix(base,bog,marsh);
  }
- F stone=grad(4.35,10.6,h+n2+n3+mt*.109f);
+ // Below the snow line, the Stair is cut into rock. Keep the lip of
+ // the Firienfeld and the bottom of Harrowdale grass-covered.
+ F face=0;
+ if(x>643&&x<650&&y>615&&y<630){
+  F slope=sqrtf(dx*dx+dy*dy)+.128f*n3+.12f*scratch;
+  face=grad(.32f,.92f,slope)*grad(3.42f,1.51f,abs(x-646.51f))*grad(7.f,3.8f,abs(y-622.08f));
+ }
+ F stone=max(face,grad(4.35,10.6,h+n2+n3+mt*.109f));
  Color crag=mix(Color{136,122,103},Color{91,71,64},dark);
  crag=mix(crag,Color{116,118,123},grad(9,17,h)*.82f);
  F snow=grad(12+n2*2,17+n2*2,h+2*n3-y*.0035f+grad(285,91,y)*4.3f-1.45f*sqrt(dx*dx+dy*dy)+1.2f*scratch)*(1-dark);
+ // On exposed faces the snow breaks at the edge of each shelf. Tilt
+ // the bedding across the fault direction so it cuts through the ridges.
+ const F alpine=max(.85f*face,grad(5.5f,14.f,h)*grad(3.f,11.f,mt)*grad(.3f,1.5f,sd));
+ F flake=0,lip=0;
+ if(alpine>0){
+  F u=.91f*x-.41f*y,v=.41f*x+.91f*y;
+  F bed=.66f*h+.21f*u-.34f*v+.28f*n3+.12f*scratch;
+  F plates=facet(.92f*u+.26f*v,bed*1.35f);
+  F grain=facet(2.82f*v-.83f*u,3.54f*bed+plates*.4f);
+  F fall=sqrt(dx*dx+dy*dy)+.47f*plates+.34f*grain+.69f*scratch+.13f*fine;
+  const F drift=grad(1.33f,3.8f,fall-.25f*n2);
+  snow*=1-alpine*drift*.82f;
+  const F fissure=abs(plates+.12f*grain+.055f*fine);
+  flake=alpine*(plates*19.f+grain*21.f+fine*8.f-32.f*grad(.107f,0,fissure)
+               +19.f*grad(.078f,.01f,abs(fissure-.17f)));
+  // Rock protrudes into the light above a crack and occludes its foot.
+  F k=.19f;
+  F curve=4*h-bilinear(heights,x-k,y)-bilinear(heights,x+k,y)
+               -bilinear(heights,x,y-k)-bilinear(heights,x,y+k);
+  lip=alpine*clamp(curve,-.43f,.36f);
+  crag=mix(crag,Color{106,105,104}+plates*19+grain*7,alpine*.73f*(1-dark));
+ }
  F stark=grad(1,.08f,ell(x,y,639.84,630.96,4.1,4.6));
  snow=max(snow,stark*grad(8.1f,12.6f,h+1.6f*scratch));
  crag=mix(crag,Color{253,249,232},snow);
@@ -595,11 +1031,15 @@ Color terrainColor(F x,F y){
  // Compress direct light at grazing angles. Preserve the rock striations
  // even on steep faces turned completely away from the sun.
  F illumination=(light-.53f)*(.71f+stone*.21f+f*.08f)-shade*(.31f+stone*.13f);
+ illumination+=lip*.52f;
  F illum=illumination<-.54f?-.54f+.35f*(illumination+.54f):min(illumination,.55f);
  illum=max(illum,-.915f);
  Color ground=illum<0?mix(base,Color{22,40,52},-illum):mix(base,Color{255,235,171},illum*(.97f-f*.33f));
  ground=ground+max(0.f,illum)*24;
+ if(face>0)ground=mix(ground,crag+scratch*39+n3*14,face*.43f);
  if(snow>.04f)ground=mix(ground,Color{159,187,222},sat(-illum)*snow*.35f);
+ ground=ground+flake*(1-.67f*snow)+lip*(31-21*snow);
+ ground=mix(ground,Color{101,121,139},alpine*.32f*grad(-.27f,-.89f,illum));
  if(stone>.03f){
   F seam=fbm(x*1.35f+.19f*y+.28f*n3,y*.44f+.26f*n2,4);
   F striation=grad(.03f,-.5f,seam)*grad(.1f,1.64f,abs(dx)+abs(dy));
@@ -607,18 +1047,51 @@ Color terrainColor(F x,F y){
   ground=ground+weather*stone;
  }
  ground=ground+(fine*4+scratch*5)*(1-stone);
+ // Resolve leafy highlights independently of the wider hill shading. The
+ // hollows between overlapping crowns remain cooler than the upper branches.
+ if(c>.01f){
+  F hue=foliage[ind(round(x*S),round(y*S))]/255.f;
+  F k=1.f/S;
+  F left=bilinear(canopy,x-k,y),right=bilinear(canopy,x+k,y);
+  F north=bilinear(canopy,x,y-k),south=bilinear(canopy,x,y+k);
+  F tip=clamp(4*c-left-right-north-south,-.84f,.94f);
+  F facing=(right-left)*.74f+(south-north)*.48f;
+  F bud=facet(x*4.4f+y*.7f,y*4.1f-x*1.3f)+fine*.47f;
+  F sun=sat(.33f+.37f*facing+.34f*tip+.25f*light-.57f*shade+.29f*bud);
+  Color leaf=mix(Color{31,71,55},Color{101,131,55},hue);
+  Color low=mix(Color{10,29,25},leaf,.14f+grad(0,.82f,c)*.58f);
+  Color high=mix(Color{117,151,98},Color{190,184,81},hue);
+  Color crown=mix(low,high,sun*.55f)+bud*(13+14*sun)+7*scratch+n2*8;
+  ground=mix(ground,crown,grad(.002f,.136f,c)*grad(.13f,.64f,sd));
+ }
  Color shore=mix(ground,Color{233,208,149}+n3*20,grad(1.92f+n3*.61f,0,sd)*.56f);
+ if(x>629&&x<644&&y>374&&y<388){
+  F bank=grad(1.f,.4f,ell(x,y,636.1f,381.f,6.f,6.f));
+  Color shingle=mix(ground,Color{135,132,110}+n3*15+scratch*46+fine*14,grad(1.11f,.07f,sd));
+  shore=mix(shore,shingle,bank);
+ }
  // Roads have exposed gravel in the two wheel tracks, banking at the
  // edges and a darker strip of grass between the ruts. Carry them all
  // the way down to the meeting point with a bridge or ford.
  F road=bilinear(roads,x+.075f*n3,y+.06f*n2);
+ if(y>619&&y<625)road-=.14f*grad(644.41f,645.18f,x)*grad(648.94f,648.f,x);
  if(road>-.21f){
-  F wear=grad(.107f,.01f,abs(road-.185f));
+  F climb=grad(5.3f,15.f,h);
+  F scuff=facet(x*3.4f+y*.9f,y*3.6f)+fine*.52f;
+  road-=climb*(.119f+.046f*n3)+.052f*scratch+.031f*scuff+.015f*n3;
+  F wear=grad(.091f,.016f,abs(road-.185f+climb*.056f));
   F verge=grad(-.16f,.12f,road+.05f*scratch)*grad(0,.09f,sd);
   F warm=grad(910,600,x)+green;
   Color dirt=mix(Color{168,146,109},Color{193,158,105},sat(warm));
-  dirt=mix(dirt,Color{214,191,148},wear*.91f)+fine*16+n3*17+scratch*16;
-  shore=mix(shore,Color{83,69,37}+scratch*26,verge*.64f);
+  dirt=mix(dirt,Color{214,191,148},wear*.79f)+fine*17+n3*17+scratch*18;
+  dirt=mix(dirt,Color{151,130,103}+Color{18,22,25}*scuff+wear*19+scratch*27+fine*17,climb*.89f);
+  // Carry the blue of the mountain's cast shadow across the gravel.
+  // On the exposed edge a few patches of the snowpack extend onto the track.
+  F lee=grad(.03f,-.58f,illum)*climb;
+  F drift=snow*grad(.147f,.014f,road)*grad(.02f,.47f,n3+.4f*scuff);
+  dirt=mix(dirt,Color{48,60,74},.56f*lee);
+  dirt=mix(dirt,ground,.52f*drift);
+  shore=mix(shore,Color{83,69,37}+scratch*26,verge*(.64f-.21f*climb));
   shore=mix(shore,dirt,grad(.006f,.13f,road+.028f*scratch)*.86f);
  }
  F magma=sqrt(sq(x-917)+sq(y-654));
@@ -632,7 +1105,50 @@ Color terrainColor(F x,F y){
 // Save independent overlapping tiles and a filtered overview without assembling
 // the full 182 megapixel image in RAM. The overlap gives bilinear sampling a border.
 extern "C" size_t WebPEncodeRGB(const Byte*,int,int,int,float,Byte**);
+extern "C" size_t WebPEncodeLosslessRGB(const Byte*,int,int,int,Byte**);
 extern "C" void WebPFree(void*);
+// The overview is quantized to 1/6 and samples every other point. Retain
+// the native surface here before dropping either precision or resolution.
+// One tile covers 487.5 samples. Extra rows at both ends allow filtering
+// across the half-sample offset of alternating tiles without a seam.
+void relief(const string &path){
+ constexpr int side=492;
+ #pragma omp parallel for schedule(dynamic)
+ for(int i=0;i<192;i++){
+  int tx=i%16,ty=i/16;
+  vector<Byte> rgb(side*side*3),banks(side*side*3);
+  for(int j=0;j<side;j++)for(int k=0;k<side;k++){
+   int x=tx*975/2+k-2,y=ty*975/2+j-2;
+   F h=surfaceHeight(x,y);
+   int v=clamp(int(h*96.f+.5f),0,4080),pos=(j*side+k)*3;
+   rgb[pos]=v>>4;
+   int tree=ind(x,y);
+   // Six samples per atlas unit and a two-sample overlap. The signed
+   // distance feeds the same shore profile on both sides of tile edges.
+   F bank=slope[tree];
+   banks[pos]=clamp(int(128.5f-bank*60),0,255);
+   Current flow=current[tree];
+   if(bank>.89f||coast[tree]<1.25f)flow={0,0};
+   banks[pos+1]=128+int(flow.x);banks[pos+2]=128+int(flow.y);
+   int green=int(sat(canopy[tree]*.64f)*31.f+.5f);
+   rgb[pos+2]=Byte((green<<3)|(green>=7&&roads[tree]<-.62f?leaders[tree]:0));
+   // The spare low nibble marks where the browser may fracture an
+   // interpolated half-step. Leave the 12 height bits untouched.
+   rgb[pos+1]=((v&15)<<4)|(crags[ind(x,y)]>>4);
+  }
+  Byte* buf=nullptr;
+  size_t size=WebPEncodeLosslessRGB(rgb.data(),side,side,side*3,&buf);
+  ofstream out(path+"/relief/"+to_string(tx)+"-"+to_string(ty)+".webp",ios::binary);
+  if(!out||!size){cerr<<"Relief encoding failed"<<endl;abort();}
+  out.write((char*)buf,size);
+  WebPFree(buf);
+  size=WebPEncodeLosslessRGB(banks.data(),side,side,side*3,&buf);
+  ofstream channels(path+"/banks/"+to_string(tx)+"-"+to_string(ty)+".webp",ios::binary);
+  if(!channels||!size){cerr<<"River encoding failed"<<endl;abort();}
+  channels.write((char*)buf,size);
+  WebPFree(buf);
+ }
+}
 void writeWebp(string file,const vector<Byte>&img,int w,int h,int quality){
  Byte* buf=nullptr;
  size_t size=WebPEncodeRGB(img.data(),w,h,3*w,quality,&buf);
@@ -669,7 +1185,10 @@ void render(string path){
  writeWebp(path+"/terrain.webp",overview,3900,2925,94);
 }
 int main(int argc,char**argv){
- contours();build();grove();shadows();
+ contours();build();hollin();riverBeds();cascadeSteps();mountainGates();grove();
+ relief(argc>1?argv[1]:".");
+ if(argc>2&&string(argv[2])=="--relief-only")return 0;
+ shadows();
  ofstream("elevation.raw",ios::binary).write((char*)elevation.data(),elevation.size());
  ofstream("water.raw",ios::binary).write((char*)water.data(),water.size());
  cerr<<"Geometry ready"<<endl;

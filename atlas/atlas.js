@@ -1,17 +1,17 @@
-import {setImage} from './media.js';
-import {quests} from './journeys.js';
-import {underground} from './architecture.js';
-import {crossings} from './bridges.js';
-import {discoveries} from './discover.js';
-import {makeTerrain} from './terrain.js';
-import {createMap} from './map.js?v=8';
-import {icon,compass} from './symbols.js';
+import {setImage} from './media.js?v=17';
+import {quests} from './journeys.js?v=17';
+import {surfaceSite} from './architecture.js?v=17';
+import {crossings} from './bridges.js?v=17';
+import {discoveries} from './discover.js?v=17';
+import {makeTerrain} from './terrain.js?v=17';
+import {createMap} from './map.js?v=17';
+import {icon,compass} from './symbols.js?v=17';
 const $=id=>document.getElementById(id);
 const on=(id,fn)=>$(id).onclick=fn;
 const esc=(x='')=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const plain=(s='')=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/[^a-z0-9]/g,'');
 const fetchJSON=async name=>{
- const response=await fetch(name+'.json');
+ const response=await fetch(name+'.json?v=17');
  if(!response.ok)throw Error('Missing '+name);
  return response.json();
 };
@@ -88,7 +88,7 @@ function pause(){
 }
 function clearPanels(){
  pause();hidePop();drawer.hidden=true;bar.hidden=true;document.body.classList.remove('inTime','panelOpen');
- state.selected=null;selection=null;setView('map');route(null);map.refresh();
+ state.selected=null;state.scenic=null;selection=null;setView('map');route(null);map.refresh();
 }
 function resetAll(){
  clearPanels();state.journey.reset();state.groups.clear();state.labels=state.regions=state.marks=state.bridges=state.models=true;
@@ -123,24 +123,26 @@ function place(p,local=false){
  
  const distances=p.coords?places.filter(t=>t!==p&&t.coords&&!t.date).map(t=>[t,Math.hypot(t.coords[0]-p.coords[0],t.coords[1]-p.coords[1])]).filter(v=>v[1]<55).sort((a,b)=>a[1]-b[1]):[];
  // Keep tightly clustered points accessible through the main landmark.
- const around=distances.filter(([t,d],i)=>i<4||d<4.2||underground.has(p.name)&&(underground.has(t.name)||t.name==='Doors of Durin'||t.name==='Dimrill Gate')).map(([t])=>t);
+ const entrance=surfaceSite.get(p.name);
+ const around=distances.filter(([t,d],i)=>i<4||d<4.2||surfaceSite.get(t.name)===p.name||
+  entrance&&(surfaceSite.get(t.name)===entrance||t.name===entrance||entrance==='Doors of Durin'&&t.name==='Dimrill Gate')).map(([t])=>t);
  const related=around.map((t,i)=>listed(t,nearby.length+i));
  const neighbours=related.slice(0,4).join('')+(related.length>4?'<details class="vicinity"><summary>Show '+(related.length-4)+' more nearby</summary>'+related.slice(4).join('')+'</details>':'');
- const belowGround=underground.has(p.name);
+ const belowGround=!!entrance;
  const marked=saved.has(key(p));
- const model=map.hasModel(p)?'<button id="modelView" title="Zoom to the 3D model">'+icon('cube')+'View in 3D</button>':'';
+ const model=map.hasView(p)?'<button id="modelView" title="View this place in 3D">'+icon('cube')+'View in 3D</button>':'';
  showPanel('<div class="vista"><img alt="">'+model+close+'</div>'+
  '<div class="padded"><div class="panel-top">'+icon(names[p.kind]||'pin')+'<span>'+esc(belowGround?'Underground':p.kind)+'</span><button id="reroll" title="Visit another random place (L)">'+icon('dice')+'Another place</button></div>'+
  '<h2>'+esc(p.name)+'</h2>'+(p.aliases.length?'<div class="aliases">'+esc(p.aliases.join(' · '))+'</div>':'')+
  (p.date?'<div class="dateline">'+esc(p.date.replace(/[\[\]]/g,''))+'</div>':'')+
  '<p>'+esc(p.description)+'</p>'+(p.approx||!p.coords?'<small class="note">'+icon('info')+(p.coords?'Approximate location':'Beyond the boundaries of this map')+'</small>':'')+
  '<div class="actions"><button id="mark" aria-pressed="'+marked+'">'+icon('bookmark',marked)+(marked?'Saved':'Save place')+'</button><button id="share">'+icon('link')+'Copy link</button></div></div>'+
- (belowGround?'<button id="westGate" class="wide">'+icon('cube')+'See the Doors of Durin</button>':'')+
+ (belowGround?'<button id="surfaceView" class="wide">'+icon('cube')+'See the '+esc(entrance)+'</button>':'')+
  (nearby.length?'<h3 class="sub">In the timeline</h3>'+nearby.map(listed).join(''):'')+
  (around.length?'<h3 class="sub">Nearby places</h3>'+neighbours:''),'detail');
  enlarge(p);
- if(belowGround)on('westGate',()=>{
-  place(places.find(t=>t.name==='Doors of Durin'));
+ if(belowGround)on('surfaceView',()=>{
+  place(places.find(t=>t.name===entrance),true);
   $('modelView').click();
  });
  if(model)on('modelView',()=>{

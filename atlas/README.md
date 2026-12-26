@@ -12,7 +12,7 @@ Select any marker, large region name or building. Hold Shift, Ctrl or Cmd and dr
 
 The browser loads the plain HTML, CSS, JS and JSON in this directory directly. Serve the repository over HTTP and open the homepage to test it. Edits to text, styles or script logic need no bundler. Keep the existing artwork keys in the JSON when updating text. For the source notes and editing tools, see [_source](_source/README.md).
 
-The WebP images under media/ are grouped into ZIP files stored without compression. The image loader in media.js reads the byte ranges listed at the start of that file. All the source images are preserved at full resolution.
+The WebP artwork, terrain, elevation and bank tiles under media/ are grouped into ZIP files stored without compression. The image loader in media.js reads the byte ranges listed at the start of that file. All the source images are preserved at full resolution.
 
 To recover the development layout, start in this directory and choose an empty working directory outside the repository. The following example uses a temporary directory, Node.js 22 or later, and Info-ZIP.
 
@@ -23,7 +23,15 @@ cp -R _source/cartography _source/editorial _source/verify.mjs "$WORK/"
 cp -R fonts vignettes "$WORK/dist/"
 cp *.js *.css *.json *.webp *.png *.svg "$WORK/dist/"
 cp _source/index.html _source/media.js "$WORK/dist/"
-for part in media/*.zip; do unzip -q "$part" -d "$WORK/dist"; done
+# Unpack the archives referenced by the active atlas only.
+node --input-type=module -e '
+import {readFileSync} from "node:fs"
+import {execFileSync} from "node:child_process"
+const index = JSON.parse(readFileSync("media.js","utf8").match(/const ranges=(\{[^\n]+\})\x3b/)[1])
+for (const part of new Set(Object.values(index).map(entry => entry[0]))) {
+  execFileSync("unzip", ["-qo", "media/"+part, "-d", process.argv[1]])
+}
+' "$WORK/dist"
 cd "$WORK"
 node verify.mjs
 ```

@@ -37,7 +37,7 @@ export function pick(v,px,py,altitude){
  if(!v.lift)return base;
  let last=42.51;
  const top=position(last);
- const steps=Math.max(2,Math.ceil(Math.hypot(top[0]-base[0],top[1]-base[1])*6));
+ const steps=Math.max(2,Math.ceil(Math.hypot(top[0]-base[0],top[1]-base[1])*(v.z>=8?16:6)));
  function below(h){
   const [x,y]=position(h);
   return x>=0&&y>=0&&x<=WORLD_W&&y<=WORLD_H&&h<=altitude(x,y);
@@ -45,7 +45,7 @@ export function pick(v,px,py,altitude){
  for(let step=1;step<=steps;step++){
   let h=42.51*(1-step/steps);
   if(below(h)){
-   for(let j=0;j<15;j++){
+   for(let j=0;j<20;j++){
     const mid=(last+h)/2;
     if(below(mid))h=mid;else last=mid;
    }

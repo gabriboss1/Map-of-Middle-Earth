@@ -109,6 +109,7 @@
       525
     ],
     "description": "The Great Goblin ruled a warren of tunnels below the High Pass. Far beneath them, Gollum lived on an island in a still, dark lake.",
+    "approx": true,
     "kind": "Settlement",
     "group": "Evil",
     "quests": [
@@ -1144,7 +1145,7 @@
       493,
       465
     ],
-    "description": "Outside the western gate of Moria the Elven smiths of Eregion traded with the Dwarves. Here Celebrimbor made the Three Rings.",
+    "description": "Holly trees gave this land its other name, Hollin. Here the Elven smiths traded with the Dwarves of Khazad-dûm, and Celebrimbor made the Three Rings. By the time the Fellowship crossed the ridge, only ruins remained.",
     "kind": "Region",
     "group": "Elves",
     "quests": [],
@@ -1303,7 +1304,7 @@
     "name": "Mirror of Galadriel",
     "aliases": [],
     "coords": [
-      444,
+      447,
       534
     ],
     "description": "In a silver basin beside a stream Sam saw the Shire in danger, and Frodo saw an Eye searching for him.",
@@ -1791,7 +1792,7 @@
     "name": "Galadriel and Celeborn",
     "aliases": [],
     "coords": [
-      444,
+      447,
       534
     ],
     "description": "The Lord and Lady of Lórien received the Fellowship in their tree-top hall after the escape from Moria.",
@@ -2005,7 +2006,7 @@
       "City of the Trees"
     ],
     "coords": [
-      444,
+      447,
       534
     ],
     "description": "The Galadhrim built their capital on platforms high among the branches of enormous mallorn trees.",
@@ -3874,6 +3875,7 @@
   },
   {
     "name": "Mirrormere",
+    "routeCoords": [469.125, 502.1875],
     "aliases": [
       "Kheled-zâram"
     ],
@@ -4189,8 +4191,8 @@
       "Haunted Pass"
     ],
     "coords": [
-      295,
-      691
+      294.84693646,
+      693.38488887
     ],
     "description": "The Black Gate sealed this narrow passage into the valley of Udûn.",
     "kind": "Road",
@@ -4573,8 +4575,8 @@
       "Carchost and Narchost"
     ],
     "coords": [
-      298,
-      693
+      297.00000000,
+      692.00000000
     ],
     "description": "Two watchtowers built by Gondor to contain the forces of Mordor eventually guarded Sauron’s gate.",
     "kind": "Fortress",
@@ -5800,10 +5802,10 @@
     "name": "Ost-in-Edhil",
     "aliases": [],
     "coords": [
-      481,
-      462
+      464,
+      458
     ],
-    "description": "The smiths of Eregion worked in this city until Sauron’s armies overran the land in the Second Age.",
+    "description": "Sauron destroyed this city of the Elven-smiths in the Second Age. Its exact site is lost. The atlas places the ruins beside the Sirannon, along the old road to Moria.",
     "kind": "Settlement",
     "group": "Elves",
     "quests": [],
@@ -6130,8 +6132,8 @@
       "Great Gate of Erebor"
     ],
     "coords": [
-      632,
-      680
+      632.47753846,
+      678.24246154
     ],
     "description": "The River Running emerged from the mountain near the great entrance that Smaug used.",
     "kind": "Landmark",
@@ -6717,8 +6719,8 @@
     "name": "Narchost",
     "aliases": [],
     "coords": [
-      297,
-      689
+      296.00185730,
+      690.44820425
     ],
     "description": "One of the two watchtowers overlooking the Haunted Pass and the Black Gate of Mordor.",
     "kind": "Fortress",
@@ -6732,8 +6734,8 @@
     "name": "Carchost",
     "aliases": [],
     "coords": [
-      297,
-      695
+      297.99814270,
+      693.55179575
     ],
     "description": "A companion to Narchost above the Morannon, built when Gondor kept watch over Mordor.",
     "kind": "Fortress",
@@ -6883,8 +6885,8 @@
       "Pool of Henneth Annûn"
     ],
     "coords": [
-      265,
-      665
+      257.98498462,
+      663.15815385
     ],
     "description": "Gollum fished beneath the Rangers’ refuge until Frodo coaxed him away from the pool to save his life.",
     "kind": "Landmark",
@@ -8522,8 +8524,8 @@
       "House of the Jewel-smiths"
     ],
     "coords": [
-      481,
-      463
+      465.31347692,
+      455.86904615
     ],
     "description": "Celebrimbor and his fellow smiths kept their workshops and treasures here in Eregion. Sauron seized the house in the sack of the realm in S.A. 1697.",
     "kind": "Landmark",

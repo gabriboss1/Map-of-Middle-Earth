@@ -13,6 +13,7 @@ function frame(b,x,y,z,s=1,a=0){
  const c=cos(a),t=sin(a),p=(u,v,h)=>[x+s*(u*c-v*t),y+s*(u*t+v*c),z+s*h];
  return {
   face:(vs,hue)=>b.face(vs.map(v=>p(...v)),hue),
+  path:(vs,hue)=>b.path(vs.map(v=>p(...v)),hue),
   tube:(u,v,h,r,q,l,hue,n,k=0)=>b.tube(...p(u,v,h),s*r,s*q,s*l,hue,n,a+k),
   box:(u,v,h,w,d,l,hue,k=0)=>b.box(...p(u,v,h),s*w,s*d,s*l,hue,a+k),
   house:(u,v,h,w,d,l,r,hue,roof,k=0)=>b.house(...p(u,v,h),s*w,s*d,s*l,s*r,hue,roof,a+k)
@@ -28,8 +29,16 @@ function ribbon(b,points,width,hue){
  for(let i=1;i<points.length;i++){
   const [x,y,z]=points[i-1],[u,v,h]=points[i];
   const d=width*.5/Math.hypot(u-x,v-y),dx=(v-y)*d,dy=(x-u)*d;
-  b.face([[x-dx,y-dy,z],[x+dx,y+dy,z],[u+dx,v+dy,h],[u-dx,v-dy,h]],hue);
-  if(i>1)b.tube(x,y,z-.015,.5*width,.5*width,.015,hue,7);
+  if(z>.15||h>.15){
+   b.face([[x-dx,y-dy,z],[x+dx,y+dy,z],[u+dx,v+dy,h],[u-dx,v-dy,h]],hue);
+   if(i>1)b.tube(x,y,z-.015,.5*width,.5*width,.015,hue,7);
+   continue;
+  }
+  // Sample dirt lanes independently of the level cottage floors.
+  const n=Math.max(1,Math.ceil(Math.hypot(u-x,v-y)*3));
+  const point=(k,s)=>[x+(u-x)*k/n+s*dx,y+(v-y)*k/n+s*dy,0];
+  for(let k=0;k<n;k++)b.path([point(k,-1),point(k,1),point(k+1,1),point(k+1,-1)],hue);
+  if(i>1)b.path(Array.from({length:8},(_,k)=>[x+width*.5*cos(k*tau/8),y+width*.5*sin(k*tau/8),0]),hue);
  }
 }
 // A series of elliptical sections. Non-level or asymmetric sections give the
@@ -70,9 +79,23 @@ function crown(b,x,y,z,r,c){
   b.face([A,B,D,C],c);
   b.face([C,D,tip],c);
  }
+ // Smaller fans break up the outer edge, including the autumn trees in
+ // the valley. Anchor them to the wood in the model's own coordinates.
+ const pigment=parseInt(c.slice(1),16);
+ const colours=[-.21,-.09,.086,.173].map(gain=>'#'+[16,8,0].map(shift=>
+  Math.min(255,Math.round((pigment>>shift&255)*(1+gain))).toString(16).padStart(2,'0')).join(''));
+ for(let i=0;i<24;i++){
+  const a=seed+i*2.39996,t=(i+.5)/24,rad=.96*Math.sqrt(1-(2*t-1)**2);
+  const branch=pt(a,.14+1.18*t,rad*.57);
+  const left=pt(a-.24,.06+1.31*t,rad*.98);
+  const right=pt(a+.22,.15+1.25*t,rad*1.04);
+  const spray=pt(a,.23+1.24*t,rad*(1.09+.13*sin(i*7.6+seed)));
+  b.face([branch,right,left],colours[i%2]);
+  b.face([left,right,spray],colours[(i+1)%3+1]);
+ }
 }
 function tree(b,x,y,z,h,c=leaf){
- b.tube(x,y,z-.43*h,.065*h,.023*h,h*1.07,timber,5);
+ b.tube(x,y,z-.43*h,.043*h,.016*h,h*1.07,timber,5);
  const alt=c===olive?'#617341':c===leaf?'#647541':c===lime?'#8f9b51':c;
  const phase=x*19+y*3+z;
  for(let i=0;i<3;i++){
@@ -125,7 +148,7 @@ function flag(b,x,y,z,h,color){
 
 // A turf bank, cut back for the front wall. The grass slopes all the way
 // down at the sides and back, while a broad earthen lip shades the windows.
-function hole(b,x,y,z,s,door){
+function hole(b,x,y,z,s,door,ground){
  const f=frame(b,x,y,z,s),n=18;
  f.box(0,-.91,-1.07,5.11,2.52,1.043,olive);
  let last;
@@ -134,9 +157,15 @@ function hole(b,x,y,z,s,door){
   const ring=Array.from({length:n},(_,i)=>{
    const a=tau*i/n,rx=w*cos(a)*(1+.04*cos(a*7));
    const ry=Math.min(front,-1.34+d*sin(a));
-   return [rx,ry,h+(ry<-.2?.14*sin(a*3+1):.03*cos(a*5))];
+   // The sod rolls downhill at the flanks, while the doorway and
+   // lintels retain level sills.
+   const bank=ground&&h<1?Math.min(0,(ground(x+rx*s,y+ry*s)-z)/s):0;
+   const edge=Math.min(1,Math.max(0,Math.abs(rx)-2.08,-ry-.51));
+   return [rx,ry,h+edge*bank*(h<0?1:.49)+(ry<-.2?.14*sin(a*3+1):.03*cos(a*5))];
   });
-  if(last)for(let i=0;i<n;i++){
+  // Extend the turf bank into the hillside as well as the doorway.
+  if(!last)last=ring.map(([u,v])=>[u*1.04,v*1.035,Math.min(-3.15,ground?(ground(x+u*s,y+v*s)-z)/s-.72:-3.15)]);
+  for(let i=0;i<n;i++){
    const j=(i+1)%n;
    f.face([last[i],last[j],ring[j],ring[i]],c);
   }
@@ -309,7 +338,7 @@ function arcade(b,x,y,z,length){
 }
 function rivendell(b){
  // Twin cliffs flank a gorge, with a low, gently rising arch to the house.
- loft(b,10,[[0,-1.34,0,4.52,2.77],[.18,-1.5,.87,3.98,2.46],[.11,-1.4,1.3,3.82,2.41]],[rock,'#a59879']);
+ loft(b,13,[[0,-1.34,-1.05,4.58,2.85],[0,-1.34,.17,4.33,2.65],[.18,-1.5,.87,3.98,2.46],[.11,-1.4,1.3,3.82,2.41]],[rock,'#917f69','#a59879']);
  b.house(0,-1.15,1.24,5.25,2.11,1.63,1.26,ivory,'#567c70');
  arcade(b,0,-.076,1.5,4.64);
  b.box(0,.01,1.35,5.15,.42,.15,white);
@@ -334,6 +363,15 @@ function rivendell(b){
    b.box(...arch(a,s,0),.061,.066,.181,ivory);
   }
   if(i%4===0)b.tube(...arch(a,0,-1.62),.276,.371,1.14,rock,7);
+ }
+ b.tube(...arch(1,0,-1.62),.276,.371,1.14,rock,7);
+ for(const side of [-1,1]){
+  const x=side*3.015;
+  b.box(x,1.16,-1.02,.656,.86,1.844,rock);
+  for(let i=0;i<8;i++){
+   const h=.83-.105*i;
+   b.box(x+side*(.35+.163*i),1.16,-1.17,.185,.747,h+1.17,pale);
+  }
  }
  b.box(0,1.13,1.32,.81,2.1,.17,pale);
  for(const side of [-1,1]){
@@ -445,7 +483,10 @@ function edoras(b){
    [1,0,1,'#898a4c'],[.93,.77,.3,'#878549'],[.58,1.014,0,'#969550'],[.495,1.74,0,'#788143'],[.44,1.83,0,'#a2a360']]){
   const ring=Array.from({length:26},(_,i)=>{
    const [x,y,h]=trace(i);
-   return [x*w,y*w+.31*(1-w),z+h*v];
+   // Cut the turf under the flight of steps between the gate towers.
+   const Y=y*w+.31*(1-w),level=z+h*v;
+   const notch=Y< -4.4?-1.12:1.52+.55*(Y+2.04);
+   return [x*w,Y,i>1?level:Math.min(level,notch)];
   });
   if(previous)for(let i=0;i<26;i++){
    const j=(i+1)%26;
@@ -480,7 +521,8 @@ function edoras(b){
   // A pair of small houses just behind the gate.
   cottage(b,1.45*side,-2.62,.94,.561,reed,-side*.54,oak);
  }
- for(let i=0;i<11;i++)b.box(0,-2.04-i*.257,1.415-i*.146,1.04,.274,.32,i%3?pale:'#ac9f85');
+ for(let i=0;i<9;i++)b.box(0,-2.04-i*.257,1.415-i*.146,1.04,.274,.32,i%3?pale:'#ac9f85');
+ b.box(0,-1.828,1.44,1.04,.212,.405,pale);
  b.box(0,-4.07,1.69,1.28,.45,.16,timber);
 }
 function gateTower(b,x,y){
@@ -723,15 +765,14 @@ function mill(b){
  disc(b,x,.95,z,.37,beam);
  tree(b,-3.22,-1.74,0,3.42);
 }
-function cave(b,elves){
- const c=elves?leaf:rock;
+function woodlandGate(b){
  loft(b,11,[[0,-.36,0,4.93,3.63],[.21,-.51,1.4,4.32,3.04],[.61,-1,3.27,3.13,2.48],
-  [-.52,-1.22,4.32,1.41,1.61]],[rock,c,elves?grass:pale]);
- b.box(0,2.87,-.481,2.46,1.56,2.72,elves?oak:rock);
- b.box(0,3.66,0,1.93,.11,2.21,elves?green:dark);
- b.box(0,2.99,2.19,2.91,1.84,.39,elves?pale:slate);
- for(const x of [-1.13,1.13])b.box(x,2.88,0,.39,1.96,2.28,elves?ivory:slate);
- if(elves){
+  [-.52,-1.22,4.32,1.41,1.61]],[rock,leaf,grass]);
+ b.box(0,2.87,-.481,2.46,1.56,2.72,oak);
+ b.box(0,3.66,0,1.93,.11,2.21,green);
+ b.box(0,2.99,2.19,2.91,1.84,.39,pale);
+ for(const x of [-1.13,1.13])b.box(x,2.88,0,.39,1.96,2.28,ivory);
+ {
   // The Forest River bridge meets the south wall directly beneath the gate.
   for(const [i,[x,y,z]] of [[-2.01,-.11,3.03],[1.28,-.48,3.62],[3.62,1,1.11],[-3.14,1.32,1.08],
    [-1.62,2.11,1.66],[2.12,2.27,1.45],[3.42,-.75,2.01],[.23,1.49,2.64],[-3.89,-1.028,.76]].entries())
@@ -746,17 +787,83 @@ function cave(b,elves){
    trim(b,.22*side,3.777,.694,.22*side,1.041,.087,gold);
   }
   b.house(0,3.01,2.49,1.7,2.69,.13,.48,pale,leaf,Math.PI/2);
- }else{
-  for(const x of [-1.51,1.51]){
-   b.box(x,3.3,1.19,.56,.41,.31,timber);
-   b.tube(x,3.3,1.48,.21,.01,.68,'#ff8e27',6);
-  }
-  for(const [x,y,z,h] of [[-2.68,-1.17,1.1,3.41],[-.35,-1.81,2.56,3.33],[1.66,-1.33,1.92,2.89],[3.14,-.16,.41,2.97]]){
-   b.tube(x,y,z,1.67,.76,h*.67,'#726958',6);
-   b.tube(x,y,z+h*.67,.76,.045,h*.33,pale,6);
-  }
-  for(let i=0;i<5;i++)b.box(-.71+i*.355,3.74,1.97,.145,.2,.39,timber);
  }
+}
+
+// The Front Porch is the cave by the pass. Goblin-town itself lies
+// below the mountain. A rock brow hides part of the unlit passage.
+function porch(b){
+ const shale=['#7a8084','#8d9090','#555f64','#727575','#9fa2a2','#495259'];
+ const ring=[[-1.28,-.43],[-1.12,.61],[-1.02,1.08],[-.65,1.63],
+   [-.07,1.81],[.28,1.74],[.87,1.52],[1.17,.77],[1.22,-.43]];
+ const P=ring.map(([x,z],i)=>[x,.31+.19*sin(i*3),z]);
+ const Q=ring.map(([x,z],i)=>[x*1.72,.52+.24*cos(i*7),z*1.43+.09*cos(i*11)]);
+ const R=Q.map(([x,y,z],i)=>[1.23*x+.29*sin(i*7),-.64-.25*sin(i*3),1.37*z-.15]);
+ const U=P.map(([x,y,z])=>[.73*x,-.23,z*.89]);
+
+ b.face(P.map(([x,y,z])=>[x,y-.044,z]),'#171a20');
+ b.face(U,'#0b1115');
+ for(let i=1;i<P.length;i++){
+  const j=i-1;
+  b.face([P[j],P[i],U[i],U[j]],'#272a2e');
+  b.face([P[j],Q[i],P[i]],shale[(i+2)%6]);
+  b.face([Q[i],P[j],Q[j]],shale[(i+4)%6]);
+  b.face([Q[j],Q[i],R[j]],shale[i%6]);
+  b.face([Q[i],R[j],R[i]],i===5||i===4?'#d8dcdd':shale[(i+1)%6]);
+  b.face([R[j],R[i],[.38,-1.69,-.8]],shale[(i+4)%6]);
+ }
+ // Split slabs frame the mouth, with an apron of loose scree at the lip.
+ for(let i=0;i<34;i++){
+  const s=i%2?1:-1,t=(i>>1)/17,x=s*(1.52+.58*cos(17*i)+.57*(1-t));
+  const size=.21+.44*(1-t)**3,y=.58+1.36*t+.37*cos(29*i);
+  const h=size*(.87+.66*sin(7*i)+.4*(1-t));
+  b.tube(x,y,-1.72,size*1.35,size,1.72+h,shale[(i+3)%6],5,i);
+  b.tube(x,y,h,size,.11*size,size*.44,shale[(i+2)%6],5,i);
+ }
+ b.face([[-1,.35,.08],[1,.35,.08],[.74,2.1,-.38],[-.94,1.86,-.38]],'#555552');
+}
+
+// The smiths' city in Eregion is a ruin. Each pier and surviving course
+// belongs to its own terrace, with fallen voussoirs down the slope.
+function smithsCity(b,g){
+ const limestone=['#b5b3a5','#aaab9c','#c3beac','#888d7e','#a3a289'];
+ const foot=g;
+ for(let i=0;i<24;i++){
+  if(i===2||i===6||i===7||i===18||i===19)continue;
+  const a=i*tau/24+.11,x=3.74*cos(a),y=2.75*sin(a),base=foot(x,y);
+  const angle=Math.atan2(2.75*cos(a),-3.74*sin(a));
+  const len=.223*Math.hypot(2.75*cos(a),3.74*sin(a));
+  const height=.18+.88*(.55+.47*cos(11*i))+.55*(y<0);
+  b.box(x,y,base-1.6,len+.12,.51,1.62+height,limestone[i%5],angle);
+  b.box(x+.12*cos(angle),y+.12*sin(angle),base+height,len*.66,.43,.22,limestone[(i+1)%5],angle);
+  if(i%3===0)b.box(x,y,base-1.1,.29,.71,1.22+height,pale,angle);
+ }
+ const col=[-.24,-.11,.1,.04,.47];
+ for(let i=0;i<5;i++){
+  const x=(i-2)*1.12,y=-.74,z=foot(x,y),H=col[i]+(i<3?2.32:.76);
+  b.box(x,y,z-1.6,.59,.62,1.77,rock);
+  b.tube(x,y,z+.17,.31,.29,.19,pale,8);
+  b.tube(x,y,z+.36,.212,.157,H-.36,limestone[i],9);
+  b.box(x,y,z+H,.47,.54,.19,ivory);
+  if(i===4)continue;
+  const ramp=foot(x+1.12,y)-z;
+  for(let k=0;k<8;k++){
+   if((i===2&&k>2)||(i===3&&k<6))continue;
+   const stone=(j,r,d)=>[x+.56-r*cos(j*Math.PI/8),y+d,z+H+.14+sin(j*Math.PI/8)*r+j*.125*(ramp+col[i+1]-col[i])];
+   const p=(r,d)=>[stone(k,r,d),stone(k+1,r,d)];
+   for(let d of [-.176,.176])b.face([...p(.36,d),...p(.586,d).reverse()],limestone[(i+k)%5]);
+   for(let r of [.36,.586])b.face([...p(r,-.176),...p(r,.176).reverse()],pale);
+   if((i===2&&k===2)||(i===3&&k===6)){
+    const j=i===2?3:6;
+    b.face([stone(j,.36,-.176),stone(j,.586,-.176),stone(j,.586,.176),stone(j,.36,.176)],rock);
+   }
+  }
+ }
+ for(let i=0;i<33;i++){
+  const x=3.21*sin(i*4.8),y=.62+1.58*cos(i*2.7),v=.22+.101*cos(i*19);
+  b.box(x,y,foot(x,y)-.41,v*1.54,v,.42+.14*sin(i*13)+v*.4,limestone[i%5],i*.468);
+ }
+ for(const [x,y,h] of [[-2.6,.39,1.88],[2.98,1.05,2.17],[-1.3,1.85,.94]])tree(b,x,y,foot(x,y),h,olive);
 }
 
 // Preserve regional differences and vary the site plan for smaller places.
@@ -772,7 +879,7 @@ export function village(name,b,ground=()=>0){
  const riders=rohan.has(name),shire=!riders&&!stone.has(name);
  const roofs=riders?[reed,thatch,chestnut]:[tile,reed,slate,chestnut];
  const hill=shire&&next()<.55;
- if(hill)hole(b,-.12,.43,foundation(0,0,1.12),.61+next()*.14,[green,'#91402a','#af793a'][Math.floor(next()*3)]);
+ if(hill)hole(b,-.12,.43,foundation(0,0,1.12),.61+next()*.14,[green,'#91402a','#af793a'][Math.floor(next()*3)],ground);
  else cottage(b,0,-.52,foundation(0,-.52,1.5),1.52,roofs[0],next()*.33,riders?timber:ivory,true);
  const count=shire?3+Math.floor(next()*3):6;
  const fork=next()>.5?1:-1;
@@ -794,7 +901,7 @@ export function village(name,b,ground=()=>0){
  fence(b,-2.83,3.51,1.76,-.133);
  return true;
 }
-export function town(name,b){
+export function town(name,b,ground=()=>0){
  switch(name){
   case 'Hobbiton':shire(b,false);break;
   case 'Bag End':shire(b,true);break;
@@ -822,12 +929,12 @@ export function town(name,b){
    ribbon(b,[[-.63,1.58,.024],[-.53,2.77,.018],[.15,3.97,.016]],1,'#b09a71');
    break;
   case 'Great Smials':case 'Brandy Hall':case 'Lockholes':
-   hole(b,0,.67,0,1.34,name==='Great Smials'?tile:oak);
+   hole(b,0,.67,0,1.34,name==='Great Smials'?tile:oak,ground);
    chimney(b,1.71,-.53,2.42,1.8);
    chimney(b,-1.69,-.61,2.41,1.8);
    break;
-  case 'Goblin-town':cave(b,false);break;
-  case 'Elvenking’s Hall':cave(b,true);break;
+  case 'Front Porch':porch(b);break;
+  case 'Elvenking’s Hall':woodlandGate(b);break;
   case 'Bamfurlong':case 'Cotton’s Farm':case 'Crickhollow':case 'Rhosgobel':case 'Old Grange':
    cottage(b,-.71,-.6,0,1.86,thatch,-.17);
    chimney(b,-1.58,-.38,2.17,1.87);
@@ -839,18 +946,19 @@ export function town(name,b){
    fence(b,-4.04,3.82,2.12,-.073);
    ribbon(b,[[-.67,.43,.024],[-.17,2.01,.018],[.26,3.9,.016]],.81,'#b29a73');
    break;
-  case 'Annúminas':case 'Ost-in-Edhil':case 'Lond Daer':case 'Tharbad':
+  case 'Ost-in-Edhil':smithsCity(b,ground);break;
+  case 'Annúminas':case 'Lond Daer':case 'Tharbad':
    for(let i=0;i<8;i++){
-    const a=i*tau/8,h=1.48+.92*cos(a*3);
-    b.box(3.43*cos(a),3.43*sin(a),0,1.98,.59,h,rock,a+tau/4);
-    b.box(3.43*cos(a),3.43*sin(a),h,1.16,.52,.45,pale,a+tau/4);
+    const a=i*tau/8,h=1.48+.92*cos(a*3),x=3.43*cos(a),y=3.43*sin(a),z=ground(x,y);
+    b.box(x,y,z-1.5,1.98,.59,h+1.5,rock,a+tau/4);
+    b.box(x,y,z+h,1.16,.52,.45,pale,a+tau/4);
    }
    for(let i=0;i<5;i++){
-    const x=-2+i,h=1.98+sin(2*i+1);
-    b.tube(x,-.56,0,.34,.26,h,pale,8);
-    b.box(x,-.56,h,.62,.62,.26,ivory);
+    const x=-2+i,h=1.98+sin(2*i+1),z=ground(x,-.56);
+    b.tube(x,-.56,z-.68,.34,.26,h+.68,pale,8);
+    b.box(x,-.56,z+h,.62,.62,.26,ivory);
    }
-   tree(b,.69,1.91,0,2.73,olive);
+   tree(b,.69,1.91,ground(.69,1.91),2.73,olive);
    break;
   default:return false;
  }

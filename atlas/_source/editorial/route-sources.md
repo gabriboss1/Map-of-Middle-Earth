@@ -19,6 +19,12 @@ See *The Fellowship of the Ring* I.3–12, *The Return of the King* VI.8 and App
 - **Aragorn, Gimli and Legolas** ride through the Paths of the Dead, reach Pelargir and sail up the Anduin. See [The White Rider](https://tolkiengateway.net/wiki/The_White_Rider), [The Road to Isengard](https://tolkiengateway.net/wiki/The_Road_to_Isengard) and [The Passing of the Grey Company](https://tolkiengateway.net/wiki/The_Passing_of_the_Grey_Company).
 - **Gandalf** recounts the journey to Isengard, his escape, his search for Frodo and the detour north from Weathertop in *The Fellowship of the Ring* II.2. The two Gandalf journeys meet on Celebdil. His last leg follows the Eagles from the Morannon to Mount Doom to rescue Frodo and Sam. See *The Return of the King* VI.4, [The Field of Cormallen](https://tolkiengateway.net/wiki/The_Field_of_Cormallen).
 
+## Mountain paths and Mirrormere
+
+The named stops and the order of the journeys follow the books. Where the text leaves the precise turns open, the bends are an interpretation of the atlas relief. The High Pass and Dunharrow share their road geometry with the terrain builder. Cross-country approaches, including the attempt on Caradhras, use shorter sections along slopes and shelves.
+
+The Mirrormere label identifies the lake. Its separate `routeCoords` mark the visit on the bank. The route from the Dimrill Gate reaches Durin’s Stone on dry ground before crossing the outflow. See *The Fellowship of the Ring*, II.6.
+
 ## Underground passages
 
 The atlas records a passage where a route enters a mountain and reappears at a second point. The entrances and exits below are approximate, especially where there is no separate place pin. Short visits inside a building or a cave use a single location. The quest ends inside Sammath Naur, with no second opening on the outward journey.

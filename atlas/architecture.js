@@ -1,13 +1,21 @@
-import {crossing,crossings,crossingPins} from './bridges.js';
-import {citadel} from './citadels.js';
-import {town,village} from './towns.js';
+import {crossing,crossings,crossingPins} from './bridges.js?v=17';
+import {citadel} from './citadels.js?v=17';
+import {town,village} from './towns.js?v=17';
+import {hollin} from './hollin.js?v=17';
+import {approaches} from './approaches.js?v=17';
 
 // Local x is east, y south and z vertical. Every face becomes triangles.
 // Keep the original three-dimensional coordinates for both the camera and sun.
 const tau=2*Math.PI;
 export function geometry(){
- const points=[],triangles=[];
+ const points=[],triangles=[],footings=[],paths=[];
  function face(poly,hex){
+  // Down-facing floors and closed rings are candidates for a footing.
+  // Keep the vertex references through siting, bearing and scaling.
+  if(poly.length>=3&&poly.every(p=>p[2]===poly[0][2])&&poly[0][2]<=.135){
+   const [a,b,c]=poly;
+   if((b[0]-a[0])*(c[1]-a[1])<(b[1]-a[1])*(c[0]-a[0]))footings.push([poly,hex]);
+  }
   const first=points.length;
   const color=parseInt(hex.slice(1),16);
   points.push(...poly);
@@ -24,7 +32,7 @@ export function geometry(){
    const next=(i+1)%a.length;
    face([a[i],a[next],b[next],b[i]],color);
   }
-  face(a,color);face(b,color);
+  face(a.slice().reverse(),color);face(b,color);
  }
  function tube(x,y,z,r0,r1,h,color,count=12,rot=0){
   const ring=(r,k)=>Array.from({length:count},(_,i)=>{
@@ -55,9 +63,37 @@ export function geometry(){
    }
   }
  }
- return {face,tube,box,house,points,triangles};
+ // Sample the whole perimeter, including the space between corner
+ // posts. A hill may fall away sharply halfway along a straight wall.
+ function path(poly,color){
+  paths.push([poly,color]);points.push(...poly);
+ }
+ function underpin(ground,scale){
+  const feet=footings.splice(0),V=.81*scale;
+  const depth=(x,y)=>ground(scale*x,scale*y)/V;
+  for(const [poly,tint] of paths){
+   for(const p of poly)p[2]=depth(p[0],p[1])+.026;
+   face(poly,tint);
+  }
+  for(const [ring,tint] of feet){
+   const timber=tint==='#63432e'||tint==='#493326';
+   const stone=timber?tint:tint==='#526537'?'#676942':'#81796b';
+   for(let j=0;j<ring.length;j++){
+    const a=ring[j],b=ring[(j+1)%ring.length],z=a[2];
+    const dx=b[0]-a[0],dy=b[1]-a[1];
+    const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)*scale*9));
+    let low=Infinity;
+    for(let i=0;i<=n;i++)low=Math.min(low,depth(a[0]+dx*i/n,a[1]+dy*i/n));
+    if(low>=z-.015)continue;
+    const floor=low-.073/V;
+    face([a,b,[b[0],b[1],floor],[a[0],a[1],floor]],stone);
+   }
+  }
+ }
+ return {face,path,tube,box,house,points,triangles,underpin};
 }
-const variants=new Map([
+export const variants=new Map([
+ ['Narchost','Black Gate'],['Carchost','Black Gate'],['Towers of the Teeth','Black Gate'],
  ['Orthanc','Isengard'],['Hornburg','Helm’s Deep'],['Watchtower of Amon Sûl','Weathertop'],
  ['Last Homely House','Rivendell'],['Meduseld','Edoras'],['Front Gate of Erebor','Erebor'],
  ['Citadel of Gondor','Minas Tirith'],['Doors of Durin','Moria']
@@ -134,34 +170,42 @@ const scales=new Map([
  ['Minas Tirith',.98],['Osgiliath',.96],['Minas Morgul',.84],
  ['Isengard',.95],['Moria',.69],['Erebor',.79],['Rivendell',.9],['Weathertop',.75],
  ['Edoras',.61],['Helm’s Deep',.88],['Dale',.69],['Esgaroth',.7],['Argonath',.84],
- ['Goblin-town',.68],['Elvenking’s Hall',.68],['Hobbiton',.71],['Bag End',.61],
+ ['Front Porch',.219],['Elvenking’s Hall',.68],['Hobbiton',.51],['Bag End',.61],
+ ['Eregion',.37],['House of the Mírdain',.27],['Hollin Ridge',.32],
  ['Hobbiton Mill',.295],['Bridge Inn',.36]
 ]);
 const capitals=new Set(['Hobbiton','Bree','Rivendell','Edoras','Caras Galadhon','Grey Havens',
- 'Esgaroth','Pelargir','Dale','Beorn’s Hall','Goblin-town','Elvenking’s Hall']);
-export const underground=new Set(['Moria','Chamber of Mazarbul','Bridge of Khazad-dûm',
- 'Endless Stair','Twenty-first Hall','First Hall of Moria','Second Hall of Moria']);
-export function buildModel(place,ground=()=>0,includeTown=true,includeBridge=true,angle=0){
+ 'Esgaroth','Pelargir','Dale','Beorn’s Hall','Elvenking’s Hall']);
+// Each set of tunnels has its own surface landmark. Keep the link separate
+// from model variants so an entrance is never also drawn above the tunnels.
+const mine=['Moria','Chamber of Mazarbul','Bridge of Khazad-dûm',
+ 'Endless Stair','Twenty-first Hall','First Hall of Moria','Second Hall of Moria'];
+export const surfaceSite=new Map([...mine.map(name=>[name,'Doors of Durin']),
+ ['Goblin-town','Front Porch'],['Gollum’s Lake','Front Porch']]);
+export const underground=new Set(surfaceSite.keys());
+export function buildModel(place,ground=()=>0,includeTown=true,includeBridge=true,angle=0,factor=1){
  const name=place.name;
  if(underground.has(name)||place.date)return null;
  const b=geometry(),key=variants.get(name)||name;
  const span=includeBridge&&crossings.has(name);
  let scale=.96,rank=0;
+ const relative=s=>(x,y)=>ground(x*s*factor,y*s*factor)/(s*factor*.81);
  if(crossingPins.has(name)||!includeTown){
   if(!span)return null;
- }else if(citadel(key,b)){
+ }else if(citadel(key,b,relative(scales.get(key)??scale))){
   // The actual gate of Moria stands at the western door.
  }else if(key==='Argonath')pillars(b);
- else if(town(key,b)){
+ else if(hollin(key,b,relative(scales.get(key)??1)))rank=1;
+ else if(town(key,b,relative(scales.get(key)??.56))){
   if(!capitals.has(key)){rank=1;scale=.56}
  }else if(forts.has(key)){frontier(key,b);rank=1;scale=.54}
  else if(place.kind==='Settlement'){
   rank=2;scale=.32;
-  village(key,b,(x,y)=>ground(x*scale,y*scale)/(scale*.81));
+  village(key,b,relative(scales.get(key)??scale));
  }
  else if(!span)return null;
  if(variants.has(name)&&name!=='Doors of Durin')rank=3;
- scale=scales.get(key)??scale;
+ scale=(scales.get(key)??scale)*factor;
  const offset=(x,y,h)=>{
   for(const p of new Set(b.points)){
    p[0]+=x/scale;p[1]+=y/scale;p[2]+=h/(scale*.81);
@@ -170,9 +214,13 @@ export function buildModel(place,ground=()=>0,includeTown=true,includeBridge=tru
  if(name==='Elvenking’s Hall')offset(-.34,-1.84-3.72*scale,ground(-.34,-2.36));
  if(name==='Hobbiton Mill')offset(-1.52,-.09,ground(-1.8,-.52));
  if(name==='Bridge Inn')offset(-1.98,-1.04,ground(-1.98,-1.04));
- if(name==='Hobbiton')offset(0,-4.47*scale,0);
+ // Keep the mill end of the village at the river and leave space on
+ // the north side of the Hill for Overhill and its road.
+ if(name==='Hobbiton')offset(0,-3.66*scale,0);
  if(name==='Bag End')offset(0,-2.33*scale,0);
- // These two landscapes are shaped to the building's footprint in terrain.cpp.
+ // The Porch opens to the west. The wall and the statues have
+ // matching rock abutments in the relief builder.
+ if(key==='Front Porch')angle+=1.05;
  if(key==='Helm’s Deep')angle+=.25;
  if(key==='Argonath')angle-=.5;
  if(angle){
@@ -186,6 +234,10 @@ export function buildModel(place,ground=()=>0,includeTown=true,includeBridge=tru
    t[4]=x*c-y*s;t[5]=x*s+y*c;
   }
  }
+ // Extend city foundations before adding an open span. The bridge
+ // builder samples the banks and leaves the space between piers open.
+ if(includeTown)approaches(key,b,scale,ground);
+ b.underpin(ground,scale);
  if(span)crossing(b,name,scale,ground);
  // Index shared corners just once. Projecting the seven circles of the
  // White City is costly during camera movements.
